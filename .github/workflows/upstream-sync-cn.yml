@@ -1,0 +1,188 @@
+name: Upstream Sync & CN Release
+
+on:
+  schedule:
+    # Every 6 hours UTC check upstream releases & commits
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      force_release:
+        description: 'Force rebuild and publish CN release even if version matches'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync-and-build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout CN repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Check upstream releases and commits
+        id: check
+        shell: pwsh
+        run: |
+          $raw = & .\scripts\check-upstream.ps1 -AsJson
+          $raw | Out-File upstream-check.json -Encoding utf8
+          $info = $raw | ConvertFrom-Json
+          "tracked_version=$($info.TrackedVersion)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "latest_version=$($info.LatestDistVersion)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "dist_url=$($info.LatestDistUrl)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "dist_update=$($info.DistUpdateNeeded)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          $upstreamUpdates = @($info.Upstreams | Where-Object { $_.Status -eq 'UPDATE_AVAILABLE' })
+          "upstream_commit_updates=$($upstreamUpdates.Count)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          & .\scripts\check-upstream.ps1
+
+      - name: Download & extract latest MordWraith/Gamehelper release
+        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true
+        shell: pwsh
+        run: |
+          $ver = '${{ steps.check.outputs.latest_version }}'
+          $url = '${{ steps.check.outputs.dist_url }}'
+          Write-Host "Downloading $url ..."
+          New-Item -ItemType Directory -Path work\upstream -Force | Out-Null
+          Invoke-WebRequest -Uri $url -OutFile work\upstream.zip -UseBasicParsing
+          Expand-Archive -Path work\upstream.zip -DestinationPath work\upstream -Force
+          if (-not (Test-Path 'work\upstream\GameHelper.dll')) {
+            $nested = Get-ChildItem work\upstream -Recurse -Filter 'GameHelper.dll' | Select-Object -First 1
+            if ($nested) {
+              $rootDir = $nested.Directory.FullName
+              Move-Item "$rootDir\*" work\upstream -Force
+            }
+          }
+          if (-not (Test-Path 'work\upstream\GameHelper.dll')) {
+            throw 'GameHelper.dll not found in extracted upstream archive'
+          }
+
+      - name: Build all 8 CN plugins, apply GhSimplifier, and package ZIPs
+        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true
+        shell: pwsh
+        run: |
+          $ver = '${{ steps.check.outputs.latest_version }}'
+          $info = Get-Content upstream-check.json -Raw | ConvertFrom-Json
+          $rmPaths = @()
+          if ($info.RemovePaths) { $rmPaths = @($info.RemovePaths) }
+          $distDir = Join-Path (Resolve-Path '.').Path 'dist'
+          & .\scripts\build-and-package.ps1 `
+            -GameHelperDir (Resolve-Path 'work\upstream').Path `
+            -OutputDir $distDir `
+            -PackageVersion $ver `
+            -RemovePaths $rmPaths `
+            -RunSimplifier `
+            -CreateZip
+
+      - name: Verify all plugin DLLs load cleanly on .NET 10 CLR
+        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true
+        shell: pwsh
+        run: |
+          $gsDll = Get-ChildItem 'tools\GhSimplifier\bin\Release' -Recurse -Filter 'GhSimplifier.dll' | Select-Object -First 1
+          if (-not $gsDll) { throw 'GhSimplifier.dll not found' }
+          & dotnet $gsDll.FullName verify-load (Resolve-Path 'work\upstream').Path
+          if ($LASTEXITCODE -ne 0) { throw "CLR load verification failed (exit $LASTEXITCODE)" }
+
+      - name: Update upstream-sources.json and commit
+        if: steps.check.outputs.dist_update == 'True'
+        shell: pwsh
+        run: |
+          $info = Get-Content upstream-check.json -Raw | ConvertFrom-Json
+          $src = Get-Content upstream-sources.json -Raw | ConvertFrom-Json
+          $src.lastCheckedUtc = $info.CheckedUtc
+          $src.baseDistribution.trackedVersion = $info.LatestDistVersion
+          $mord = $info.Upstreams | Where-Object { $_.Repo -eq 'MordWraith/Gamehelper' } | Select-Object -First 1
+          if ($mord) {
+            $src.baseDistribution.trackedCommit = $mord.LatestCommit
+            $mEntry = $src.watchedUpstreams | Where-Object { $_.name -eq 'MordWraith/Gamehelper' } | Select-Object -First 1
+            if ($mEntry) { $mEntry.lastSyncedCommit = $mord.LatestCommit; $mEntry.lastSyncedUtc = $mord.LatestDate }
+          }
+          $src | ConvertTo-Json -Depth 6 | Set-Content upstream-sources.json -Encoding utf8
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add upstream-sources.json
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "chore: sync upstream GameHelper v$($info.LatestDistVersion) CN build"
+            git push
+          }
+
+      - name: Publish CN Release on GitHub
+        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.check.outputs.latest_version }}-cn
+          name: GameHelper v${{ steps.check.outputs.latest_version }} 简体中文适配版
+          generate_release_notes: true
+          body: |
+            自动基于上游 `MordWraith/Gamehelper v${{ steps.check.outputs.latest_version }}` 重新编译全部 8 个中文适配/自研插件，并经 `GhSimplifier` 转为简体中文、清理繁体文件。
+
+            包含修复与增强插件：
+            - `EssenceDetector`（精华/词缀/野兽精魂保留悬浮窗）
+            - `RunecraftHelper`（航海炸坟助手 Z 轴/3D/Radar 同步/Stat 13235/全简体）
+            - `RitualHelper`（祭祀助手 1.0.0c 偏移/精确汇率/繁简中文路径映射/防背包误抓/堆叠计价）
+            - `StashValueByZx0`（仓库估价 1.0 动态偏移/精确汇率/中文映射）
+            - `StashUtility`（仓库工具繁简中文引路石/珠宝/石板识别）
+            - `Hiveblood`（巢裔之血繁简中文同步与全汉化）
+            - `LootValue`（全功能估价 1.0.0c 偏移/精确汇率/中文映射）
+            - `WSCrafter`（引路石制作 1248 偏移与防误烧高阶/完美崇高石）
+          files: |
+            dist/PoE2-GameHelper-CN-Full-${{ steps.check.outputs.latest_version }}.zip
+            dist/PoE2-GameHelper-CN-Plugins-${{ steps.check.outputs.latest_version }}.zip
+
+      - name: Open upstream tracking issue when Gordin/yokkenUA have ahead commits
+        if: steps.check.outputs.upstream_commit_updates != '0'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const info = JSON.parse(fs.readFileSync('upstream-check.json', 'utf8'));
+            const updates = info.Upstreams.filter(u => u.Status === 'UPDATE_AVAILABLE');
+            if (updates.length === 0) return;
+            const lines = updates.map(u => `- **${u.Repo}**: \`${u.TrackedCommit}\` -> \`${u.LatestCommit}\` (${u.LatestDate}) — ${u.LatestMessage}`);
+            const digest = updates.map(u => `${u.Repo}=${u.LatestCommit}`).sort().join(';');
+            const marker = `<!-- upstream-digest: ${digest} -->`;
+            const body = `${marker}\n检测到以下上游仓库有新的提交（尚未记录在 \`upstream-sources.json\`）：\n\n${lines.join('\n')}\n\n请检查是否包含新的 PoE 2 客户端偏移更新并同步。`;
+            const title = `[Upstream] 检测到上游新提交 (${updates.map(u => u.Repo).join(', ')})`;
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 20
+            });
+            const found = existing.data.find(i => i.title.startsWith('[Upstream]'));
+            if (found) {
+              if ((found.body || '').includes(marker)) {
+                console.log('Digest already reported in issue body; skipping duplicate comment.');
+                return;
+              }
+              const comments = await github.rest.issues.listComments({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: found.number,
+                per_page: 50
+              });
+              if (comments.data.some(c => (c.body || '').includes(marker))) {
+                console.log('Digest already reported in issue comments; skipping duplicate comment.');
+                return;
+              }
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: found.number,
+                body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body
+              });
+            }

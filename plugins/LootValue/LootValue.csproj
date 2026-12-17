@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>LootValue</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>8632;1591</NoWarn>
+    <GameHelperDir Condition="'$(GameHelperDir)' == ''">D:\GameHelper-1.5.18</GameHelperDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GameHelper"><HintPath>$(GameHelperDir)\GameHelper.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="GameOffsets"><HintPath>$(GameHelperDir)\GameOffsets.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(GameHelperDir)\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ImGui.NET"><HintPath>$(GameHelperDir)\ImGui.NET.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ClickableTransparentOverlay"><HintPath>$(GameHelperDir)\ClickableTransparentOverlay.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
