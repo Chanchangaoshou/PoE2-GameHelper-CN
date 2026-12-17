@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "lastCheckedUtc": "2026-12-17T23:27:00Z",
+  "lastCheckedUtc": "2026-12-17T23:35:31.1992114Z",
   "baseDistribution": {
     "repo": "MordWraith/Gamehelper",
-    "trackedVersion": "1.5.19",
-    "trackedCommit": "80a4a609e2",
+    "trackedVersion": "1.5.20",
+    "trackedCommit": "dc1927824f",
     "trackedPublishedUtc": "2026-12-17T13:12:01Z",
     "releaseAssetUrl": "https://github.com/MordWraith/Gamehelper/releases/latest/download/manifest.json"
   },
@@ -13,9 +13,17 @@
       "name": "MordWraith/Gamehelper",
       "role": "Primary full package & bundled plugins distribution",
       "branch": "main",
-      "lastSyncedCommit": "80a4a609e2",
-      "lastSyncedUtc": "2026-12-17T13:11:31Z",
-      "plugins": ["RitualHelper", "StashValueByZx0", "StashUtility", "Hiveblood", "LootValue", "WSCrafter", "RunecraftHelper"]
+      "lastSyncedCommit": "dc1927824f",
+      "lastSyncedUtc": "2026-12-17T17:19:09Z",
+      "plugins": [
+        "RitualHelper",
+        "StashValueByZx0",
+        "StashUtility",
+        "Hiveblood",
+        "LootValue",
+        "WSCrafter",
+        "RunecraftHelper"
+      ]
     },
     {
       "name": "Gordin/GameHelper2",
