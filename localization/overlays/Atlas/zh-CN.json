@@ -23,7 +23,7 @@
   "atlas.ritual_weights_hint": "规划器路线按路线预测奖励的权重总和排序，权重高者在前。0 = 中性；负数会把路线排到列表下方。",
   "atlas.weights_reward_col": "奖励",
   "atlas.weights_weight_col": "权重",
-  "atlas.planner_title": "Head of the king Rewards",
+  "atlas.planner_title": "王者之首奖励",
   "atlas.planner_filter_hint": "按想要的奖励筛选（任意匹配即显示路径）…",
   "atlas.planner_clear": "清除",
   "atlas.planner_start": "起点:",

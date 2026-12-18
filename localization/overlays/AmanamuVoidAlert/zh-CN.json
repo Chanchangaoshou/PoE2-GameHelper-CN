@@ -6,7 +6,7 @@
   "debug.area": "区域：{0}",
   "debug.cloud.in": "内",
   "debug.cloud.out": "外",
-  "debug.column.buffs": "Buff",
+  "debug.column.buffs": "增益效果",
   "debug.column.cloud": "云雾",
   "debug.column.dist": "距离",
   "debug.column.id": "ID",
