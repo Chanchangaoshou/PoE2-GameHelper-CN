@@ -7,12 +7,23 @@ param(
     [switch]$CreateZip,
     [string]$LocalCecilDir = '',
     [string]$RestoreConfigFile = '',
+    [string]$LocalizationReport = '',
+    [switch]$SkipLocalization,
     [string[]]$RemovePaths = @()
 )
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$plugins = @('EssenceDetector','RunecraftHelper','RitualHelper','StashValueByZx0','StashUtility','Hiveblood','LootValue','WSCrafter')
+# All CN-adapted / rewritten plugin projects shipped in this repository.
+# NOTE: directory name "Autopot" builds assembly "AutoPot.dll" (see plugins\Autopot\Autopot.csproj).
+$plugins = @(
+    'EssenceDetector','RunecraftHelper','RitualHelper','StashValueByZx0','StashUtility',
+    'Hiveblood','LootValue','WSCrafter','Autopot','SimpleBars','NearestEnemyHighlight'
+)
+$pluginAssembly = @{ 'Autopot' = 'AutoPot' }
+if ([string]::IsNullOrWhiteSpace($LocalizationReport)) {
+    $LocalizationReport = Join-Path $repoRoot 'localization-report.json'
+}
 
 if (-not (Test-Path (Join-Path $GameHelperDir 'GameHelper.dll'))) {
     throw "GameHelper.dll not found under $GameHelperDir"
@@ -44,15 +55,16 @@ foreach ($p in $plugins) {
         throw "Build failed for $p (exit $LASTEXITCODE)"
     }
 
+    $asmName = if ($pluginAssembly.ContainsKey($p)) { $pluginAssembly[$p] } else { $p }
     $binDir = Join-Path $repoRoot "plugins\$p\bin\Release"
-    $dllFile = Get-ChildItem $binDir -Recurse -Filter "$p.dll" | Select-Object -First 1
+    $dllFile = Get-ChildItem $binDir -Recurse -Filter "$asmName.dll" | Select-Object -First 1
     if (-not $dllFile) {
-        throw "Built DLL not found for $p under $binDir"
+        throw "Built DLL not found for $p ($asmName.dll) under $binDir"
     }
 
     $dstPluginDir = Join-Path $pluginsOut $p
     New-Item -ItemType Directory -Path $dstPluginDir -Force | Out-Null
-    Copy-Item $dllFile.FullName (Join-Path $dstPluginDir "$p.dll") -Force
+    Copy-Item $dllFile.FullName (Join-Path $dstPluginDir "$asmName.dll") -Force
 
     # Copy bundled localization & static data assets
     $srcLoc = Join-Path $repoRoot "plugins\$p\Localization"
@@ -113,6 +125,17 @@ if ($RunSimplifier) {
             $stalePath = Join-Path $dstP $staleTrad
             if (Test-Path $stalePath) { Remove-Item $stalePath -Force }
         }
+    }
+
+    # Apply CN localization overlays + translation-memory auto-fill on top of the
+    # simplified upstream tree and the freshly built CN plugins.
+    if (-not $SkipLocalization) {
+        $locScript = Join-Path $repoRoot 'scripts\localize_upstream.py'
+        if (-not (Test-Path $locScript)) { throw "Localization script not found: $locScript" }
+        Write-Host "=== Applying CN localization overlays & translation memory ==="
+        $env:PYTHONUTF8 = '1'
+        & python $locScript --upstream $GameHelperDir --repo $repoRoot --version $PackageVersion --report $LocalizationReport
+        if ($LASTEXITCODE -ne 0) { throw "Localization step failed (exit $LASTEXITCODE)" }
     }
 }
 

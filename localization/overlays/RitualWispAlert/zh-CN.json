@@ -1,0 +1,12 @@
+{
+  "plugin.description": "在启用中的祭祀鬼火周围绘制范围圆圈；玩家进入有效范围时会改变颜色。",
+  "settings.enable_overlay": "绘制祭祀鬼火范围",
+  "settings.hide_unfocused_or_paused": "游戏未聚焦或暂停时隐藏",
+  "settings.inside_color": "范围内的颜色",
+  "settings.offset_x": "圆心水平位移",
+  "settings.offset_y": "圆心纵向位移",
+  "settings.offset_z": "高度位移",
+  "settings.outside_color": "范围外的颜色",
+  "settings.radius": "圆圈半径（公尺）",
+  "settings.thickness": "圆线粗细"
+}

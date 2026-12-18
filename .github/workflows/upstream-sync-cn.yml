@@ -2,12 +2,21 @@ name: Upstream Sync & CN Release
 
 on:
   schedule:
-    # Every 6 hours UTC check upstream releases & commits
-    - cron: '0 */6 * * *'
+    # Near real-time check: every 30 minutes UTC for new upstream releases & commits
+    - cron: '*/30 * * * *'
+  push:
+    # Validate the pipeline as soon as the localization/plugin automation itself changes.
+    # Bot sync commits only touch upstream-sources.json / CHANGELOG.md / localization-report.json,
+    # which are intentionally NOT in this list to avoid commit loops.
+    paths:
+      - '.github/workflows/upstream-sync-cn.yml'
+      - 'scripts/**'
+      - 'localization/**'
+      - 'plugins/**'
   workflow_dispatch:
     inputs:
       force_release:
-        description: 'Force rebuild and publish CN release even if version matches'
+        description: 'Force rebuild, re-localize and publish CN release even if version matches'
         type: boolean
         default: false
 
@@ -15,9 +24,15 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: upstream-sync-cn
+  cancel-in-progress: false
+
 jobs:
   sync-and-build:
     runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
     steps:
       - name: Checkout CN repository
         uses: actions/checkout@v4
@@ -26,6 +41,11 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Check upstream releases and commits
         id: check
@@ -43,7 +63,7 @@ jobs:
           & .\scripts\check-upstream.ps1
 
       - name: Download & extract latest MordWraith/Gamehelper release
-        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true
+        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true || github.event_name == 'push'
         shell: pwsh
         run: |
           $ver = '${{ steps.check.outputs.latest_version }}'
@@ -63,8 +83,8 @@ jobs:
             throw 'GameHelper.dll not found in extracted upstream archive'
           }
 
-      - name: Build all 8 CN plugins, apply GhSimplifier, and package ZIPs
-        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true
+      - name: Build CN plugins, auto-localize, apply GhSimplifier, and package ZIPs
+        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true || github.event_name == 'push'
         shell: pwsh
         run: |
           $ver = '${{ steps.check.outputs.latest_version }}'
@@ -78,10 +98,11 @@ jobs:
             -PackageVersion $ver `
             -RemovePaths $rmPaths `
             -RunSimplifier `
-            -CreateZip
+            -CreateZip `
+            -LocalizationReport (Join-Path (Resolve-Path '.').Path 'localization-report.json')
 
       - name: Verify all plugin DLLs load cleanly on .NET 10 CLR
-        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true
+        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true || github.event_name == 'push'
         shell: pwsh
         run: |
           $gsDll = Get-ChildItem 'tools\GhSimplifier\bin\Release' -Recurse -Filter 'GhSimplifier.dll' | Select-Object -First 1
@@ -89,49 +110,61 @@ jobs:
           & dotnet $gsDll.FullName verify-load (Resolve-Path 'work\upstream').Path
           if ($LASTEXITCODE -ne 0) { throw "CLR load verification failed (exit $LASTEXITCODE)" }
 
-      - name: Update upstream-sources.json and commit
-        if: steps.check.outputs.dist_update == 'True'
+      - name: Update upstream-sources.json, CHANGELOG.md and push update record
+        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true || github.event_name == 'push'
         shell: pwsh
         run: |
           $info = Get-Content upstream-check.json -Raw | ConvertFrom-Json
+          $ver = $info.LatestDistVersion
+          $tag = "v$ver-cn"
+          $report = Get-Content localization-report.json -Raw | ConvertFrom-Json
+          $cov = $report.summary.coveragePercent
+          $translated = $report.summary.translatedKeys
+          $enKeys = $report.summary.enKeys
+          $tmFilled = $report.summary.tmFilledKeys
+          $untranslated = $report.summary.untranslatedKeys + $report.summary.rootUntranslatedCount
+
+          # 1) Update upstream-sources.json tracking metadata
           $src = Get-Content upstream-sources.json -Raw | ConvertFrom-Json
           $src.lastCheckedUtc = $info.CheckedUtc
           $src.baseDistribution.trackedVersion = $info.LatestDistVersion
+          $src.baseDistribution | Add-Member -NotePropertyName 'lastCnReleaseTag' -NotePropertyValue $tag -Force
+          $src.baseDistribution | Add-Member -NotePropertyName 'lastSyncUtc' -NotePropertyValue $info.CheckedUtc -Force
+          $src.baseDistribution | Add-Member -NotePropertyName 'lastLocalizationCoveragePercent' -NotePropertyValue $cov -Force
           $mord = $info.Upstreams | Where-Object { $_.Repo -eq 'MordWraith/Gamehelper' } | Select-Object -First 1
           if ($mord) {
             $src.baseDistribution.trackedCommit = $mord.LatestCommit
             $mEntry = $src.watchedUpstreams | Where-Object { $_.name -eq 'MordWraith/Gamehelper' } | Select-Object -First 1
             if ($mEntry) { $mEntry.lastSyncedCommit = $mord.LatestCommit; $mEntry.lastSyncedUtc = $mord.LatestDate }
           }
-          $src | ConvertTo-Json -Depth 6 | Set-Content upstream-sources.json -Encoding utf8
+          $src | ConvertTo-Json -Depth 8 | Set-Content upstream-sources.json -Encoding utf8
+
+          # 2) Prepend a detailed entry to CHANGELOG.md and write release notes
+          $clArgs = @('scripts\update_changelog.py', '--check', 'upstream-check.json', '--report', 'localization-report.json', '--version', $ver, '--tag', $tag, '--changelog', 'CHANGELOG.md', '--notes-out', 'release-notes.md')
+          if ('${{ inputs.force_release }}' -eq 'true') { $clArgs += '--force' }
+          & python @clArgs
+          if ($LASTEXITCODE -ne 0) { throw "update_changelog.py failed (exit $LASTEXITCODE)" }
+
+          # 3) Commit & push the update record together with the localization report
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add upstream-sources.json
+          git add upstream-sources.json CHANGELOG.md localization-report.json
           git diff --cached --quiet
           if ($LASTEXITCODE -ne 0) {
-            git commit -m "chore: sync upstream GameHelper v$($info.LatestDistVersion) CN build"
+            $msg = "chore(sync): GameHelper v$ver 中文适配版 (本地化 $translated/$enKeys 键, $cov%, 记忆库补全 $tmFilled, 待译 $untranslated)"
+            git commit -m $msg
             git push
+          } else {
+            Write-Host 'No update record changes to commit.'
           }
 
       - name: Publish CN Release on GitHub
-        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true
+        if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true || github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.check.outputs.latest_version }}-cn
           name: GameHelper v${{ steps.check.outputs.latest_version }} 简体中文适配版
-          generate_release_notes: true
-          body: |
-            自动基于上游 `MordWraith/Gamehelper v${{ steps.check.outputs.latest_version }}` 重新编译全部 8 个中文适配/自研插件，并经 `GhSimplifier` 转为简体中文、清理繁体文件。
-
-            包含修复与增强插件：
-            - `EssenceDetector`（精华/词缀/野兽精魂保留悬浮窗）
-            - `RunecraftHelper`（航海炸坟助手 Z 轴/3D/Radar 同步/Stat 13235/全简体）
-            - `RitualHelper`（祭祀助手 1.0.0c 偏移/精确汇率/繁简中文路径映射/防背包误抓/堆叠计价）
-            - `StashValueByZx0`（仓库估价 1.0 动态偏移/精确汇率/中文映射）
-            - `StashUtility`（仓库工具繁简中文引路石/珠宝/石板识别）
-            - `Hiveblood`（巢裔之血繁简中文同步与全汉化）
-            - `LootValue`（全功能估价 1.0.0c 偏移/精确汇率/中文映射）
-            - `WSCrafter`（引路石制作 1248 偏移与防误烧高阶/完美崇高石）
+          body_path: release-notes.md
           files: |
             dist/PoE2-GameHelper-CN-Full-${{ steps.check.outputs.latest_version }}.zip
             dist/PoE2-GameHelper-CN-Plugins-${{ steps.check.outputs.latest_version }}.zip

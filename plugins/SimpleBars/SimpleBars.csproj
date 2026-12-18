@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SimpleBars</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>CS0162;CS0168;CS0219;CS0414;CS0649;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625;CS8619;CS8620;CS8613;CS8632;CS0108;CS0114;8632;1591</NoWarn>
+    <DebugType>none</DebugType>
+    <Optimize>True</Optimize>
+    <GameHelperDir Condition="'$(GameHelperDir)' == ''">D:\GameHelper-1.5.20</GameHelperDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GameHelper"><HintPath>$(GameHelperDir)\GameHelper.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="GameOffsets"><HintPath>$(GameHelperDir)\GameOffsets.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(GameHelperDir)\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ImGui.NET"><HintPath>$(GameHelperDir)\ImGui.NET.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ClickableTransparentOverlay"><HintPath>$(GameHelperDir)\ClickableTransparentOverlay.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Coroutine"><HintPath>$(GameHelperDir)\Coroutine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SkiaSharp"><HintPath>$(GameHelperDir)\SkiaSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ProcessMemoryUtilities"><HintPath>$(GameHelperDir)\ProcessMemoryUtilities.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Localization\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

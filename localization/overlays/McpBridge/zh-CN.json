@@ -1,0 +1,11 @@
+{
+  "plugin.description": "仅限本机回环（loopback）的只读 MCP 界面：通过 GameHelper 自身偏移量查询实时游戏状态。",
+  "mcpbridge.blurb": "仅限本机回环的只读 MCP 端点。工具直接复用 GameHelper 自身的内存偏移，只要 GameHelper 支持目前游戏版本即可持续运作。",
+  "mcpbridge.start": "启动服务",
+  "mcpbridge.stop": "停止服务",
+  "mcpbridge.port": "监听埠号",
+  "mcpbridge.autostart": "自动启动",
+  "mcpbridge.budget": "每帧预算（毫秒）",
+  "mcpbridge.log": "执行记录",
+  "mcpbridge.clearmarkers": "清除标记"
+}

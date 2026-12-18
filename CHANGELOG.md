@@ -1,0 +1,42 @@
+# 更新记录（CHANGELOG）
+
+本文件由 `.github/workflows/upstream-sync-cn.yml` 在每次检测到上游新版本并完成
+自动汉化、本地化优化、编译与发布后自动追加，记录每个 CN 版本的：
+
+- 上游基线版本、提交与发布时间
+- 自动本地化结果（overlay 覆盖数、翻译覆盖率、翻译记忆库自动补全数、待翻译键）
+- 本次自动构建/发布的 CN 插件与发布产物
+
+格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号格式为 `v<上游版本>-cn`。
+
+## [v1.5.20-cn] - 2026-12-18
+
+### 上游基线
+
+- `MordWraith/Gamehelper` v1.5.20（提交 `dc1927824f`，2026-12-17T13:12:01Z）
+
+### 全量插件上传与汉化修复
+
+- 上游 `v1.5.20` 基础包 29 个插件，移除 3 个废弃插件后 **26 个** 全部完成中文化：11 个由本仓库源码构建（`EssenceDetector`、`RunecraftHelper`、`RitualHelper`、`StashValueByZx0`、`StashUtility`、`Hiveblood`、`LootValue`、`WSCrafter`、`Autopot`、`SimpleBars`、`NearestEnemyHighlight`），16 个通过中文 overlay 覆盖（`LootValue`/`StashUtility` 为源码构建 + overlay 双重保障）。
+- 另为 13 个扩展/本地插件预置支持：`CampaignHelper`、`McpBridge`、`QuickStash`、`Wisps` 已内置 overlay（插件存在时自动生效），`CameraZoom`、`CampaignHelperRegex`、`DPSMeter`、`FollowBuddy`、`HeadhunterTracking`、`LootLedger`、`NPCShortcuts`、`Tracker`、`WhereAreYouGoing` 为原生中文。
+- **语言文件修复（12 份 `zh-CN.json`，净增 406 条译文）**：补齐上游新增但未翻译的键，DLL 引用键覆盖率由 1005/1365 提升至 1365/1365：
+  - 根目录 `Localization/zh-CN.json` 补齐 `settings.tools.offset_helper`；
+  - `Atlas`（105→256 键）、`Atlas2`（11→29）、`AutoHotKeyTrigger`（98→99）、`Conquerors`（24→26）、`LootTracker`（73→85）、`LootValue`（37→57）、`PickupHelper`（26→27）、`PlayerBuffBar`（66→67）、`Radar`（109→111）、`RunecraftHelper`（88→135）；
+  - `StashUtility` 按当前 `stashutility.*` 键结构重建 `zh-CN.json`（150 键，移除 129 个旧结构残留键）。
+- **纯英文插件重写为本地化架构（4 个）**：`Autopot`（73 键）、`SimpleBars`（70 键）重写为 `PluginText` + `Localization/{en-US,zh-CN}.json`；`Hiveblood`（33 键）、`StashValueByZx0`（32 键）同样接入 `PluginLocalization` 并补齐中英文语言文件。
+- **部分英文界面全中文化（2 个）**：`WSCrafter` 自动化状态/调试窗口/表格列/通货与稀有度标签，`NearestEnemyHighlight` 「最近敌人调试」窗口与提示。
+- 6 个重写插件均通过编译（0 错误）、反射加载（唯一 `sealed PCore<T>` 实现）与程序集引用一致性校验。
+
+### 自动本地化与优化基础设施
+
+- 新增 `localization/overlays/`（20 个上游插件 + `_root` 主程序中文覆盖）与 `localization/tm/zh-CN.json` 人工术语表（56 条）；构建时自动从上游/overlay 现有中英对照生成约 1455 条翻译记忆。
+- 新增 `scripts/localize_upstream.py`：简体化后应用 overlay，清理上游过时旧键（本次清理 `StashUtility` 旧键结构 129 个，重建为 150 键），并用翻译记忆库自动补全上游新增键，输出 `localization-report.json`（本次插件键覆盖率 100%，1475/1475；根语言文件 140/140）。
+- 新增 `scripts/update_changelog.py`：每次自动同步生成 CHANGELOG 条目与 Release Notes。
+- 自动流水线由每 6 小时缩短为每 **30 分钟** 检查上游（并支持推送脚本/本地化/插件变更时立即校验），检测到新版本后自动拉取、重编 11 个 CN 插件、简体化、应用本地化、CLR 验证（本次 26/26 插件 PASS）、提交推送并发布 Release。
+
+### 自动构建与发布
+
+- 自动拉取上游整包，重编全部 CN 插件（含全汉化重写版 `Autopot` / `SimpleBars` / `NearestEnemyHighlight` 等）
+- 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库
+- 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载
+- 发布产物：`PoE2-GameHelper-CN-Full-1.5.20.zip`、`PoE2-GameHelper-CN-Plugins-1.5.20.zip`

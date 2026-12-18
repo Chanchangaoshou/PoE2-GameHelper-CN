@@ -1,0 +1,5 @@
+{
+  "plugin.description": "被动式 PoE2 剧情章节指南：依目前所在区域自动切换推进步骤与目标提示。",
+  "window.title": "剧情章节指南",
+  "update.window.title": "剧情指南更新通知"
+}
