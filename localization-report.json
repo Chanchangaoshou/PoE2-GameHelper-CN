@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedUtc": "2026-12-18T01:46:56Z",
+  "generatedUtc": "2026-12-18T01:49:04Z",
   "upstreamVersion": "1.5.20",
   "dryRun": false,
   "translationMemoryEntries": 1455,
@@ -15,7 +15,7 @@
     "coveragePercent": 100.0,
     "tmFilledKeys": 0,
     "untranslatedKeys": 0,
-    "staleKeysDropped": 0,
+    "staleKeysDropped": 131,
     "rootEnKeys": 140,
     "rootTranslatedKeys": 140,
     "rootCoveragePercent": 100.0,
@@ -29,7 +29,7 @@
     ],
     "translationMemoryEntries": 1455,
     "translationMemoryManualEntries": 56,
-    "translationMemoryAmbiguousSkipped": 33
+    "translationMemoryAmbiguousSkipped": 36
   },
   "root": {
     "name": "_root",
@@ -40,11 +40,11 @@
     "overlayKeys": 140,
     "overlayApplied": 140,
     "overlayOnlyKeys": 0,
-    "staleKeysDropped": 0,
+    "staleKeysDropped": 2,
     "tmFilled": 0,
     "untranslatedCount": 0,
     "untranslatedSample": [],
-    "changed": false,
+    "changed": true,
     "hasEnUs": true
   },
   "plugins": [
@@ -77,7 +77,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -93,7 +93,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -125,7 +125,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -141,7 +141,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -157,7 +157,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -205,7 +205,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -221,7 +221,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -237,7 +237,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -253,7 +253,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -285,7 +285,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -317,7 +317,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -333,7 +333,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -365,7 +365,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
@@ -377,11 +377,11 @@
       "overlayKeys": 150,
       "overlayApplied": 150,
       "overlayOnlyKeys": 19,
-      "staleKeysDropped": 0,
+      "staleKeysDropped": 129,
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     }
   ]
