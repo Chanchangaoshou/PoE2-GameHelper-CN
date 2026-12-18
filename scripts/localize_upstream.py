@@ -84,7 +84,9 @@ def merge_localization(en, existing, overlay, tm, has_overlay=False):
     for k in existing.keys():
         if k in en or k in ordered_keys:
             continue
-        if has_overlay and k not in overlay:
+        # Keys injected by GhSimplifier (plugin.display.* / plugin.summary.*) or any other
+        # plugin.* metadata must survive even when they are not listed in the overlay.
+        if has_overlay and k not in overlay and not k.startswith('plugin.'):
             stats['staleKeysDropped'] += 1
             continue
         ordered_keys.append(k)
@@ -103,7 +105,7 @@ def merge_localization(en, existing, overlay, tm, has_overlay=False):
             if key not in en:
                 stats['overlayOnlyKeys'] += 1
             continue
-        if is_translatable(ex) and (not has_overlay or key in en):
+        if is_translatable(ex) and (not has_overlay or key in en or key.startswith('plugin.')):
             merged[key] = ex
             continue
         if is_translatable(en_val):
@@ -117,7 +119,7 @@ def merge_localization(en, existing, overlay, tm, has_overlay=False):
         # Neither overlay/existing nor en-US has text: keep overlay/existing non-string values if any.
         if key in overlay:
             merged[key] = overlay[key]
-        elif key in existing and (not has_overlay or key in en):
+        elif key in existing and (not has_overlay or key in en or key.startswith('plugin.')):
             merged[key] = existing[key]
 
     return merged, stats

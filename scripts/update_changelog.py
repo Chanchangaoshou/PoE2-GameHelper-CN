@@ -110,6 +110,8 @@ def build_entry(tag, version, check, report, date_str):
     lines.append('')
     lines.append('- 自动拉取上游整包，重编全部 CN 插件（含全汉化重写版 `Autopot` / `SimpleBars` / `NearestEnemyHighlight` 等）')
     lines.append('- 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库')
+    lines.append('- `GhSimplifier convert` 同时为 `GameHelper.dll` 注入 `OverlayLocalization.__CnPluginDisplayName` 补丁，设置界面的插件列表/标题/管理表格自动读取 `plugin.display.*` 中文显示名')
+    lines.append('- `RitualHelper` 仅显示价格标签，已移除“诊断定价”多行调试文本（稀有度/底材/art/name/int）')
     lines.append('- 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载')
     lines.append(f'- 发布产物：`PoE2-GameHelper-CN-Full-{version}.zip`、`PoE2-GameHelper-CN-Plugins-{version}.zip`')
     lines.append('')

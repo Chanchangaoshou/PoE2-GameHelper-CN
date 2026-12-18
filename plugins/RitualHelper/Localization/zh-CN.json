@@ -13,8 +13,6 @@
   "section.display": "显示",
   "settings.alert_from_divine": "提示阈值（神圣）",
   "settings.debug_mode": "调试模式（显示全部背包）",
-  "settings.diagnose_help": "开启后，每个祭坛格子都会标注稀有度、从内存读取的基础名、最终查询名和内部 id。无价物品显示红色 'NO PRICE'，低于最低门槛的物品显示灰色 '<MIN'。",
-  "settings.diagnose_pricing": "诊断定价（标注每个格子）",
   "settings.display_help": "价格显示为数值 + 通货图标（无背景框，缺图标时自动显示货币单位文字）。",
   "settings.enable_alert": "启用提示",
   "settings.font_scale": "字体缩放",

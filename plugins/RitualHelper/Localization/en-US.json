@@ -13,8 +13,6 @@
   "section.display": "Display",
   "settings.alert_from_divine": "Alert from (Divine)",
   "settings.debug_mode": "Debug Mode (Show All Inventories)",
-  "settings.diagnose_help": "When on, every ritual tile is labelled with its rarity, the base name read from memory, the final lookup name, and the internal id. Tiles with no price show red 'NO PRICE' and tiles below threshold show gray '<MIN'.",
-  "settings.diagnose_pricing": "Diagnose Pricing (label every tile)",
   "settings.display_help": "Prices are shown as value + currency orb icon (no background box; falls back to currency unit text if icon is missing).",
   "settings.enable_alert": "Enable alert",
   "settings.font_scale": "Font Scale",

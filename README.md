@@ -12,7 +12,7 @@
 | :--- | :--- | :--- |
 | `EssenceDetector` | 自研 | 剧情/异界四层内存精华检测、左上角词缀与野兽精魂保留悬浮窗、18px 字体自适应 |
 | `RunecraftHelper` | 修复+汉化 | 修复大地图 Z 轴错位、3D 视锥翻转、超宽屏/Radar 校准同步、Stat 13235 与墙边安全余量、全简体化 |
-| `RitualHelper` | 修复+汉化 | 同步 PoE 2 `1.0.0c` 祭祀网格 `[80, 13]` 路径、修复 `Greater Exalted Orb` 15 倍汇率污染、`BaseItemTypeId` 语言无关路径映射、防背包误抓、堆叠计价与 `chaos.png` 图标修复 |
+| `RitualHelper` | 修复+汉化 | 同步 PoE 2 `1.0.0c` 祭祀网格 `[80, 13]` 路径、修复 `Greater Exalted Orb` 15 倍汇率污染、`BaseItemTypeId` 语言无关路径映射、防背包误抓、堆叠计价与 `chaos.png` 图标修复；仅显示价格标签（已移除诊断定价多行调试文本） |
 | `StashValueByZx0` | 修复+汉化 | 修复 1.0 槽位偏移 `1272 -> 1248` 动态探测、自动迁移旧赛季、精确汇率与中文映射 |
 | `StashUtility` | 修复+汉化 | 修复繁简中文客户端引路石 `MapKeyTier15`/`階級` 阶数解析为 0 导致的高亮失效，补强珠宝/石板中文与路径兼容，全量简体语言文件 |
 | `Hiveblood` | 重写+汉化 | 正则扩展匹配繁简中文「巢裔之血」与全角冒号/倒置语序，全界面中文化 |
@@ -31,6 +31,8 @@
 
 ### 3. 原生中文 / 硬编码中文插件与空壳插件
 
+> 设置界面左侧导航、插件页标题与插件管理表格中的插件名称由 `GhSimplifier convert/localize-names` 注入的 `OverlayLocalization.__CnPluginDisplayName` 统一映射到根语言覆盖中的 `plugin.display.<插件名>`（共 40 条，缺失时回退英文原名）。
+
 - 基础包内：`WorldDrawing` 为空壳插件；`Hiveblood`、`WSCrafter` 已由本仓库源码重写为全中文界面。
 - 扩展插件：`CameraZoom`、`CampaignHelperRegex`、`DPSMeter`、`FollowBuddy`、`HeadhunterTracking`、`LootLedger`、`NPCShortcuts`、`Tracker`、`WhereAreYouGoing` 为界面硬编码中文，无需额外语言文件。
 
@@ -42,7 +44,7 @@
   - 检测到 `MordWraith/Gamehelper` 发布新版本时自动执行：
     1. 下载并解压上游整包，按 Manifest `remove` 列表清理已废弃插件；
     2. 用新版 `GameHelper.dll` 重新编译仓库内全部 11 个 CN 插件（含 4 个 `PluginText` 本地化重写插件与 2 个全中文重写插件）；
-    3. 运行 `tools/GhSimplifier` 对整包执行 `convert`（繁转简、合并 `zh-Hant` 缺失键、DLL 字符串简体化、写入 `UiLanguage=10` 与微软雅黑字体配置）与 `cleanup`（删除全部繁体残留）；
+    3. 运行 `tools/GhSimplifier` 对整包执行 `convert`（繁转简、合并 `zh-Hant` 缺失键、DLL 字符串简体化、写入 `UiLanguage=10` 与微软雅黑字体配置、为 `GameHelper.dll` 注入 `__CnPluginDisplayName` 使设置界面的插件列表/标题/管理表格读取 `plugin.display.*` 中文名）与 `cleanup`（删除全部繁体残留）；
     4. 运行 `scripts/localize_upstream.py`：应用 `localization/overlays/` 中文覆盖（并清理上游过时旧键）→ 构建时自动从上游/overlay 现有中英对照生成翻译记忆库（约 1450 条）并合并 `localization/tm/zh-CN.json` 人工术语表，自动补全上游新增键 → 输出 `localization-report.json` 覆盖率报告；
     5. 通过 .NET 10 CLR `verify-load` 验证全部插件可正常实例化加载；
     6. 运行 `scripts/update_changelog.py` 自动在 [CHANGELOG.md](CHANGELOG.md) 追加本次版本记录并生成 Release Notes；

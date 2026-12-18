@@ -40,3 +40,9 @@
 - 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库
 - 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载
 - 发布产物：`PoE2-GameHelper-CN-Full-1.5.20.zip`、`PoE2-GameHelper-CN-Plugins-1.5.20.zip`
+
+### 后续修复：插件名称中文化与祭祀助手仅显示价格
+
+- **插件名称中文化**：上游设置界面的插件列表直接显示程序集名（英文）。`GhSimplifier` 新增 `localize-names`（`convert` 时自动执行）：向 `GameHelper.dll` 的 `OverlayLocalization` 注入 `__CnPluginDisplayName(name) => T("plugin.display." + name, name)`，并只包裹 `SettingsWindow` 的 3 处显示调用（左侧导航、页面标题、插件管理表格），不影响页面 ID、复选框 ID 与配置键；根语言覆盖新增 40 个 `plugin.display.*` 中文名称（覆盖全部 39 个插件及 `AutoPot` 程序集名变体），无译文时自动回退原名。
+- **祭祀助手仅显示价格**：移除 `RitualHelper` 的“诊断定价”多行调试文本（`Unique OK / base / art / name / int`、`NO PRICE`、`<MIN`）及对应设置项与语言键，祭祀格子上只保留价格数字与通货图标；`DiagnosePricing` 旧配置项自动忽略。
+- 本地化脚本保留 `plugin.*` 元数据键（不再被 overlay 清理逻辑当作过时旧键删除）。

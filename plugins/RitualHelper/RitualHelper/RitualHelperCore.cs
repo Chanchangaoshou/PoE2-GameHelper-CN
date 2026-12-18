@@ -43,13 +43,9 @@ public sealed class RitualHelperCore : PCore<RitualHelperSettings>
 
 		public float TextWidth;
 
-		public string? DebugText;
 
-		public uint DebugColor;
 
-		public Vector2 DebugPos;
 
-		public float DebugFontSize;
 	}
 
 	private readonly struct RitualSlotCandidate(nint elementAddress, nint itemAddress, string itemPath, Vector2 position, Vector2 size)
@@ -269,8 +265,6 @@ public sealed class RitualHelperCore : PCore<RitualHelperSettings>
 				if (ImGui.BeginTabItem(base.PluginText.Title("tab.advanced", "Advanced", "RitualHelperAdvancedTab")))
 				{
 					ImGui.Checkbox(base.PluginText.Label("settings.debug_mode", "Debug Mode (Show All Inventories)", "RitualHelperDebugMode"), ref base.Settings.DebugMode);
-					ImGui.Checkbox(base.PluginText.Label("settings.diagnose_pricing", "Diagnose Pricing (label every tile)", "RitualHelperDiagnosePricing"), ref base.Settings.DiagnosePricing);
-					ImGui.TextWrapped(base.PluginText.T("settings.diagnose_help", "When on, every ritual tile is labelled with its rarity, the base name read from memory, the final lookup name, and the internal id. Tiles with no price show a red 'NO PRICE'."));
 					ImGui.Separator();
 					ImGui.Checkbox(base.PluginText.Label("settings.force_bfs", "Force BFS window search (testing)", "RitualHelperForceBfs"), ref base.Settings.ForceBfsFallback);
 					ImGui.TextWrapped(base.PluginText.T("settings.force_bfs_help", "Bypass the fast index chain and always locate the ritual window via the signature BFS fallback. Normally the fallback only engages if the index chain breaks after a patch."));
@@ -861,24 +855,10 @@ public sealed class RitualHelperCore : PCore<RitualHelperSettings>
 			}
 
 			PoeNinjaPrice price = PoeNinjaPriceFetcher.GetPrice(lookupName, modLines, internalName, fullPath, scoutText, artBasename);
-			float debugFontSize = ImGui.GetFontSize() * base.Settings.PriceFontScale * 0.78f;
 
 			if (price == null)
 			{
 				noPriceCount++;
-				if (base.Settings.DiagnosePricing && !string.IsNullOrEmpty(internalName))
-				{
-					list.Add(new PriceLabelDraw
-					{
-						ValueText = string.Empty,
-						IconFile = string.Empty,
-						FallbackUnitText = string.Empty,
-						DebugText = $"{rarity} NO PRICE\nbase:{(string.IsNullOrEmpty(baseItemName) ? "<none>" : baseItemName)}\nart:{(string.IsNullOrEmpty(artBasename) ? "<none>" : artBasename)}\nname:{lookupName}\nint:{internalName}",
-						DebugColor = 4282401023u,
-						DebugPos = new Vector2(slot.Position.X + 2f, slot.Position.Y + 2f),
-						DebugFontSize = debugFontSize
-					});
-				}
 				continue;
 			}
 
@@ -889,19 +869,6 @@ public sealed class RitualHelperCore : PCore<RitualHelperSettings>
 			if (base.Settings.MinDisplayExalted > 0f && valueInEx < (double)base.Settings.MinDisplayExalted)
 			{
 				filteredCount++;
-				if (base.Settings.DiagnosePricing)
-				{
-					list.Add(new PriceLabelDraw
-					{
-						ValueText = string.Empty,
-						IconFile = string.Empty,
-						FallbackUnitText = string.Empty,
-						DebugText = $"<MIN {valueInEx:0.#}Ex (<{base.Settings.MinDisplayExalted:0})\nname:{lookupName}\nx{stackCount}",
-						DebugColor = 4288716960u,
-						DebugPos = new Vector2(slot.Position.X + 2f, slot.Position.Y + 2f),
-						DebugFontSize = debugFontSize
-					});
-				}
 				continue;
 			}
 
@@ -958,12 +925,6 @@ public sealed class RitualHelperCore : PCore<RitualHelperSettings>
 				ValueText = valueText,
 				TextColor = ImGui.ColorConvertFloat4ToU32(base.Settings.PriceTextColor),
 				FontSize = fontSize,
-				DebugText = base.Settings.DiagnosePricing
-					? $"{rarity} OK (x{stackCount})\nbase:{(string.IsNullOrEmpty(baseItemName) ? "<none>" : baseItemName)}\nart:{(string.IsNullOrEmpty(artBasename) ? "<none>" : artBasename)}\nname:{lookupName}\nint:{internalName}"
-					: null,
-				DebugColor = 4282449728u,
-				DebugPos = new Vector2(slot.Position.X + 2f, slot.Position.Y + 2f),
-				DebugFontSize = debugFontSize
 			});
 		}
 
@@ -1066,11 +1027,6 @@ public sealed class RitualHelperCore : PCore<RitualHelperSettings>
 					fgDraw.AddText(font, label.FontSize, unitPos + new Vector2(1f, 1f), shadowColor, label.FallbackUnitText);
 					fgDraw.AddText(font, label.FontSize, unitPos, label.TextColor, label.FallbackUnitText);
 				}
-			}
-			if (!string.IsNullOrEmpty(label.DebugText))
-			{
-				fgDraw.AddText(font, label.DebugFontSize, label.DebugPos + new Vector2(1f, 1f), shadowColor, label.DebugText);
-				fgDraw.AddText(font, label.DebugFontSize, label.DebugPos, label.DebugColor, label.DebugText);
 			}
 		}
 	}

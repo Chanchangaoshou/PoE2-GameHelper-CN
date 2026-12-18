@@ -23,7 +23,6 @@ public sealed class RitualHelperSettings : IPSettings
 
 	public bool DebugMode;
 
-	public bool DiagnosePricing;
 
 	public bool ForceBfsFallback;
 

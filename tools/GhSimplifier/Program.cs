@@ -426,7 +426,7 @@ internal static class Program
         Console.OutputEncoding = Encoding.UTF8;
         if (args.Length < 2)
         {
-            Console.WriteLine("Usage: GhSimplifier <audit|probe|convert|cleanup|verify|verify-load> <gameHelperRootDir>");
+            Console.WriteLine("Usage: GhSimplifier <audit|probe|convert|localize-names|cleanup|verify|verify-load> <gameHelperRootDir>");
             return 1;
         }
 
@@ -443,6 +443,7 @@ internal static class Program
             "audit" => RunAudit(rootDir),
             "probe" => RunProbe(rootDir),
             "convert" => RunConvert(rootDir),
+            "localize-names" => RunLocalizePluginNames(rootDir),
             "cleanup" => RunCleanup(rootDir),
             "verify" => RunVerify(rootDir),
             "verify-load" => RunVerifyLoad(rootDir),
@@ -641,9 +642,175 @@ internal static class Program
         ConvertCoreAndPluginConfigs(rootDir);
         ConvertDataJsonAndIniFiles(rootDir);
         ConvertAllDllStrings(rootDir);
+        try
+        {
+            LocalizePluginDisplayNames(rootDir);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"  [WARN] Plugin display-name localization skipped: {ex.Message}");
+        }
         CleanUpdateFileHashes(rootDir);
         Console.WriteLine("=== CONVERT COMPLETED ===");
         return 0;
+    }
+
+    // ==================== PLUGIN DISPLAY NAME LOCALIZATION ====================
+    // The upstream Settings window renders PluginContainer.Name (assembly name) verbatim in the
+    // navigation list, the page header and the plugin manager table. We inject a tiny helper
+    // OverlayLocalization.__CnPluginDisplayName(name) => T("plugin.display." + name, name)
+    // and wrap only the display call sites, leaving IDs / enable-checkbox IDs / metadata keys raw.
+    private static int RunLocalizePluginNames(string rootDir)
+    {
+        Console.WriteLine($"=== LOCALIZE PLUGIN DISPLAY NAMES: {rootDir} ===");
+        string ghDll = Path.Combine(rootDir, "GameHelper.dll");
+        if (!File.Exists(ghDll))
+        {
+            Console.Error.WriteLine($"GameHelper.dll not found under {rootDir}");
+            return 2;
+        }
+        int patched = LocalizePluginDisplayNames(rootDir);
+        Console.WriteLine($"  Display call sites wrapped: {patched}");
+        Console.WriteLine("=== LOCALIZE PLUGIN DISPLAY NAMES COMPLETED ===");
+        return 0;
+    }
+
+    private static Instruction? NextNonNop(Mono.Collections.Generic.Collection<Instruction> il, int index)
+    {
+        for (int j = index + 1; j < il.Count; j++)
+        {
+            if (il[j].OpCode != OpCodes.Nop) return il[j];
+        }
+        return null;
+    }
+
+    private static bool IsDisplayCallSite(Mono.Collections.Generic.Collection<Instruction> il, int index, out string reason)
+    {
+        reason = "";
+        Instruction? next = NextNonNop(il, index);
+        if (next == null) return false;
+        if (next.Operand is MethodReference nm)
+        {
+            if (nm.Name == "DrawNavigationItem") { reason = "navigation"; return true; }
+            if (nm.Name == "Text" && nm.DeclaringType?.Name == "ImGui") { reason = "plugin-table"; return true; }
+        }
+        // SettingsWindow.DrawSelectedSettingsPage: SectionHeader(pluginContainer.Name, description)
+        // The name value stays on the evaluation stack while the description branch is evaluated,
+        // so the consuming SectionHeader call can be several instructions later.
+        for (int j = index + 1; j < il.Count && j <= index + 18; j++)
+        {
+            var op = il[j].OpCode;
+            if (op == OpCodes.Ret || op == OpCodes.Throw || op == OpCodes.Leave || op == OpCodes.Leave_S) break;
+            if (il[j].Operand is MethodReference sm && sm.Name == "SectionHeader" && sm.DeclaringType?.Name == "ImGuiTheme")
+            {
+                reason = "section-header";
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static int LocalizePluginDisplayNames(string rootDir)
+    {
+        string ghDll = Path.Combine(rootDir, "GameHelper.dll");
+        if (!File.Exists(ghDll)) return 0;
+
+        byte[] rawBytes = File.ReadAllBytes(ghDll);
+        using var ms = new MemoryStream(rawBytes);
+        var resolver = new DefaultAssemblyResolver();
+        resolver.AddSearchDirectory(rootDir);
+        var readerParams = new ReaderParameters { AssemblyResolver = resolver, InMemory = true, ReadSymbols = false };
+        using var mod = ModuleDefinition.ReadModule(ms, readerParams);
+
+        TypeDefinition? overlayType = mod.GetType("GameHelper.Localization.OverlayLocalization");
+        TypeDefinition? settingsType = mod.GetType("GameHelper.Settings.SettingsWindow");
+        if (overlayType == null || settingsType == null)
+        {
+            Console.WriteLine("  [WARN] OverlayLocalization / SettingsWindow not found; skipping plugin name localization");
+            return 0;
+        }
+
+        bool changed = false;
+        MethodDefinition? helper = overlayType.Methods.FirstOrDefault(m => m.Name == "__CnPluginDisplayName");
+        if (helper == null)
+        {
+            MethodDefinition? tMethod = overlayType.Methods.FirstOrDefault(m =>
+                m.Name == "T" && m.Parameters.Count == 2 &&
+                m.Parameters[0].ParameterType.FullName == "System.String" &&
+                m.Parameters[1].ParameterType.FullName == "System.String");
+            if (tMethod == null)
+            {
+                Console.WriteLine("  [WARN] OverlayLocalization.T(string,string) not found; skipping plugin name localization");
+                return 0;
+            }
+            helper = new MethodDefinition(
+                "__CnPluginDisplayName",
+                MethodAttributes.Assembly | MethodAttributes.Static | MethodAttributes.HideBySig,
+                mod.TypeSystem.String);
+            helper.Parameters.Add(new ParameterDefinition("name", ParameterAttributes.None, mod.TypeSystem.String));
+            var concat = mod.ImportReference(typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) })!);
+            var il = helper.Body.GetILProcessor();
+            il.Emit(OpCodes.Ldstr, "plugin.display.");
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Call, concat);
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Call, tMethod);
+            il.Emit(OpCodes.Ret);
+            overlayType.Methods.Add(helper);
+            changed = true;
+            Console.WriteLine("  [OK] Injected OverlayLocalization.__CnPluginDisplayName(string)");
+        }
+
+        int patched = 0;
+        foreach (var method in settingsType.Methods)
+        {
+            if (!method.HasBody) continue;
+            var il = method.Body.GetILProcessor();
+            var instructions = method.Body.Instructions;
+            for (int i = 0; i < instructions.Count; i++)
+            {
+                var ins = instructions[i];
+                if (ins.OpCode != OpCodes.Callvirt && ins.OpCode != OpCodes.Call) continue;
+                if (ins.Operand is not MethodReference mr) continue;
+                if (mr.Name != "get_Name" || mr.DeclaringType?.Name != "PluginContainer") continue;
+
+                Instruction? next = NextNonNop(instructions, i);
+                if (next != null && next.Operand is MethodReference already && already.Name == "__CnPluginDisplayName") continue;
+                if (!IsDisplayCallSite(instructions, i, out string reason)) continue;
+
+                il.InsertAfter(ins, Instruction.Create(OpCodes.Call, helper));
+                patched++;
+                changed = true;
+                i++;
+                Console.WriteLine($"  [PATCH] SettingsWindow.{method.Name} @IL_{ins.Offset:x4} -> __CnPluginDisplayName ({reason})");
+            }
+        }
+
+        if (!changed) return 0;
+
+        string tmpPath = ghDll + ".names.tmp";
+        mod.Write(tmpPath, new WriterParameters { WriteSymbols = false });
+
+        // Readback validation before replacing
+        using (var verifyMod = ModuleDefinition.ReadModule(tmpPath))
+        {
+            var vt = verifyMod.GetType("GameHelper.Settings.SettingsWindow");
+            int wrapped = 0;
+            if (vt != null)
+            {
+                foreach (var m in vt.Methods.Where(x => x.HasBody))
+                {
+                    foreach (var ins in m.Body.Instructions)
+                    {
+                        if (ins.Operand is MethodReference r && r.Name == "__CnPluginDisplayName") wrapped++;
+                    }
+                }
+            }
+            Console.WriteLine($"  [VERIFY] patched call sites readable back: {wrapped}");
+        }
+
+        MoveFileSafe(tmpPath, ghDll);
+        return patched;
     }
 
     private static void ConvertLocalizationJsonFiles(string rootDir)
