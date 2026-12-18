@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedUtc": "2026-12-18T05:19:18Z",
+  "generatedUtc": "2026-12-18T08:02:17Z",
   "upstreamVersion": "1.5.20",
   "dryRun": false,
-  "translationMemoryEntries": 1453,
+  "translationMemoryEntries": 1476,
   "summary": {
-    "pluginsScanned": 21,
-    "pluginsWithLocalization": 21,
-    "overlayPlugins": 16,
-    "overlayPluginsConfigured": 20,
+    "pluginsScanned": 23,
+    "pluginsWithLocalization": 23,
+    "overlayPlugins": 18,
+    "overlayPluginsConfigured": 22,
     "rootOverlayApplied": true,
-    "enKeys": 1473,
-    "translatedKeys": 1473,
+    "enKeys": 1488,
+    "translatedKeys": 1488,
     "coveragePercent": 100.0,
     "tmFilledKeys": 0,
     "untranslatedKeys": 0,
@@ -27,9 +27,9 @@
       "QuickStash",
       "Wisps"
     ],
-    "translationMemoryEntries": 1453,
+    "translationMemoryEntries": 1476,
     "translationMemoryManualEntries": 56,
-    "translationMemoryAmbiguousSkipped": 36
+    "translationMemoryAmbiguousSkipped": 40
   },
   "root": {
     "name": "_root",
@@ -61,17 +61,17 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": false,
+      "changed": true,
       "hasEnUs": true
     },
     {
       "name": "Atlas",
-      "enKeys": 229,
-      "zhKeys": 256,
-      "translatedEnKeys": 229,
+      "enKeys": 244,
+      "zhKeys": 271,
+      "translatedEnKeys": 244,
       "coveragePercent": 100.0,
-      "overlayKeys": 256,
-      "overlayApplied": 256,
+      "overlayKeys": 271,
+      "overlayApplied": 271,
       "overlayOnlyKeys": 27,
       "staleKeysDropped": 0,
       "tmFilled": 0,
@@ -191,6 +191,22 @@
       "untranslatedSample": [],
       "changed": false,
       "hasEnUs": true
+    },
+    {
+      "name": "Hiveblood",
+      "enKeys": 0,
+      "zhKeys": 33,
+      "translatedEnKeys": 0,
+      "coveragePercent": 100.0,
+      "overlayKeys": 33,
+      "overlayApplied": 33,
+      "overlayOnlyKeys": 33,
+      "staleKeysDropped": 0,
+      "tmFilled": 0,
+      "untranslatedCount": 0,
+      "untranslatedSample": [],
+      "changed": true,
+      "hasEnUs": false
     },
     {
       "name": "LootTracker",
@@ -383,6 +399,22 @@
       "untranslatedSample": [],
       "changed": true,
       "hasEnUs": true
+    },
+    {
+      "name": "StashValueByZx0",
+      "enKeys": 0,
+      "zhKeys": 32,
+      "translatedEnKeys": 0,
+      "coveragePercent": 100.0,
+      "overlayKeys": 32,
+      "overlayApplied": 32,
+      "overlayOnlyKeys": 32,
+      "staleKeysDropped": 0,
+      "tmFilled": 0,
+      "untranslatedCount": 0,
+      "untranslatedSample": [],
+      "changed": true,
+      "hasEnUs": false
     }
   ]
 }
