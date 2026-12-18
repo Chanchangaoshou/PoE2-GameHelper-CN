@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "lastCheckedUtc": "2026-12-18T08:01:29.7639794Z",
+  "lastCheckedUtc": "2026-12-18T14:38:46.1974439Z",
   "baseDistribution": {
     "repo": "MordWraith/Gamehelper",
-    "trackedVersion": "1.5.20",
-    "trackedCommit": "dc1927824f",
+    "trackedVersion": "1.5.21",
+    "trackedCommit": "73a3203f94",
     "trackedPublishedUtc": "2026-12-17T13:12:01Z",
     "releaseAssetUrl": "https://github.com/MordWraith/Gamehelper/releases/latest/download/manifest.json",
-    "lastCnReleaseTag": "v1.5.20-cn",
-    "lastSyncUtc": "2026-12-18T08:01:29.7639794Z",
+    "lastCnReleaseTag": "v1.5.21-cn",
+    "lastSyncUtc": "2026-12-18T14:38:46.1974439Z",
     "lastLocalizationCoveragePercent": 100.0
   },
   "watchedUpstreams": [
@@ -16,8 +16,8 @@
       "name": "MordWraith/Gamehelper",
       "role": "Primary full package & bundled plugins distribution",
       "branch": "main",
-      "lastSyncedCommit": "dc1927824f",
-      "lastSyncedUtc": "2026-12-17T17:19:09Z",
+      "lastSyncedCommit": "73a3203f94",
+      "lastSyncedUtc": "2026-12-18T14:20:37Z",
       "plugins": [
         "RitualHelper",
         "StashValueByZx0",

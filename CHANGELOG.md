@@ -9,6 +9,29 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号格式为 `v<上游版本>-cn`。
 
+## [v1.5.21-cn] - 2026-12-18
+
+- **上游基线**：`MordWraith/Gamehelper` v1.5.21（上一基线 v1.5.20）；提交 `73a3203f94`，2026-12-18T14:20:37Z；说明：Yokken Update
+
+### 自动本地化与优化
+
+- 已应用中文 overlay 的插件：18/22 个（根目录主程序语言文件 overlay：已应用）
+- 插件翻译覆盖率：1488/1488 键（100.0%）
+- 翻译记忆库自动补全上游新增键：0 个（记忆库条目 1476 条）
+- 清理上游已过时的旧键（如旧键结构残留）：129 个
+- 根目录主程序语言文件：140/140 键（100.0%），自动补全 0 键
+- 上游已移除/改名的 overlay 插件（已跳过）：`CampaignHelper`, `McpBridge`, `QuickStash`, `Wisps`
+- 仍待人工翻译：0 键（全部键均有中文译文）
+
+### 自动构建与发布
+
+- 自动拉取上游整包，重编全部 CN 插件（含全汉化重写版 `Autopot` / `SimpleBars` / `NearestEnemyHighlight` 等）
+- 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库
+- `GhSimplifier convert` 同时为 `GameHelper.dll` 注入 `OverlayLocalization.__CnPluginDisplayName` 补丁，设置界面的插件列表/标题/管理表格自动读取 `plugin.display.*` 中文显示名
+- `RitualHelper` 仅显示价格标签，已移除“诊断定价”多行调试文本（稀有度/底材/art/name/int）
+- 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载
+- 发布产物：`PoE2-GameHelper-CN-Full-1.5.21.zip`、`PoE2-GameHelper-CN-Plugins-1.5.21.zip`
+
 ## [v1.5.20-cn] - 2026-12-18
 
 ### 上游基线

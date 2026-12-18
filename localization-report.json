@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedUtc": "2026-12-18T08:02:17Z",
-  "upstreamVersion": "1.5.20",
+  "generatedUtc": "2026-12-18T14:39:23Z",
+  "upstreamVersion": "1.5.21",
   "dryRun": false,
   "translationMemoryEntries": 1476,
   "summary": {
@@ -29,7 +29,7 @@
     ],
     "translationMemoryEntries": 1476,
     "translationMemoryManualEntries": 56,
-    "translationMemoryAmbiguousSkipped": 40
+    "translationMemoryAmbiguousSkipped": 41
   },
   "root": {
     "name": "_root",
