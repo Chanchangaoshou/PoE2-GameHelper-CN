@@ -1,0 +1,9 @@
+{
+  "name": "LootTracker",
+  "version": "1.0.1",
+  "description": "记录掉落、击杀和本次收益，使用 poe.ninja 价格。",
+  "repository": "https://github.com/yokkenUA/LootTracker",
+  "gameHelper": {
+    "min": "1.5.20"
+  }
+}

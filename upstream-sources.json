@@ -40,8 +40,8 @@
       "name": "yokkenUA/Atlas",
       "role": "Atlas plugin upstream",
       "branch": "main",
-      "lastSyncedCommit": "f9c8a57a2f",
-      "lastSyncedUtc": "2026-12-17T09:24:30Z",
+      "lastSyncedCommit": "f64a5fa1a3",
+      "lastSyncedUtc": "2026-12-17T22:37:32Z",
       "notes": "2026-12-17 Patch 1.0c hf2: offsets, ritual rewards, new maps, faction panel — synced via MordWraith v1.5.19."
     },
     {
@@ -55,8 +55,8 @@
       "name": "yokkenUA/LootTracker",
       "role": "LootTracker upstream",
       "branch": "main",
-      "lastSyncedCommit": "888d8de32b",
-      "lastSyncedUtc": "2026-12-11T17:24:24Z"
+      "lastSyncedCommit": "738ca10d95",
+      "lastSyncedUtc": "2026-12-17T18:27:12Z"
     },
     {
       "name": "yokkenUA/SekhemaHelper",

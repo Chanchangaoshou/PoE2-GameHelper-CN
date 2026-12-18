@@ -81,6 +81,28 @@ foreach ($p in $plugins) {
     }
 }
 
+# Version-specific backport: keep the host's LootTracker DLL and personal configuration.
+if ($PackageVersion -eq '1.5.20') {
+    $atlasOut = Join-Path $pluginsOut 'Atlas'
+    & dotnet build (Join-Path $repoRoot 'plugins/Atlas/Atlas.csproj') -c Release "-p:GameHelperDir=$GameHelperDir" @extraRestore --nologo
+    if ($LASTEXITCODE -ne 0) { throw 'Atlas backport build failed' }
+    New-Item -ItemType Directory -Path $atlasOut -Force | Out-Null
+    Copy-Item (Join-Path $repoRoot 'plugins/Atlas/bin/Release/net10.0-windows7.0/Atlas.dll') $atlasOut -Force
+    Copy-Item (Join-Path $repoRoot 'plugins/Atlas/Localization') $atlasOut -Recurse -Force
+    foreach ($name in @('Atlas','LootTracker')) {
+        $dest = Join-Path $pluginsOut $name
+        New-Item -ItemType Directory -Path $dest -Force | Out-Null
+        Copy-Item (Join-Path $repoRoot "plugins/$name/plugin.json") $dest -Force
+        if ($name -eq 'LootTracker') {
+            Copy-Item (Join-Path $repoRoot 'plugins/LootTracker/metaArt.json') $dest -Force
+            $loc = Join-Path $dest 'Localization'
+            New-Item -ItemType Directory -Path $loc -Force | Out-Null
+            Copy-Item (Join-Path $repoRoot 'localization/overlays/LootTracker/zh-CN.json') $loc -Force
+        }
+        if ($RunSimplifier) { Copy-Item "$dest/*" (Join-Path $GameHelperDir "Plugins/$name") -Recurse -Force }
+    }
+}
+
 # Pre-fetch verified HTTP 200 chaos.png icon for RitualHelper
 $ritualTex = Join-Path $pluginsOut 'RitualHelper\Textures'
 New-Item -ItemType Directory -Path $ritualTex -Force | Out-Null

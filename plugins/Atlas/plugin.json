@@ -1,0 +1,9 @@
+{
+  "name": "Atlas",
+  "version": "1.0.1",
+  "description": "异界星图：地图标签、生态区筛选、内容搜索和路线。",
+  "repository": "https://github.com/yokkenUA/Atlas",
+  "gameHelper": {
+    "min": "1.5.20"
+  }
+}
