@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "checkedAtUtc": "2026-12-20",
+  "baseCnCommit": "a59ea1ffb16fef2134450c4b8645d31089146533",
+  "kind": "release-source-imports",
+  "imports": [
+    {
+      "name": "Atlas",
+      "repository": "yokkenUA/Atlas",
+      "tag": "1.0.7",
+      "commit": "ac821ffdb39932b1d99d9784c7816620b0431446",
+      "path": "upstream-imports/Atlas",
+      "note": "現有 backport 為 1.0.1；1.0.7 修正空軍隊欄位，新版需 Gordin 3.0.9+"
+    },
+    {
+      "name": "LootTracker",
+      "repository": "yokkenUA/LootTracker",
+      "tag": "1.0.2",
+      "commit": "085cf1cb04dde3109e63f5a122595fd329eaa489",
+      "path": "upstream-imports/LootTracker",
+      "note": "現有相容層為 1.0.1；新版計價改為混沌石，需保留舊紀錄及門檻語義"
+    },
+    {
+      "name": "RunecraftHelper",
+      "repository": "yokkenUA/RunecraftHelper",
+      "tag": "1.0.1",
+      "commit": "fd7f4120b27928a25bfcd9254fbf2d9e1614ea49",
+      "path": "upstream-imports/RunecraftHelper",
+      "note": "追蹤提交落後 2 個；CN 自編版本，不能用上游 DLL 直接覆蓋"
+    },
+    {
+      "name": "StashUtility",
+      "repository": "AlexanderHel/StashUtility",
+      "tag": "v1.8.0",
+      "commit": "480e46d88d4c823eb3f35d1d03de84b46a78283f",
+      "path": "upstream-imports/StashUtility",
+      "note": "獨立上游已發布；CN 自編版未記錄同一基線，匯入作比對，不宣稱其功能落後"
+    }
+  ],
+  "bundled": {
+    "MordWraith": "v1.5.22",
+    "Gordin": "v3.0.10",
+    "SekhemaHelper": "1.0"
+  }
+}

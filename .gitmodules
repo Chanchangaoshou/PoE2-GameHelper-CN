@@ -1,0 +1,15 @@
+[submodule "upstream-imports/Atlas"]
+	path = upstream-imports/Atlas
+	url = https://github.com/yokkenUA/Atlas.git
+
+[submodule "upstream-imports/LootTracker"]
+	path = upstream-imports/LootTracker
+	url = https://github.com/yokkenUA/LootTracker.git
+
+[submodule "upstream-imports/RunecraftHelper"]
+	path = upstream-imports/RunecraftHelper
+	url = https://github.com/yokkenUA/RunecraftHelper.git
+
+[submodule "upstream-imports/StashUtility"]
+	path = upstream-imports/StashUtility
+	url = https://github.com/AlexanderHel/StashUtility.git
