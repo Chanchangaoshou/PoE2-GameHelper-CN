@@ -9,6 +9,30 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号格式为 `v<上游版本>-cn`。
 
+## [v1.5.24-cn] - 2026-12-21
+
+- **上游基线**：`MordWraith/Gamehelper` v1.5.24（上一基线 v1.5.23）；提交 `45aa181cb9`，2026-12-21T18:34:56Z；说明：Added new Plugin PoBCompare. It uses PoB (doesn't have to be running)…
+
+### 自动本地化与优化
+
+- 已应用中文 overlay 的插件：16/22 个（根目录主程序语言文件 overlay：已应用）
+- 插件翻译覆盖率：1172/1177 键（99.58%）
+- 翻译记忆库自动补全上游新增键：0 个（记忆库条目 1497 条）
+- 根目录主程序语言文件：206/206 键（100.0%），自动补全 0 键
+- 未随本次整包安装的插件（未计入覆盖率）：`Atlas`, `CampaignHelper`, `LootTracker`, `McpBridge`, `QuickStash`, `Wisps`
+- 仍待人工翻译：5 键（运行时自动回退英文，可在下次提交中补充 `localization/overlays/` 或 `localization/tm/zh-CN.json`）
+  - `Radar`：5 键（`settings.path_window`、`paths.title`、`paths.show`、`paths.hide`、`paths.unavailable`）
+
+### 自动构建与发布
+
+- 自动拉取上游整包，重编全部 CN 插件（含全汉化重写版 `Autopot` / `SimpleBars` / `NearestEnemyHighlight` 等）
+- 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库
+- `GhSimplifier convert` 同时为 `GameHelper.dll` 注入 `OverlayLocalization.__CnPluginDisplayName` 补丁，设置界面的插件列表/标题/管理表格自动读取 `plugin.display.*` 中文显示名
+- `RitualHelper` 仅显示价格标签，已移除“诊断定价”多行调试文本（稀有度/底材/art/name/int）
+- 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载
+- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas、LootTracker、RunecraftHelper 和 RitualHelper 独立版简中资源，使用方法见目录内 README.md。
+- 发布产物：`PoE2-GameHelper-CN-Full-1.5.24.zip`、`PoE2-GameHelper-CN-Plugins-1.5.24.zip`
+
 ## [v1.5.23-cn] - 2026-12-20
 
 - **上游基线**：`MordWraith/Gamehelper` v1.5.23（上一基线 v1.5.22）；提交 `dd0ef503cd`，2026-12-20T09:47:25Z。上游已将若干插件拆分为独立安装；中文整包保留原有定制版。
