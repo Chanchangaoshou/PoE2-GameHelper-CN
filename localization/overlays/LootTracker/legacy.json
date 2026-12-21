@@ -1,0 +1,14 @@
+{
+  "lt.notify_min": {
+    "en": "Min value to notify (ex)",
+    "zh": "拾取提示最低价值（崇高石）"
+  },
+  "lt.notify_min_hint": {
+    "en": "Only pickups worth at least this many Exalted toast. Unpriced items never toast.",
+    "zh": "仅当拾取物品的价值达到此数量的崇高石时才会提示。未定价的物品不提示。"
+  },
+  "lt.divine_only_hint": {
+    "en": "Hide the Exalted figures everywhere on the overlay and show Divine instead\n(including fractions, e.g. 0.5 div). Falls back to Exalted until the rate is known.",
+    "zh": "将叠加层中的崇高石价格换算成神圣石显示（可含小数，例如 0.5 神圣石）。\n获取汇率前仍显示崇高石价格。"
+  }
+}

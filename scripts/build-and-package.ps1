@@ -97,7 +97,12 @@ if ($PackageVersion -eq '1.5.20') {
             Copy-Item (Join-Path $repoRoot 'plugins/LootTracker/metaArt.json') $dest -Force
             $loc = Join-Path $dest 'Localization'
             New-Item -ItemType Directory -Path $loc -Force | Out-Null
-            Copy-Item (Join-Path $repoRoot 'localization/overlays/LootTracker/zh-CN.json') $loc -Force
+            # The 1.5.20 plugin ZIP is created from pluginsOut, not the localized host tree.
+            $lt = Join-Path $repoRoot 'localization/overlays/LootTracker'
+            $texts = Get-Content (Join-Path $lt 'zh-CN.json') -Raw | ConvertFrom-Json -AsHashtable
+            $legacy = Get-Content (Join-Path $lt 'legacy.json') -Raw | ConvertFrom-Json -AsHashtable
+            foreach ($key in $legacy.Keys) { $texts[$key] = $legacy[$key].zh }
+            $texts | ConvertTo-Json | Set-Content (Join-Path $loc 'zh-CN.json') -Encoding utf8
         }
         if ($RunSimplifier) { Copy-Item "$dest/*" (Join-Path $GameHelperDir "Plugins/$name") -Recurse -Force }
     }
@@ -162,15 +167,30 @@ if ($RunSimplifier) {
 }
 
 if ($CreateZip) {
+    # Never create empty plugin directories or overwrite CN forks for optional upstream installs.
+    $optionalOut = Join-Path $OutputDir 'Optional-zh-CN'
+    $languageFiles = @{
+        Atlas           = 'localization/overlays/Atlas/zh-CN.json'
+        LootTracker     = 'localization/overlays/LootTracker/zh-CN.json'
+        RunecraftHelper = 'localization/standalone/RunecraftHelper/zh-CN.json'
+        RitualHelper    = 'localization/standalone/RitualHelper/zh-CN.json'
+    }
+    foreach ($name in $languageFiles.Keys) {
+        $loc = Join-Path $optionalOut "$name/Localization"
+        New-Item -ItemType Directory -Path $loc -Force | Out-Null
+        Copy-Item -LiteralPath (Join-Path $repoRoot $languageFiles[$name]) -Destination $loc -Force
+    }
+    Copy-Item -LiteralPath (Join-Path $repoRoot 'localization/standalone/README.md') -Destination $optionalOut -Force
+
     $pluginsZip = Join-Path $OutputDir "PoE2-GameHelper-CN-Plugins-$PackageVersion.zip"
     if (Test-Path $pluginsZip) { Remove-Item $pluginsZip -Force }
-    Compress-Archive -Path $pluginsOut -DestinationPath $pluginsZip -CompressionLevel Optimal
+    Compress-Archive -Path $pluginsOut, $optionalOut -DestinationPath $pluginsZip -CompressionLevel Optimal
     Write-Host "Created plugins archive (extract to GameHelper root): $pluginsZip"
 
     if ($RunSimplifier) {
         $fullZip = Join-Path $OutputDir "PoE2-GameHelper-CN-Full-$PackageVersion.zip"
         if (Test-Path $fullZip) { Remove-Item $fullZip -Force }
-        Compress-Archive -Path "$GameHelperDir\*" -DestinationPath $fullZip -CompressionLevel Optimal
+        Compress-Archive -Path "$GameHelperDir\*", $optionalOut -DestinationPath $fullZip -CompressionLevel Optimal
         Write-Host "Created full CN archive: $fullZip"
     }
 }

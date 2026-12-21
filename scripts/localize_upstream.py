@@ -23,6 +23,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import sys
 
 SCHEMA_VERSION = 1
@@ -37,6 +38,17 @@ def load_json(path):
     if not isinstance(data, dict):
         raise ValueError(f'{path}: expected a JSON object')
     return data
+
+
+def load_overlay(path, en):
+    """Same key, different units/parameters: use the old translation only on an exact source match."""
+    overlay = load_json(path)
+    if overlay is not None:
+        legacy = load_json(os.path.join(os.path.dirname(path), 'legacy.json')) or {}
+        for key, pair in legacy.items():
+            if en.get(key) == pair['en']:
+                overlay[key] = pair['zh']
+    return overlay
 
 
 def write_json_if_changed(path, data):
@@ -177,7 +189,7 @@ def build_translation_memory(upstream, repo, overlay_root, manual_tm):
             en = load_dict(os.path.join(loc, 'en-US.json'))
             zh = load_dict(os.path.join(loc, 'zh-CN.json'))
             ingest(en, zh)
-            ov = load_dict(os.path.join(overlay_root, name, 'zh-CN.json'))
+            ov = load_overlay(os.path.join(overlay_root, name, 'zh-CN.json'), en)
             ingest(en, ov)
 
     repo_plugins = os.path.join(repo, 'plugins')
@@ -212,13 +224,19 @@ def process_dir(label, loc_dir, overlay_path, tm, write=True):
     zh_path = os.path.join(loc_dir, 'zh-CN.json')
     en = load_json(en_path) or {}
     existing = load_json(zh_path) or {}
-    overlay = load_json(overlay_path) if overlay_path else None
+    overlay = load_overlay(overlay_path, en) if overlay_path else None
 
     if overlay is None and not os.path.isfile(zh_path):
         # No overlay and no zh-CN.json -> nothing to do (plugin has no localization).
         return None
 
     merged, stats = merge_localization(en, existing, overlay or {}, tm, has_overlay=overlay is not None)
+    # A non-empty translation is not usable if it lost a numbered .NET format argument.
+    for key, source in en.items():
+        if is_translatable(source) and is_translatable(merged.get(key)):
+            pattern = r'(?<!\{)\{\d+[^{}]*\}'
+            if sorted(re.findall(pattern, source)) != sorted(re.findall(pattern, merged[key])):
+                raise ValueError(f'{label}.{key}: format arguments differ between en-US and zh-CN')
     changed = False
     if write and (overlay is not None or os.path.isfile(zh_path)):
         changed = write_json_if_changed(zh_path, merged)
@@ -319,6 +337,12 @@ def main():
         loc_dir = os.path.join(plugins_dir, name, 'Localization')
         has_loc_dir = os.path.isdir(loc_dir)
         overlay_path = os.path.join(overlay_root, name, 'zh-CN.json')
+        # Match the actual release dictionary, not the installed GH version or Git tag.
+        if name in ('RitualHelper', 'RunecraftHelper'):
+            keys = load_json(os.path.join(loc_dir, 'en-US.json')) or {}
+            if ((name == 'RitualHelper' and 'tab.defer' in keys) or
+                    (name == 'RunecraftHelper' and 'exp.strategy' in keys)):
+                overlay_path = os.path.join(repo, 'localization', 'standalone', name, 'zh-CN.json')
         has_overlay = os.path.isfile(overlay_path)
 
         if not has_loc_dir and not has_overlay:

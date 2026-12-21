@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "lastCheckedUtc": "2026-12-20T11:03:24.0201946Z",
+  "lastCheckedUtc": "2026-12-21T10:40:05.8593968Z",
   "baseDistribution": {
     "repo": "MordWraith/Gamehelper",
     "trackedVersion": "1.5.23",
     "trackedCommit": "dd0ef503cd",
-    "trackedPublishedUtc": "2026-12-17T13:12:01Z",
+    "trackedPublishedUtc": "2026-12-20T09:46:34.8948008Z",
     "releaseAssetUrl": "https://github.com/MordWraith/Gamehelper/releases/latest/download/manifest.json",
     "lastCnReleaseTag": "v1.5.23-cn",
-    "lastSyncUtc": "2026-12-20T11:03:24.0201946Z",
-    "lastLocalizationCoveragePercent": 99.15
+    "lastSyncUtc": "2026-12-21T10:45:32Z",
+    "lastLocalizationCoveragePercent": 100.0
   },
   "watchedUpstreams": [
     {
@@ -19,44 +19,61 @@
       "lastSyncedCommit": "dd0ef503cd",
       "lastSyncedUtc": "2026-12-20T09:47:25Z",
       "plugins": [
-        "RitualHelper",
-        "StashValueByZx0",
-        "StashUtility",
+        "AmanamuVoidAlert",
+        "Atlas2",
+        "AuraTracker",
+        "AutoHotKeyTrigger",
+        "Autopot",
+        "Conquerors",
+        "HealthBars",
         "Hiveblood",
         "LootValue",
-        "WSCrafter",
-        "RunecraftHelper"
+        "PickupHelper",
+        "PlayerBuffBar",
+        "PreloadAlert",
+        "Radar",
+        "RitualWispAlert",
+        "SekhemaHelper",
+        "SimpleBars",
+        "StashUtility",
+        "WorldDrawing"
       ]
     },
     {
       "name": "Gordin/GameHelper2",
       "role": "Core offsets, ImportantUiElements, LootValue, Atlas2, PickupHelper, Radar",
       "branch": "main",
-      "lastSyncedCommit": "63e0d7a3e5",
-      "lastSyncedUtc": "2026-12-17T10:50:16Z",
-      "notes": "2026-12-17 commit 1084ac6ccd (PoE2 1.0.0c): RitualRewardGridPath [76,13] -> [80,13] synced to RitualHelper & LootValue; Core AtlasNodeConnectionsVectorOffset 0x5F0 -> 0x5F8 synced via MordWraith v1.5.19."
+      "lastSyncedCommit": "277a7a1e1c",
+      "lastSyncedUtc": "2026-12-19T18:20:52Z",
+      "notes": "已随主包 1.5.23 提供。核对核心、Radar 和 Conquerors 的英语资源，更新插件管理界面中文。",
+      "trackedTag": "v3.0.10"
     },
     {
       "name": "yokkenUA/Atlas",
       "role": "Atlas plugin upstream",
       "branch": "main",
-      "lastSyncedCommit": "f64a5fa1a3",
-      "lastSyncedUtc": "2026-12-17T22:37:32Z",
-      "notes": "2026-12-17 Patch 1.0c hf2: offsets, ritual rewards, new maps, faction panel — synced via MordWraith v1.5.19."
+      "lastSyncedCommit": "4a4477ea9d",
+      "lastSyncedUtc": "2026-12-21T08:56:05Z",
+      "notes": "独立版语言资源；与 Atlas2 冲突，不随整包强制安装。仓库 plugins/Atlas 是 1.5.20 专用回移版。",
+      "trackedTag": "1.0.8"
     },
     {
       "name": "yokkenUA/RunecraftHelper",
       "role": "RunecraftHelper (Expedition & Runecraft) upstream",
       "branch": "main",
-      "lastSyncedCommit": "59c668911a",
-      "lastSyncedUtc": "2026-12-16T14:33:35Z"
+      "lastSyncedCommit": "fd7f4120b2",
+      "lastSyncedUtc": "2026-12-19T19:07:19Z",
+      "trackedTag": "1.0.2",
+      "notes": "1.0.1 与 1.0.2 标签指向同一源码提交。按 1.0.2 发布 ZIP 校对 152 键（比源码多 18 键）。整包保留中文定制版，未合并独立版功能代码。"
     },
     {
       "name": "yokkenUA/LootTracker",
       "role": "LootTracker upstream",
       "branch": "main",
-      "lastSyncedCommit": "738ca10d95",
-      "lastSyncedUtc": "2026-12-17T18:27:12Z"
+      "lastSyncedCommit": "085cf1cb04",
+      "lastSyncedUtc": "2026-12-19T09:30:42Z",
+      "trackedTag": "1.0.2",
+      "notes": "独立版语言资源；新版按混沌石计价，旧版按原英文提示保留崇高石单位。"
     },
     {
       "name": "yokkenUA/SekhemaHelper",
@@ -64,6 +81,24 @@
       "branch": "main",
       "lastSyncedCommit": "449c9b521f",
       "lastSyncedUtc": "2026-12-11T17:24:24Z"
+    },
+    {
+      "name": "MordWraith/RitualHelper",
+      "role": "Standalone plugin UI tracking (CN fork retained)",
+      "branch": "master",
+      "lastSyncedCommit": "fc306fd387",
+      "lastSyncedUtc": "2026-12-20T08:48:59Z",
+      "trackedTag": "v1.0.0",
+      "notes": "独立版语言资源，含延后兑换标记。整包仍使用仓库的中文定制版。"
+    },
+    {
+      "name": "MordWraith/StashValue",
+      "role": "Standalone plugin UI tracking (CN fork retained)",
+      "branch": "main",
+      "lastSyncedCommit": "7fd1195b17",
+      "lastSyncedUtc": "2026-12-20T09:34:26Z",
+      "trackedTag": "v1.2.0",
+      "notes": "仅核对版本与界面。独立版使用硬编码文本，不支持语言包；中文整包继续使用 StashValueByZx0 定制版。"
     }
   ]
 }

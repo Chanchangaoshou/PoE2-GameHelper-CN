@@ -767,6 +767,27 @@ internal static class Program
             if (!method.HasBody) continue;
             var il = method.Body.GetILProcessor();
             var instructions = method.Body.Instructions;
+
+            // GH2 3.0.10 displays a local name in the first column, not a direct
+            // PluginContainer.Name call. Translate only the displayed value: the
+            // updater still needs the original name for comparisons and actions.
+            if (method.Name == "DrawPluginRow")
+            {
+                var firstCell = instructions.SkipWhile(i => i.Operand is not MethodReference { Name: "TableNextRow" })
+                    .Skip(1).SkipWhile(i => i.Operand is not MethodReference { Name: "TableNextColumn" })
+                    .Skip(1).TakeWhile(i => i.Operand is not MethodReference { Name: "TableNextColumn" });
+                var text = firstCell.FirstOrDefault(i => i.OpCode == OpCodes.Call &&
+                    i.Operand is MethodReference { Name: "TextUnformatted", DeclaringType.Name: "ImGui" } display &&
+                    display.Parameters.Count == 1 && display.Parameters[0].ParameterType.MetadataType == MetadataType.String);
+                if (text?.Previous?.OpCode.Code is Code.Ldloc or Code.Ldloc_S or Code.Ldloc_0 or Code.Ldloc_1 or Code.Ldloc_2 or Code.Ldloc_3)
+                {
+                    il.InsertBefore(text, Instruction.Create(OpCodes.Call, helper));
+                    patched++;
+                    changed = true;
+                    Console.WriteLine("  [PATCH] SettingsWindow.DrawPluginRow -> __CnPluginDisplayName (plugin-table)");
+                }
+            }
+
             for (int i = 0; i < instructions.Count; i++)
             {
                 var ins = instructions[i];

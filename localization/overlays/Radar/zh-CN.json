@@ -8,7 +8,7 @@
   "icon_picker.path": "路径",
   "icon_picker.window": "图标选择器（双击选择项目）",
   "icons.abyss": "深渊图标",
-  "icons.abyss.help": "深渊节点图标。'Other' 会匹配其余任意 Abyss 路径实体。",
+  "icons.abyss.help": "暗色图标表示深渊坑洞的预估位置。已关闭的坑洞会隐藏，路径只指向剩余坑洞中最近的一个。",
   "icons.azmeri_spirits": "阿兹莫里之灵",
   "icons.base_game": "基础游戏图标",
   "icons.base_game.help": "障碍图标可从 Delve Icons 类别设置，例如 'Blockage OR DelveWall'",
@@ -109,5 +109,18 @@
   "window.large_map_culling": "大地图裁剪窗口",
   "window.large_map_culling.help": "这是大地图图标的裁剪窗口。窗口外的大地图图标会自动隐藏。你可以自由更改此窗口的位置/大小。尺寸满意后，双击此窗口。之后可从设置菜单重新打开。",
   "icons.supplies": "补给",
-  "icons.supplies.help": "显示补给箱及其路径，直到被打开。"
+  "icons.supplies.help": "显示补给箱及其路径，直到被打开。",
+  "settings.map_content": "显示地图内容",
+  "settings.content_offset": "地图内容偏移",
+  "settings.content_size": "地图内容图标大小",
+  "content.title": "地图内容",
+  "content.abyss": "深渊",
+  "content.unknown_spirit": "阿兹莫里之灵（类型未知）",
+  "content.essence": "精华",
+  "icons.essence": "精华图标",
+  "icons.essence.help": "在遭遇激活前显示精华水晶及其路径。",
+  "content.ritual": "祭祀",
+  "content.runestones": "符文石",
+  "content.breach": "裂隙",
+  "content.breach_stronghold": "裂隙要塞"
 }

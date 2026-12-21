@@ -224,9 +224,9 @@ public sealed class StashValueCore : PCore<StashValueSettings>
 		ImportantUiElements gameUi = Core.States.InGameStateObject.GameUi;
 		if (gameUi != null)
 		{
-			ImGui.Text($"LeftPanel: {((IntPtr)((RemoteObjectBase)gameUi.LeftPanel).Address).ToString("X")} | Visible: {gameUi.LeftPanel.IsVisible} | Slots: {cachedLeftSlots.Count}");
-			ImGui.Text($"RightPanel: {((IntPtr)((RemoteObjectBase)gameUi.RightPanel).Address).ToString("X")} | Visible: {gameUi.RightPanel.IsVisible} | Slots: {cachedRightSlots.Count}");
-			ImGui.Text($"Detected item offset: +0x{detectedItemOffset:X} ({detectedItemOffset})");
+			ImGui.Text($"左侧面板：{((IntPtr)((RemoteObjectBase)gameUi.LeftPanel).Address).ToString("X")} | 可见：{gameUi.LeftPanel.IsVisible} | 槽位：{cachedLeftSlots.Count}");
+			ImGui.Text($"右侧面板：{((IntPtr)((RemoteObjectBase)gameUi.RightPanel).Address).ToString("X")} | 可见：{gameUi.RightPanel.IsVisible} | 槽位：{cachedRightSlots.Count}");
+			ImGui.Text($"检测到的物品偏移：+0x{detectedItemOffset:X} ({detectedItemOffset})");
 		}
 		else
 		{
@@ -236,17 +236,17 @@ public sealed class StashValueCore : PCore<StashValueSettings>
 		if (serverDataObject != null)
 		{
 			Dictionary<InventoryName, nint> dictionary = typeof(ServerData).GetProperty("PlayerInventories", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(serverDataObject) as Dictionary<InventoryName, nint>;
-			ImGui.Text("PlayerInventories: " + ((dictionary != null) ? "已找到" : "未找到"));
+			ImGui.Text("玩家物品栏：" + ((dictionary != null) ? "已找到" : "未找到"));
 			if (dictionary != null)
 			{
 				foreach (KeyValuePair<InventoryName, nint> item in dictionary)
 				{
-					ImGui.Text($"Inv {item.Key} ({(int)item.Key}): {((IntPtr)item.Value).ToString("X")}");
+					ImGui.Text($"物品栏 {item.Key} ({(int)item.Key}): {((IntPtr)item.Value).ToString("X")}");
 				}
 				if (stashInventory != null)
 				{
-					ImGui.Text("Stash Inventory Address: " + ((IntPtr)((RemoteObjectBase)stashInventory).Address).ToString("X"));
-					ImGui.Text($"Stash Inventory Items: {stashInventory.Items.Count}");
+					ImGui.Text("仓库物品栏地址：" + ((IntPtr)((RemoteObjectBase)stashInventory).Address).ToString("X"));
+					ImGui.Text($"仓库物品数：{stashInventory.Items.Count}");
 				}
 			}
 		}

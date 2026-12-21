@@ -91,7 +91,7 @@ def build_entry(tag, version, check, report, date_str):
         )
         skipped = s.get('skippedOverlays') or []
         if skipped:
-            lines.append(f"- 上游已移除/改名的 overlay 插件（已跳过）：{', '.join(f'`{x}`' for x in skipped)}")
+            lines.append(f"- 未随本次整包安装的插件（未计入覆盖率）：{', '.join(f'`{x}`' for x in skipped)}")
         untranslated_total = s.get('untranslatedKeys', 0) + s.get('rootUntranslatedCount', 0)
         if untranslated_total > 0:
             lines.append(f"- 仍待人工翻译：{untranslated_total} 键（运行时自动回退英文，可在下次提交中补充 `localization/overlays/` 或 `localization/tm/zh-CN.json`）")
@@ -113,6 +113,7 @@ def build_entry(tag, version, check, report, date_str):
     lines.append('- `GhSimplifier convert` 同时为 `GameHelper.dll` 注入 `OverlayLocalization.__CnPluginDisplayName` 补丁，设置界面的插件列表/标题/管理表格自动读取 `plugin.display.*` 中文显示名')
     lines.append('- `RitualHelper` 仅显示价格标签，已移除“诊断定价”多行调试文本（稀有度/底材/art/name/int）')
     lines.append('- 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载')
+    lines.append('- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas、LootTracker、RunecraftHelper 和 RitualHelper 独立版简中资源，使用方法见目录内 README.md。')
     lines.append(f'- 发布产物：`PoE2-GameHelper-CN-Full-{version}.zip`、`PoE2-GameHelper-CN-Plugins-{version}.zip`')
     lines.append('')
     return '\n'.join(lines) + '\n'

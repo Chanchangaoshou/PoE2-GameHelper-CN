@@ -18,7 +18,7 @@
   "status.previous": "上次选择",
   "summary.usable": "可用战力 {0:N0}",
   "summary.grid": "阵型 2 × {0}",
-  "summary.siege": "后排 3 格预留给攻城单位",
+  "summary.siege": "后排第 {0} 格预留给攻城单位",
   "summary.required": "需求战力 {0:N0}",
   "summary.suggested": "建议战力 {0:N0}",
   "hint.roster": "请开启你的军队画面以纳入后备部队。",

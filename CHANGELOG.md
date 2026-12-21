@@ -11,17 +11,15 @@
 
 ## [v1.5.23-cn] - 2026-12-20
 
-- **上游基线**：`MordWraith/Gamehelper` v1.5.23（上一基线 v1.5.22）；提交 `dd0ef503cd`，2026-12-20T09:47:25Z；说明：RitualHelper is no longer bundled. Add it in the plugin updater (Sett…
+- **上游基线**：`MordWraith/Gamehelper` v1.5.23（上一基线 v1.5.22）；提交 `dd0ef503cd`，2026-12-20T09:47:25Z。上游已将若干插件拆分为独立安装；中文整包保留原有定制版。
 
-### 自动本地化与优化
+### 简体中文修订（2026-12-21）
 
-- 已应用中文 overlay 的插件：16/22 个（根目录主程序语言文件 overlay：已应用）
-- 插件翻译覆盖率：1162/1172 键（99.15%）
-- 翻译记忆库自动补全上游新增键：3 个（记忆库条目 1426 条）
-- 根目录主程序语言文件：145/206 键（70.39%），自动补全 3 键
-- 上游已移除/改名的 overlay 插件（已跳过）：`Atlas`, `CampaignHelper`, `LootTracker`, `McpBridge`, `QuickStash`, `Wisps`
-- 仍待人工翻译：71 键（运行时自动回退英文，可在下次提交中补充 `localization/overlays/` 或 `localization/tm/zh-CN.json`）
-  - `Radar`：10 键（`settings.map_content`、`settings.content_offset`、`settings.content_size`、`content.title`、`content.unknown_spirit`）
+- 以 GH2 3.0.10 的实际包为准。主程序 206/206，整包插件 1172/1172，补齐此前待译的 71 键；不含独立插件及硬编码文字。
+- 插件管理器新增 Git、安装更新、版本检查和日志提示。修复新版管理表格的中文名称显示；不修改内部插件标识。
+- Radar 补全地图内容和精华等提示，Conquerors 将固定的后排第 3 格改为使用实际位置。按英文原文区分旧版位置和计价单位，检查中英文格式参数。
+- 两个压缩包另附 Optional-zh-CN 语言目录：Atlas 1.0.8（287/287）、LootTracker 1.0.2（88/88）、RunecraftHelper 1.0.2（152/152）、RitualHelper 1.0.0（74/74）。四项以发布 ZIP 验证，不强制安装、不替换中文定制版。
+- RunecraftHelper 1.0.2 的发行包比同一提交的源码多 18 个英文键，已补译。LootTracker 新版使用混沌石计价，1.5.20 回移包保留崇高石。
 
 ### 自动构建与发布
 
