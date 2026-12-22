@@ -4,7 +4,7 @@
   "button.add_poi": "添加 POI",
   "button.delete": "删除",
   "button.reset_reached_paths": "重置已到达路径",
-  "button.reset_reached_paths.tooltip": "再次显示当前地图的所有路径和符文石孔数。",
+  "button.reset_reached_paths.tooltip": "再次显示当前地图的所有路径、深渊节点和符文石孔数。",
   "icon_picker.path": "路径",
   "icon_picker.window": "图标选择器（双击选择项目）",
   "icons.abyss": "深渊图标",
@@ -92,7 +92,7 @@
   "settings.poi_background": "给地形 POI 文本添加黑色背景",
   "settings.poi_path_thickness": "POI 路径粗细",
   "settings.reached_distance": "到达距离",
-  "settings.reached_distance.tooltip": "路径目标/符文石被视为已到达的网格距离。",
+  "settings.reached_distance.tooltip": "路径目标、深渊节点或符文石被视为已到达的网格距离。",
   "settings.runestone_socket_offset.tooltip": "符文石孔数数字的屏幕像素偏移。",
   "settings.runestone_socket_x_offset": "符文石孔数 X 偏移",
   "settings.runestone_socket_y_offset": "符文石孔数 Y 偏移",
@@ -122,5 +122,10 @@
   "content.ritual": "祭祀",
   "content.runestones": "符文石",
   "content.breach": "裂隙",
+  "settings.path_window": "显示 POI 路径窗口",
+  "paths.title": "POI 路径",
+  "paths.show": "点击显示此路径",
+  "paths.hide": "点击隐藏此路径",
+  "paths.unavailable": "无可用路径",
   "content.breach_stronghold": "裂隙要塞"
 }
