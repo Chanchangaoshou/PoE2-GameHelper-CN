@@ -47,6 +47,7 @@
   "Monster": "怪物",
   "Rarity": "稀有度",
   "Normal": "普通",
+  "Regular": "普通",
   "Magic": "魔法",
   "Rare": "稀有",
   "Unique": "传奇",
@@ -54,5 +55,6 @@
   "Mana": "魔力",
   "Energy Shield": "能量护盾",
   "Spirit": "精魂",
-  "Overlay": "悬浮窗"
+  "Overlay": "悬浮窗",
+  "Untick all": "全部取消"
 }

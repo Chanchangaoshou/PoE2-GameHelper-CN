@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastCheckedUtc": "2026-12-22T08:58:33.5863296Z",
+  "lastCheckedUtc": "2026-12-22T11:15:00Z",
   "baseDistribution": {
     "repo": "MordWraith/Gamehelper",
     "trackedVersion": "1.5.24",
@@ -43,19 +43,19 @@
       "name": "Gordin/GameHelper2",
       "role": "Core offsets, ImportantUiElements, LootValue, Atlas2, PickupHelper, Radar",
       "branch": "main",
-      "lastSyncedCommit": "277a7a1e1c",
-      "lastSyncedUtc": "2026-12-19T18:20:52Z",
-      "notes": "已随主包 1.5.23 提供。核对核心、Radar 和 Conquerors 的英语资源，更新插件管理界面中文。",
-      "trackedTag": "v3.0.10"
+      "lastSyncedCommit": "b671bbaaf1",
+      "lastSyncedUtc": "2026-12-21T14:12:34Z",
+      "notes": "已核对 v3.0.11（UI 父节点快照验证与防环修复，无 PoE2 偏移变更；PoBCompare 73 键与 Radar 129 键已在 1.5.24 整包与 overlay 中 100% 覆盖；主程序核心二进制随 MordWraith/Gamehelper 后续版本同步）。",
+      "trackedTag": "v3.0.11"
     },
     {
       "name": "yokkenUA/Atlas",
       "role": "Atlas plugin upstream",
       "branch": "main",
-      "lastSyncedCommit": "4a4477ea9d",
-      "lastSyncedUtc": "2026-12-21T08:56:05Z",
-      "notes": "独立版语言资源；与 Atlas2 冲突，不随整包强制安装。仓库 plugins/Atlas 是 1.5.20 专用回移版。",
-      "trackedTag": "1.0.8"
+      "lastSyncedCommit": "a428ac5332",
+      "lastSyncedUtc": "2026-12-21T15:58:26Z",
+      "notes": "独立版语言资源；与 Atlas2 冲突，不随整包强制安装。已同步 1.0.9~1.0.10（新增 node+0x363 门锁字节校验、最远缩放区域汇总及分组招募表），补全 14 个新键并更新 atlas.recruit_hint / atlas.faction_diag_hint（共 334 键）。仓库 plugins/Atlas 是 1.5.20 专用回移版。",
+      "trackedTag": "1.0.10"
     },
     {
       "name": "yokkenUA/RunecraftHelper",
