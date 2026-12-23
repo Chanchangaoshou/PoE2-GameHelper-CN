@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastCheckedUtc": "2026-12-22T11:36:00Z",
+  "lastCheckedUtc": "2026-12-23T07:12:46Z",
   "baseDistribution": {
     "repo": "MordWraith/Gamehelper",
     "trackedVersion": "1.5.24",
@@ -52,19 +52,19 @@
       "name": "yokkenUA/Atlas",
       "role": "Atlas plugin upstream",
       "branch": "main",
-      "lastSyncedCommit": "a428ac5332",
-      "lastSyncedUtc": "2026-12-21T15:58:26Z",
-      "notes": "独立版语言资源；与 Atlas2 冲突，不随整包强制安装。已同步 1.0.9~1.0.10（新增 node+0x363 门锁字节校验、最远缩放区域汇总及分组招募表），补全 14 个新键并更新 atlas.recruit_hint / atlas.faction_diag_hint（共 334 键）。仓库 plugins/Atlas 是 1.5.20 专用回移版。",
-      "trackedTag": "1.0.10"
+      "lastSyncedCommit": "b25d62c299",
+      "lastSyncedUtc": "2026-12-22T23:58:35Z",
+      "notes": "独立版语言资源；与 Atlas2 冲突，不随整包强制安装。已同步 1.0.11 及 main HEAD（隐藏已完成玩家藏身处、1.0.3c 藏身处异常图警告及王者之首按数量拆分通货标签），补全 3 个新键（en-US 共 304 键，overlay 含 1.5.20 兼容键共 337 键）。仓库 plugins/Atlas 是 1.5.20 专用回移版。",
+      "trackedTag": "1.0.11"
     },
     {
       "name": "yokkenUA/RunecraftHelper",
       "role": "RunecraftHelper (Expedition & Runecraft) upstream",
       "branch": "main",
-      "lastSyncedCommit": "809652a273",
-      "lastSyncedUtc": "2026-12-21T22:46:05Z",
-      "trackedTag": "1.0.4",
-      "notes": "已核对 1.0.3~1.0.4（新增自动策略、石碑顺序窗口、MISS 警告、Gaining Traction 选项、Positioned+0x1F8 物件尺寸偏移与引爆按钮查找修复），补全独立版语言资源 27 键（共 179/179 键）。整包保留中文定制版，未合并独立版功能代码。"
+      "lastSyncedCommit": "f61e59a9b4",
+      "lastSyncedUtc": "2026-12-22T20:50:23Z",
+      "trackedTag": "1.0.5",
+      "notes": "已核对 1.0.5（物理起爆顺序评分、大型探险右上角汇总、Sentinel 符文、符文石阵计数、MISS 警告修复及仅大型探险符文策略显示地图符文名；无新 PoE2 偏移变更），补全独立版语言资源 7 键（共 186/186 键）。整包保留中文定制版，未合并独立版功能代码。"
     },
     {
       "name": "yokkenUA/LootTracker",
