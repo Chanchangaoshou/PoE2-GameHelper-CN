@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedUtc": "2026-12-22T08:59:13Z",
-  "upstreamVersion": "1.5.24",
+  "generatedUtc": "2026-12-24T09:08:02Z",
+  "upstreamVersion": "1.5.25",
   "dryRun": false,
-  "translationMemoryEntries": 1572,
+  "translationMemoryEntries": 1577,
   "summary": {
     "pluginsScanned": 22,
     "pluginsWithLocalization": 22,
     "overlayPlugins": 17,
     "overlayPluginsConfigured": 23,
     "rootOverlayApplied": true,
-    "enKeys": 1250,
-    "translatedKeys": 1250,
+    "enKeys": 1255,
+    "translatedKeys": 1255,
     "coveragePercent": 100.0,
     "tmFilledKeys": 0,
     "untranslatedKeys": 0,
@@ -29,9 +29,9 @@
       "QuickStash",
       "Wisps"
     ],
-    "translationMemoryEntries": 1572,
+    "translationMemoryEntries": 1577,
     "translationMemoryManualEntries": 56,
-    "translationMemoryAmbiguousSkipped": 32
+    "translationMemoryAmbiguousSkipped": 50
   },
   "root": {
     "name": "_root",
@@ -196,9 +196,9 @@
     },
     {
       "name": "LootValue",
-      "enKeys": 57,
-      "zhKeys": 57,
-      "translatedEnKeys": 57,
+      "enKeys": 62,
+      "zhKeys": 62,
+      "translatedEnKeys": 62,
       "coveragePercent": 100.0,
       "overlayKeys": 57,
       "overlayApplied": 57,
