@@ -11,7 +11,7 @@
 
 ## [v1.5.25-cn] - 2026-12-24
 
-- **上游基线**：`MordWraith/Gamehelper` v1.5.25（上一基线 v1.5.24）；提交 `07b15eb24c`，2026-12-24T06:43:30Z；说明：Gordin Sync（同步 `Gordin/GameHelper2` v3.0.12 PoE 2 1.0.1 核心偏移与 LootValue 功能更新）；同步独立源 `yokkenUA/Atlas` 1.0.12 与 `yokkenUA/RunecraftHelper` 1.0.6 记录
+- **上游基线**：`MordWraith/Gamehelper` v1.5.25（上一基线 v1.5.24）；提交 `07b15eb24c`，2026-12-24T06:43:30Z；说明：Gordin Sync（同步 `Gordin/GameHelper2` v3.0.12 PoE 2 1.0.1 核心偏移与 LootValue 功能更新）；同步独立源 `yokkenUA/Atlas` 1.0.12、`yokkenUA/RunecraftHelper` 1.0.7 与 `yokkenUA/LootTracker` 1.0.3 记录
 
 ### 自动本地化与优化
 
@@ -29,7 +29,7 @@
 - 使用 v1.5.25 `GameHelper.dll` / `GameOffsets.dll` 重编全部 11 个 CN 定制插件，同步 PoE 2 `1.0.1` 核心偏移
 - 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库
 - 通过 .NET 10 CLR `verify-load` 验证全部 25 个插件可正常加载（25 PASS, 0 FAIL）
-- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas 1.0.12、LootTracker 1.0.2、RunecraftHelper 1.0.6 和 RitualHelper 1.0.0 独立版简中资源，使用方法见目录内 README.md。
+- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas 1.0.12、LootTracker 1.0.3、RunecraftHelper 1.0.7 和 RitualHelper 1.0.0 独立版简中资源，使用方法见目录内 README.md。
 - 发布产物：`PoE2-GameHelper-CN-Full-1.5.25.zip`、`PoE2-GameHelper-CN-Plugins-1.5.25.zip`
 
 ## [v1.5.24-cn] - 2026-12-21
