@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedUtc": "2026-12-22T11:23:58Z",
-  "upstreamVersion": "1.5.24",
+  "generatedUtc": "2026-12-24T07:24:33Z",
+  "upstreamVersion": "1.5.25",
   "dryRun": false,
-  "translationMemoryEntries": 1574,
+  "translationMemoryEntries": 1579,
   "summary": {
     "pluginsScanned": 22,
     "pluginsWithLocalization": 22,
     "overlayPlugins": 17,
     "overlayPluginsConfigured": 23,
     "rootOverlayApplied": true,
-    "enKeys": 1250,
-    "translatedKeys": 1250,
+    "enKeys": 1255,
+    "translatedKeys": 1255,
     "coveragePercent": 100.0,
     "tmFilledKeys": 0,
     "untranslatedKeys": 0,
@@ -29,9 +29,9 @@
       "QuickStash",
       "Wisps"
     ],
-    "translationMemoryEntries": 1574,
+    "translationMemoryEntries": 1579,
     "translationMemoryManualEntries": 58,
-    "translationMemoryAmbiguousSkipped": 32
+    "translationMemoryAmbiguousSkipped": 23
   },
   "root": {
     "name": "_root",
@@ -46,7 +46,7 @@
     "tmFilled": 0,
     "untranslatedCount": 0,
     "untranslatedSample": [],
-    "changed": true,
+    "changed": false,
     "hasEnUs": true
   },
   "plugins": [
@@ -63,7 +63,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -79,7 +79,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -111,7 +111,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -127,7 +127,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -143,7 +143,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -191,23 +191,23 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": false
     },
     {
       "name": "LootValue",
-      "enKeys": 57,
-      "zhKeys": 57,
-      "translatedEnKeys": 57,
+      "enKeys": 62,
+      "zhKeys": 62,
+      "translatedEnKeys": 62,
       "coveragePercent": 100.0,
-      "overlayKeys": 57,
-      "overlayApplied": 57,
+      "overlayKeys": 62,
+      "overlayApplied": 62,
       "overlayOnlyKeys": 0,
       "staleKeysDropped": 0,
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -223,7 +223,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -239,7 +239,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -255,7 +255,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -287,7 +287,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -319,7 +319,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -335,7 +335,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -367,7 +367,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -383,7 +383,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": true
     },
     {
@@ -399,7 +399,7 @@
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
-      "changed": true,
+      "changed": false,
       "hasEnUs": false
     }
   ]

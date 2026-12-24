@@ -26,5 +26,7 @@ internal sealed class PriceCacheSnapshot
 	public Dictionary<string, string> MetadataPathToItemName { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
 	public Dictionary<string, string> PathBasenameToItemName { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+	public Dictionary<string, string> UniqueArtBasenameToItemName { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 }
 

@@ -9,6 +9,29 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号格式为 `v<上游版本>-cn`。
 
+## [v1.5.25-cn] - 2026-12-24
+
+- **上游基线**：`MordWraith/Gamehelper` v1.5.25（上一基线 v1.5.24）；提交 `07b15eb24c`，2026-12-24T06:43:30Z；说明：Gordin Sync（同步 `Gordin/GameHelper2` v3.0.12 PoE 2 1.0.1 核心偏移与 LootValue 功能更新）；同步独立源 `yokkenUA/Atlas` 1.0.12 与 `yokkenUA/RunecraftHelper` 1.0.6 记录
+
+### 自动本地化与优化
+
+- 已应用中文 overlay 的插件：17/23 个（根目录主程序语言文件 overlay：已应用）
+- 插件翻译覆盖率：1255/1255 键（100.0%）
+- 翻译记忆库自动补全上游新增键：0 个（记忆库条目 1579 条）
+- 根目录主程序语言文件：206/206 键（100.0%），自动补全 0 键；更新 `settings.about.version` 为 `适用于 PoE2 1.0.1`
+- 补译 `LootValue` 5 个新键（仓库页总价值、最低总价值阈值、千位简写、商店物品诊断与商店物品估价开关）并修复 `未监定` 错字；同步 `Atlas` 1.0.12 独立版 8 个新键（藏身处放置指引与军队标签）
+- 未随本次整包安装的插件（未计入覆盖率）：`Atlas`、`CampaignHelper`、`LootTracker`、`McpBridge`、`QuickStash`、`Wisps`
+- 仍待人工翻译：0 键（全部键均有中文译文）
+
+### 自动构建与发布
+
+- 升级 `plugins/LootValue` 同步上游 v1.5.25（仓库页总价值统计、商店物品估价、千位简写、地面标签传奇匹配与故障转移），同时保留中文客户端 `BaseItemTypeId` 路径映射与防 `Greater Exalted Orb` 15 倍汇率污染修复
+- 使用 v1.5.25 `GameHelper.dll` / `GameOffsets.dll` 重编全部 11 个 CN 定制插件，同步 PoE 2 `1.0.1` 核心偏移
+- 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库
+- 通过 .NET 10 CLR `verify-load` 验证全部 25 个插件可正常加载（25 PASS, 0 FAIL）
+- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas 1.0.12、LootTracker 1.0.2、RunecraftHelper 1.0.6 和 RitualHelper 1.0.0 独立版简中资源，使用方法见目录内 README.md。
+- 发布产物：`PoE2-GameHelper-CN-Full-1.5.25.zip`、`PoE2-GameHelper-CN-Plugins-1.5.25.zip`
+
 ## [v1.5.24-cn] - 2026-12-21
 
 - **上游基线**：`MordWraith/Gamehelper` v1.5.24（上一基线 v1.5.23）；提交 `45aa181cb9`，2026-12-21T18:34:56Z；说明：Added new Plugin PoBCompare. It uses PoB (doesn't have to be running)…

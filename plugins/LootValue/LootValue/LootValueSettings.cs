@@ -9,9 +9,17 @@ public sealed class LootValueSettings : IPSettings
 
 	public bool ShowStashOverlay = true;
 
+	public bool ShowStashTabTotal = true;
+
+	public float MinStashTotalEx = 0f;
+
+	public bool CompactValues = true;
+
 	public bool ShowInventoryOverlay;
 
 	public bool ShowRitualOverlay = true;
+
+	public bool ShowShopOverlay = true;
 
 	public bool ShowCurrencyExchangeOverlay = true;
 
