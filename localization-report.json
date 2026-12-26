@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedUtc": "2026-12-26T03:45:47Z",
-  "upstreamVersion": "1.5.25",
+  "generatedUtc": "2026-12-26T19:33:38Z",
+  "upstreamVersion": "1.5.26",
   "dryRun": false,
-  "translationMemoryEntries": 1579,
+  "translationMemoryEntries": 1456,
   "summary": {
     "pluginsScanned": 22,
     "pluginsWithLocalization": 22,
     "overlayPlugins": 17,
     "overlayPluginsConfigured": 23,
     "rootOverlayApplied": true,
-    "enKeys": 1255,
-    "translatedKeys": 1255,
+    "enKeys": 1124,
+    "translatedKeys": 1124,
     "coveragePercent": 100.0,
     "tmFilledKeys": 0,
     "untranslatedKeys": 0,
@@ -29,9 +29,9 @@
       "QuickStash",
       "Wisps"
     ],
-    "translationMemoryEntries": 1579,
+    "translationMemoryEntries": 1456,
     "translationMemoryManualEntries": 58,
-    "translationMemoryAmbiguousSkipped": 49
+    "translationMemoryAmbiguousSkipped": 48
   },
   "root": {
     "name": "_root",
@@ -372,19 +372,19 @@
     },
     {
       "name": "StashUtility",
-      "enKeys": 131,
+      "enKeys": 0,
       "zhKeys": 150,
-      "translatedEnKeys": 131,
+      "translatedEnKeys": 0,
       "coveragePercent": 100.0,
       "overlayKeys": 150,
       "overlayApplied": 150,
-      "overlayOnlyKeys": 19,
+      "overlayOnlyKeys": 150,
       "staleKeysDropped": 0,
       "tmFilled": 0,
       "untranslatedCount": 0,
       "untranslatedSample": [],
       "changed": true,
-      "hasEnUs": true
+      "hasEnUs": false
     },
     {
       "name": "StashValueByZx0",

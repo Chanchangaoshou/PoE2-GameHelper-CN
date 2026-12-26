@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "lastCheckedUtc": "2026-12-26T03:45:03.0289781Z",
+  "lastCheckedUtc": "2026-12-26T19:32:56.4629126Z",
   "baseDistribution": {
     "repo": "MordWraith/Gamehelper",
-    "trackedVersion": "1.5.25",
-    "trackedCommit": "07b15eb24c",
+    "trackedVersion": "1.5.26",
+    "trackedCommit": "52e85f877d",
     "trackedPublishedUtc": "2026-12-24T06:43:30Z",
     "releaseAssetUrl": "https://github.com/MordWraith/Gamehelper/releases/latest/download/manifest.json",
-    "lastCnReleaseTag": "v1.5.25-cn",
-    "lastSyncUtc": "2026-12-26T03:45:03.0289781Z",
+    "lastCnReleaseTag": "v1.5.26-cn",
+    "lastSyncUtc": "2026-12-26T19:32:56.4629126Z",
     "lastLocalizationCoveragePercent": 100.0
   },
   "watchedUpstreams": [
@@ -16,8 +16,8 @@
       "name": "MordWraith/Gamehelper",
       "role": "Primary full package & bundled plugins distribution",
       "branch": "main",
-      "lastSyncedCommit": "07b15eb24c",
-      "lastSyncedUtc": "2026-12-24T06:43:30Z",
+      "lastSyncedCommit": "52e85f877d",
+      "lastSyncedUtc": "2026-12-26T16:13:50Z",
       "plugins": [
         "AmanamuVoidAlert",
         "Atlas2",
