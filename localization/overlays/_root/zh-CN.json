@@ -230,6 +230,7 @@
   "plugin.display.NearestEnemyHighlight": "最近敌人高亮",
   "plugin.display.PickupHelper": "拾取助手",
   "plugin.display.PlayerBuffBar": "玩家增益条",
+  "plugin.display.PoBCompare": "PoB 装备对比",
   "plugin.display.PreloadAlert": "预加载警报",
   "plugin.display.QuickStash": "快捷仓库",
   "plugin.display.Radar": "雷达",

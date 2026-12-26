@@ -9,7 +9,8 @@ param(
     [string]$RestoreConfigFile = '',
     [string]$LocalizationReport = '',
     [switch]$SkipLocalization,
-    [string[]]$RemovePaths = @()
+    [string[]]$RemovePaths = @(),
+    [string]$UpstreamZipPath = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -163,6 +164,44 @@ if ($RunSimplifier) {
         $env:PYTHONUTF8 = '1'
         & python $locScript --upstream $GameHelperDir --repo $repoRoot --version $PackageVersion --report $LocalizationReport
         if ($LASTEXITCODE -ne 0) { throw "Localization step failed (exit $LASTEXITCODE)" }
+    }
+
+    # Write launcher update.state.json & update.package.json so MordWraith's launcher recognizes
+    # this version as already installed and does NOT re-download raw upstream ZIP on first start
+    # (which would wipe out patched GameHelper.dll, plugin display names, and CN plugins).
+    $chHistPath = Join-Path $GameHelperDir 'changelog-history.json'
+    if (Test-Path $chHistPath) {
+        try {
+            $chHist = Get-Content $chHistPath -Raw | ConvertFrom-Json
+            $relEntry = $chHist.releases | Where-Object { $_.version -eq $PackageVersion } | Select-Object -First 1
+            if (-not $relEntry) { $relEntry = $chHist.releases | Select-Object -First 1 }
+            $published = ''
+            if ($relEntry -and $null -ne $relEntry.published) {
+                if ($relEntry.published -is [DateTime]) {
+                    $published = $relEntry.published.ToUniversalTime().ToString('o')
+                } else {
+                    $published = [string]$relEntry.published
+                }
+            }
+            $pkgHash = ''
+            if (-not [string]::IsNullOrWhiteSpace($UpstreamZipPath) -and (Test-Path $UpstreamZipPath)) {
+                $pkgHash = (Get-FileHash $UpstreamZipPath -Algorithm SHA256).Hash
+            }
+            if (-not [string]::IsNullOrWhiteSpace($published)) {
+                $stateObj = [ordered]@{
+                    lastPublished = $published
+                    lastVersion   = $PackageVersion
+                }
+                if (-not [string]::IsNullOrWhiteSpace($pkgHash)) {
+                    $stateObj['packageHash'] = $pkgHash
+                    @{ packageHash = $pkgHash } | ConvertTo-Json | Set-Content (Join-Path $GameHelperDir 'update.package.json') -Encoding utf8
+                }
+                $stateObj | ConvertTo-Json | Set-Content (Join-Path $GameHelperDir 'update.state.json') -Encoding utf8
+                Write-Host "Wrote update.state.json (v$PackageVersion, published=$published, hash=$pkgHash) to prevent launcher overwrite."
+            }
+        } catch {
+            Write-Warning "Failed to write update.state.json: $($_.Exception.Message)"
+        }
     }
 }
 

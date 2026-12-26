@@ -97,6 +97,7 @@ jobs:
             -OutputDir $distDir `
             -PackageVersion $ver `
             -RemovePaths $rmPaths `
+            -UpstreamZipPath (Resolve-Path 'work\upstream.zip').Path `
             -RunSimplifier `
             -CreateZip `
             -LocalizationReport (Join-Path (Resolve-Path '.').Path 'localization-report.json')
