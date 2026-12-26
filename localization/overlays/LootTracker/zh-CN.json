@@ -86,5 +86,21 @@
   "lt.status_zero_rows": "poe.ninja 已响应，但该联盟没有任何数据行。请检查联盟名称：必须是带空格的\nAPI 名称（如 \"Runes of Aldur\"），而不是网页别名（\"runesofaldur\"）。",
   "plugin.description": "按 poe.ninja 价格统计掉落、击杀数和本次收益。",
   "lt.divine_rate_chaos": "1 神圣石 = {0:F2} 混沌石 = {1:F2} 崇高石",
-  "lt.avg_profit_chaos": "平均收益：{0}"
+  "lt.avg_profit_chaos": "平均收益：{0}",
+  "lt.stash_show": "显示仓库页追踪器",
+  "lt.stash_track": "追踪此仓库页",
+  "lt.stash_this_tab": "当前页：{0} · {1} 神圣石 / 时",
+  "lt.stash_all_tabs": "全部页：{0} · {1} 神圣石 / 时",
+  "lt.stash_stale": "{0} 个分页未在此区域打开 — 显示上次已知价值",
+  "lt.stash_late": "{0} 个子仓库页较晚打开（此前存入的物品未计入）",
+  "lt.stash_missing": "{0}：此仓库中未找到",
+  "lt.stash_untrack": "取消追踪",
+  "lt.stash_hint": "仅支持追踪通货页和普通 / 大仓库页。勾选或取消勾选会开启新的会话。",
+  "lt.poe_ninja": "poe.ninja",
+  "lt.tab_personal": "个人",
+  "lt.tab_stash": "仓库",
+  "lt.col_tab": "仓库页",
+  "lt.col_stash_div": "仓库（神圣石）",
+  "lt.no_stash": "未追踪任何仓库页。请在仓库中勾选“追踪此仓库页”。",
+  "lt.no_stash_hist": "本会话未追踪任何仓库页。"
 }

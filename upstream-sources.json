@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastCheckedUtc": "2026-12-24T19:15:00Z",
+  "lastCheckedUtc": "2026-12-26T03:30:00Z",
   "baseDistribution": {
     "repo": "MordWraith/Gamehelper",
     "trackedVersion": "1.5.25",
@@ -53,28 +53,28 @@
       "name": "yokkenUA/Atlas",
       "role": "Atlas plugin upstream",
       "branch": "main",
-      "lastSyncedCommit": "24033f9d4c",
-      "lastSyncedUtc": "2026-12-23T22:50:43Z",
-      "notes": "独立版语言资源；与 Atlas2 冲突，不随整包强制安装。已同步 1.0.12（PoE 2 1.0.1 偏移、藏身处奖励放置指引、阵营与联盟区域），补全 8 个新键（en-US 共 312 键，overlay 含 1.5.20 兼容键共 345 键）。仓库 plugins/Atlas 是 1.5.20 专用回移版。",
-      "trackedTag": "1.0.12"
+      "lastSyncedCommit": "70c8402a0a",
+      "lastSyncedUtc": "2026-12-25T18:09:44Z",
+      "notes": "独立版语言资源；与 Atlas2 冲突，不随整包强制安装。已同步 1.0.15（1.0.13 招募能力标签页与 conqabilities.json、1.0.14 藏身处侧边栏与路线起点标记、1.0.15 全盟军编成推荐），补全 10 个新键（en-US 共 322 键，overlay 含 1.5.20 兼容键共 355 键）。仓库 plugins/Atlas 是 1.5.20 专用回移版。",
+      "trackedTag": "1.0.15"
     },
     {
       "name": "yokkenUA/RunecraftHelper",
       "role": "RunecraftHelper (Expedition & Runecraft) upstream",
       "branch": "main",
-      "lastSyncedCommit": "2eafa5d04c",
-      "lastSyncedUtc": "2026-12-24T17:29:16Z",
-      "trackedTag": "1.0.7",
-      "notes": "已核对 1.0.7（普通探险地图技能栏上方新增最贵 2 个巨石单行摘要，普通地图不再显示符文名称；复用既有键，无新增语言键或核心偏移变更，186/186 键 100% 覆盖）。整包保留中文定制版并用 v1.5.25 重新编译同步 CurrentAreaLevel 新偏移，未合并独立版功能代码。"
+      "lastSyncedCommit": "c71b0cf4c9",
+      "lastSyncedUtc": "2026-12-25T17:52:26Z",
+      "trackedTag": "1.0.9",
+      "notes": "已同步 1.0.9（1.0.8 修复多炸药地图 A* 阻塞卡顿、1.0.9 顶部摘要含独立石碑、普通探险符文名开关与摘要文字缩放），补全 4 个新键（en-US 共 190 键，190/190 键 100% 覆盖）。整包保留中文定制版并用 v1.5.25 重新编译同步 CurrentAreaLevel 新偏移，未合并独立版功能代码。"
     },
     {
       "name": "yokkenUA/LootTracker",
       "role": "LootTracker upstream",
       "branch": "main",
-      "lastSyncedCommit": "9a403a40b8",
-      "lastSyncedUtc": "2026-12-23T17:06:03Z",
-      "trackedTag": "1.0.3",
-      "notes": "独立版语言资源（已核对 1.0.3 与后续 9a403a40b8：1.0.3 新增 Forgemarks 与 5 个传奇/圣物分类并拆分 Verisium 底材传奇定价，后续仅切换许可证，无新语言键或偏移变更，88/88 键 100% 覆盖）；新版按混沌石计价，旧版按原英文提示保留崇高石单位。"
+      "lastSyncedCommit": "3f3c2cd74e",
+      "lastSyncedUtc": "2026-12-24T19:25:57Z",
+      "trackedTag": "1.0.4",
+      "notes": "独立版语言资源（已同步 1.0.4：新增仓库页收益与神圣石/小时追踪及个人/仓库双视图），补全 16 个新键（104/104 键 100% 覆盖）；新版按混沌石计价，旧版按原英文提示保留崇高石单位。"
     },
     {
       "name": "yokkenUA/SekhemaHelper",
