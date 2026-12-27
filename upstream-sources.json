@@ -5,7 +5,7 @@
     "repo": "MordWraith/Gamehelper",
     "trackedVersion": "1.5.26",
     "trackedCommit": "52e85f877d",
-    "trackedPublishedUtc": "2026-12-24T06:43:30Z",
+    "trackedPublishedUtc": "2026-12-26T16:12:19.9062028Z",
     "releaseAssetUrl": "https://github.com/MordWraith/Gamehelper/releases/latest/download/manifest.json",
     "lastCnReleaseTag": "v1.5.26-cn",
     "lastSyncUtc": "2026-12-26T19:32:56.4629126Z",
@@ -53,28 +53,28 @@
       "name": "yokkenUA/Atlas",
       "role": "Atlas plugin upstream",
       "branch": "main",
-      "lastSyncedCommit": "70c8402a0a",
-      "lastSyncedUtc": "2026-12-25T18:09:44Z",
-      "notes": "独立版语言资源；与 Atlas2 冲突，不随整包强制安装。已同步 1.0.15（1.0.13 招募能力标签页与 conqabilities.json、1.0.14 藏身处侧边栏与路线起点标记、1.0.15 全盟军编成推荐），补全 10 个新键（en-US 共 322 键，overlay 含 1.5.20 兼容键共 355 键）。仓库 plugins/Atlas 是 1.5.20 专用回移版。",
-      "trackedTag": "1.0.15"
+      "lastSyncedCommit": "a00d3e1676",
+      "lastSyncedUtc": "2026-12-26T23:31:45Z",
+      "notes": "随 1.5.26 中文修订版附独立版，新增 74 条译文，覆盖 396/396，另保留 33 条兼容键。与 Atlas2 二选一。",
+      "trackedTag": "1.0.16"
     },
     {
       "name": "yokkenUA/RunecraftHelper",
       "role": "RunecraftHelper (Expedition & Runecraft) upstream",
       "branch": "main",
-      "lastSyncedCommit": "c71b0cf4c9",
-      "lastSyncedUtc": "2026-12-25T17:52:26Z",
-      "trackedTag": "1.0.9",
-      "notes": "已同步 1.0.9（1.0.8 修复多炸药地图 A* 阻塞卡顿、1.0.9 顶部摘要含独立石碑、普通探险符文名开关与摘要文字缩放），补全 4 个新键（en-US 共 190 键，190/190 键 100% 覆盖）。整包保留中文定制版并用 v1.5.25 重新编译同步 CurrentAreaLevel 新偏移，未合并独立版功能代码。"
+      "lastSyncedCommit": "bde2611c0c",
+      "lastSyncedUtc": "2026-12-26T17:15:53Z",
+      "trackedTag": "1.0.10",
+      "notes": "1.5.26 中文修订版改用独立版，覆盖 190/190；旧中文定制校准选项不适用。"
     },
     {
       "name": "yokkenUA/LootTracker",
       "role": "LootTracker upstream",
       "branch": "main",
-      "lastSyncedCommit": "3f3c2cd74e",
-      "lastSyncedUtc": "2026-12-24T19:25:57Z",
-      "trackedTag": "1.0.4",
-      "notes": "独立版语言资源（已同步 1.0.4：新增仓库页收益与神圣石/小时追踪及个人/仓库双视图），补全 16 个新键（104/104 键 100% 覆盖）；新版按混沌石计价，旧版按原英文提示保留崇高石单位。"
+      "lastSyncedCommit": "9e79cdd54d",
+      "lastSyncedUtc": "2026-12-26T21:43:43Z",
+      "trackedTag": "1.0.6",
+      "notes": "个人和公会仓库页提示已更新，覆盖 104/104，旧版计价单位保留原文匹配。"
     },
     {
       "name": "yokkenUA/SekhemaHelper",
@@ -82,7 +82,8 @@
       "branch": "main",
       "lastSyncedCommit": "bcd93b05b7",
       "lastSyncedUtc": "2026-12-23T17:28:57Z",
-      "notes": "已核对（更新打包引用至 GameHelper 3.0.9 / 1.0.1 构建，无新增语言键）。"
+      "notes": "独立版覆盖 45/45，补齐塞克玛试炼助手中文说明。",
+      "trackedTag": "1.0.1"
     },
     {
       "name": "MordWraith/RitualHelper",
@@ -102,5 +103,28 @@
       "trackedTag": "v1.2.0",
       "notes": "仅核对版本与界面。独立版使用硬编码文本，不支持语言包；中文整包继续使用 StashValueByZx0 定制版。"
     }
-  ]
+  ],
+  "standaloneBundle": {
+    "distribution": "1.5.26",
+    "tag": "v1.5.26-cn.2",
+    "baseSHA256": "ffc94dacb5d9c73bdb9cb7cd486da906025c337d2ea23a8a759e3f41372261be",
+    "plugins": {
+      "Atlas": {
+        "version": "1.0.16",
+        "sha256": "e7ade05769aedeb6ed06f83e218c60b3de448901c35fb4fca57f07b73aefb7f0"
+      },
+      "RunecraftHelper": {
+        "version": "1.0.10",
+        "sha256": "010bbef0e91956fbd170c1bac11cfc11859e525aea570332dbe59a4f14cd1886"
+      },
+      "LootTracker": {
+        "version": "1.0.6",
+        "sha256": "eefc7c80628ad34d2e19028ae8b4c78cf17939f5e9c62b6079741187ca9443e9"
+      },
+      "SekhemaHelper": {
+        "version": "1.0.1",
+        "sha256": "17b4c470e834045dc9ffd7bdb194d7f31c4ec28f4fe868ebbe2d093ddae26941"
+      }
+    }
+  }
 }

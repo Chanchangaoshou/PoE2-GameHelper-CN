@@ -65,5 +65,8 @@
   "status.dump_saved": "已导出（{0} 个增益）：Plugins/PlayerBuffBar/player_buff_dump.txt",
   "tab.bar": "条 {0}",
   "tab.off_suffix": "（关）",
-  "settings.show_totems": "显示图腾"
+  "settings.show_totems": "显示图腾",
+  "section.glory": "技能荣耀值",
+  "settings.glory_help": "显示所选技能的当前及所需荣耀值。荣耀值充足时，技能图标会亮起。",
+  "glory.display": "{0} 荣耀值 {1}/{2}"
 }

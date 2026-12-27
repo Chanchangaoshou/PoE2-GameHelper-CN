@@ -10,6 +10,7 @@ param(
     [string]$LocalizationReport = '',
     [switch]$SkipLocalization,
     [string[]]$RemovePaths = @(),
+    [string]$StandaloneArchiveDir = '',
     [string]$UpstreamZipPath = ''
 )
 
@@ -21,6 +22,16 @@ $plugins = @(
     'EssenceDetector','RunecraftHelper','RitualHelper','StashValueByZx0','StashUtility',
     'Hiveblood','LootValue','WSCrafter','Autopot','SimpleBars','NearestEnemyHighlight'
 )
+# Independent releases are verified against this distribution only. Other versions
+# retain their original build path until a matching bundle has been validated.
+$bundle = (Get-Content (Join-Path $repoRoot 'upstream-sources.json') -Raw | ConvertFrom-Json -AsHashtable).standaloneBundle
+$useBundle = $PackageVersion -eq $bundle.distribution
+if ($useBundle) {
+    if ($UpstreamZipPath -and (Get-FileHash -LiteralPath $UpstreamZipPath).Hash -ne $bundle.baseSHA256) {
+        throw 'Unexpected base distribution SHA256'
+    }
+    $plugins = @($plugins | Where-Object { $_ -notin $bundle.plugins.Keys })
+}
 $pluginAssembly = @{ 'Autopot' = 'AutoPot' }
 if ([string]::IsNullOrWhiteSpace($LocalizationReport)) {
     $LocalizationReport = Join-Path $repoRoot 'localization-report.json'
@@ -32,10 +43,13 @@ if (-not (Test-Path (Join-Path $GameHelperDir 'GameHelper.dll'))) {
 
 foreach ($relRm in $RemovePaths) {
     if ([string]::IsNullOrWhiteSpace($relRm)) { continue }
-    $rmFull = Join-Path $GameHelperDir $relRm
-    if (Test-Path $rmFull) {
+    $base = (Resolve-Path -LiteralPath $GameHelperDir).Path.TrimEnd('\')
+    $rmFull = [IO.Path]::GetFullPath((Join-Path $base $relRm))
+    if (!$rmFull.StartsWith("$base\Plugins\", [StringComparison]::OrdinalIgnoreCase) -or
+        $relRm -notmatch '^Plugins[\\/][A-Za-z0-9_-]+$') { throw "Unexpected removal: $relRm" }
+    if (Test-Path -LiteralPath $rmFull) {
         Write-Host "Removing deprecated upstream path: $relRm"
-        Remove-Item $rmFull -Recurse -Force
+        Remove-Item -LiteralPath $rmFull -Recurse -Force
     }
 }
 
@@ -79,6 +93,36 @@ foreach ($p in $plugins) {
         if (Test-Path $efPath) {
             Copy-Item $efPath (Join-Path $dstPluginDir $extraFile) -Force
         }
+    }
+}
+
+if ($useBundle) {
+    # Never reuse files from an installed client. Supply only release archives,
+    # either from GitHub or from an offline directory with the exact same hashes.
+    foreach ($name in $bundle.plugins.Keys) {
+        $pin = $bundle.plugins[$name]
+        if ($StandaloneArchiveDir) {
+            $archive = Join-Path $StandaloneArchiveDir "$name.zip"
+        } else {
+            $archive = Join-Path $OutputDir "$name-$($pin.version).zip"
+            $url = "https://github.com/yokkenUA/$name/releases/download/$($pin.version)/$name.zip"
+            Invoke-WebRequest -Uri $url -OutFile $archive -MaximumRetryCount 2 -RetryIntervalSec 3
+        }
+        if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $pin.sha256) {
+            throw "Unexpected archive SHA256: $name"
+        }
+        $dst = Join-Path $pluginsOut $name
+        Expand-Archive -LiteralPath $archive -DestinationPath $dst -Force
+        $meta = Get-Content -LiteralPath (Join-Path $dst 'plugin.json') -Raw | ConvertFrom-Json
+        if ($meta.name -ne $name -or $meta.version -ne $pin.version) { throw "Wrong plugin: $name" }
+        $loc = Join-Path $dst 'Localization'
+        foreach ($locale in 'zh-Hant.json','zh-TW.json') {
+            $file = Join-Path $loc $locale
+            if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file -Force }
+        }
+        $source = if ($name -eq 'RunecraftHelper') { 'standalone' } else { 'overlays' }
+        Copy-Item -LiteralPath (Join-Path $repoRoot "localization/$source/$name/zh-CN.json") -Destination $loc -Force
+        $plugins += $name
     }
 }
 
@@ -164,6 +208,17 @@ if ($RunSimplifier) {
         $env:PYTHONUTF8 = '1'
         & python $locScript --upstream $GameHelperDir --repo $repoRoot --version $PackageVersion --report $LocalizationReport
         if ($LASTEXITCODE -ne 0) { throw "Localization step failed (exit $LASTEXITCODE)" }
+        if ($useBundle) {
+            # Both archives must carry the final overlays, not the plugin project's older copies.
+            foreach ($p in ($plugins + @('PlayerBuffBar','AutoHotKeyTrigger'))) {
+                $zh = Join-Path $GameHelperDir "Plugins/$p/Localization/zh-CN.json"
+                if (Test-Path -LiteralPath $zh) {
+                    $dest = Join-Path $pluginsOut "$p/Localization"
+                    New-Item -ItemType Directory -Path $dest -Force | Out-Null
+                    Copy-Item -LiteralPath $zh -Destination $dest -Force
+                }
+            }
+        }
     }
 
     # Write launcher update.state.json & update.package.json so MordWraith's launcher recognizes
@@ -210,6 +265,7 @@ if ($CreateZip) {
     $optionalOut = Join-Path $OutputDir 'Optional-zh-CN'
     $languageFiles = @{
         Atlas           = 'localization/overlays/Atlas/zh-CN.json'
+        SekhemaHelper   = 'localization/overlays/SekhemaHelper/zh-CN.json'
         LootTracker     = 'localization/overlays/LootTracker/zh-CN.json'
         RunecraftHelper = 'localization/standalone/RunecraftHelper/zh-CN.json'
         RitualHelper    = 'localization/standalone/RitualHelper/zh-CN.json'
@@ -232,6 +288,11 @@ if ($CreateZip) {
         Compress-Archive -Path "$GameHelperDir\*", $optionalOut -DestinationPath $fullZip -CompressionLevel Optimal
         Write-Host "Created full CN archive: $fullZip"
     }
+    $verify = Join-Path $repoRoot 'scripts/verify_release.py'
+    $archives = @($pluginsZip)
+    if ($RunSimplifier) { $archives += $fullZip }
+    & python $verify --version $PackageVersion @archives
+    if ($LASTEXITCODE -ne 0) { throw "Release checks failed (exit $LASTEXITCODE)" }
 }
 
 Write-Host "=== Build & package completed cleanly ==="

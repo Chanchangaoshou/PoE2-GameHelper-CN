@@ -70,6 +70,18 @@ def build_entry(tag, version, check, report, date_str):
     lines.append('- **上游基线**：' + '；'.join(upstream_bits))
     lines.append('')
 
+    if version == '1.5.26':
+        lines.extend([
+            '### 中文修订版 · 插件更新',
+            '',
+            '- 整包含主程序和 27 个插件。插件包不含主程序，适用于已有 1.5.26 的用户。两包均不含个人配置和备份。',
+            '- Atlas 1.0.16：补译 74 项，共覆盖 396 个英文键。与 Atlas2 二选一，请勿同时启用。',
+            '- LootTracker 1.0.6：更新个人与公会仓库页提示。SekhemaHelper 1.0.1：补齐塞克玛试炼助手说明。',
+            '- 符文制作助手改用独立版 RunecraftHelper 1.0.10。请先备份原插件和配置；新版不支持旧定制校准项。',
+            '- 主程序沿用 1.5.26 的 GH2 3.0.12 内核。技能荣耀值、战争战利品等为预置译文，不代表已升级至 3.0.14。',
+            '',
+        ])
+
     # --- localization summary
     if report:
         s = report.get('summary', {})
@@ -108,12 +120,12 @@ def build_entry(tag, version, check, report, date_str):
     # --- pipeline
     lines.append('### 自动构建与发布')
     lines.append('')
-    lines.append('- 自动拉取上游整包，重编全部 CN 插件（含全汉化重写版 `Autopot` / `SimpleBars` / `NearestEnemyHighlight` 等）')
+    lines.append('- 自动拉取上游整包，重编本次选用的 CN 插件（含全汉化重写版 `Autopot` / `SimpleBars` / `NearestEnemyHighlight` 等）')
     lines.append('- 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库')
     lines.append('- `GhSimplifier convert` 同时为 `GameHelper.dll` 注入 `OverlayLocalization.__CnPluginDisplayName` 补丁，设置界面的插件列表/标题/管理表格自动读取 `plugin.display.*` 中文显示名')
     lines.append('- `RitualHelper` 仅显示价格标签，已移除“诊断定价”多行调试文本（稀有度/底材/art/name/int）')
     lines.append('- 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载')
-    lines.append('- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas、LootTracker、RunecraftHelper 和 RitualHelper 独立版简中资源，使用方法见目录内 README.md。')
+    lines.append('- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas、LootTracker、RunecraftHelper、SekhemaHelper 和 RitualHelper 独立版简中资源，使用方法见目录内 README.md。')
     lines.append(f'- 发布产物：`PoE2-GameHelper-CN-Full-{version}.zip`、`PoE2-GameHelper-CN-Plugins-{version}.zip`')
     lines.append('')
     return '\n'.join(lines) + '\n'

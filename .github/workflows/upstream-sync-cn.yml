@@ -56,6 +56,11 @@ jobs:
           $info = $raw | ConvertFrom-Json
           "tracked_version=$($info.TrackedVersion)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "latest_version=$($info.LatestDistVersion)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          $bundle = (Get-Content upstream-sources.json -Raw | ConvertFrom-Json).standaloneBundle
+          $tag = "v$($info.LatestDistVersion)-cn"
+          if ($bundle.distribution -eq $info.LatestDistVersion) { $tag = $bundle.tag }
+          if ($tag -notmatch '^v[0-9]+[.][0-9]+[.][0-9]+-cn([.][0-9]+)?$') { throw 'Invalid release tag' }
+          "release_tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "dist_url=$($info.LatestDistUrl)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "dist_update=$($info.DistUpdateNeeded)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           $upstreamUpdates = @($info.Upstreams | Where-Object { $_.Status -eq 'UPDATE_AVAILABLE' })
@@ -117,7 +122,7 @@ jobs:
         run: |
           $info = Get-Content upstream-check.json -Raw | ConvertFrom-Json
           $ver = $info.LatestDistVersion
-          $tag = "v$ver-cn"
+          $tag = '${{ steps.check.outputs.release_tag }}'
           $report = Get-Content localization-report.json -Raw | ConvertFrom-Json
           $cov = $report.summary.coveragePercent
           $translated = $report.summary.translatedKeys
@@ -163,8 +168,9 @@ jobs:
         if: steps.check.outputs.dist_update == 'True' || inputs.force_release == true || github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ steps.check.outputs.latest_version }}-cn
-          name: GameHelper v${{ steps.check.outputs.latest_version }} 简体中文适配版
+          tag_name: ${{ steps.check.outputs.release_tag }}
+          name: GameHelper ${{ steps.check.outputs.release_tag }} 简体中文适配版
+          fail_on_unmatched_files: true
           body_path: release-notes.md
           files: |
             dist/PoE2-GameHelper-CN-Full-${{ steps.check.outputs.latest_version }}.zip

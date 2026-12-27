@@ -42,5 +42,6 @@
   "sk.avoid_merchant": "水量过低时避开商人",
   "sk.avoid_honour_restore": "荣誉过高时避开荣誉恢复",
   "sk.group_afflictions": "折磨",
-  "sk.group_rewards": "奖励"
+  "sk.group_rewards": "奖励",
+  "plugin.description": "为塞克玛试炼的房间评分，并在楼层地图上标出推荐路线。"
 }

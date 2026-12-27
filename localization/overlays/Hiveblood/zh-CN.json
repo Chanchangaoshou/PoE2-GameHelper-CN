@@ -25,7 +25,7 @@
   "hiveblood.status.gain": "+{0:N0} 蜂血",
   "hiveblood.dummy_drag": "拖动以移动。完成后请在设置中关闭占位。",
   "hiveblood.overlay.visit_tree": "Hiveblood：请前往 Genesis Tree",
-  "hiveblood.overlay.amount": "Hiveblood：{0:N0}",
+  "hiveblood.overlay.amount": "巢裔之血：{0:N0}",
   "hiveblood.overlay.gains": "（自上次同步 +{0:N0}）",
   "hiveblood.status.header": "追踪器",
   "hiveblood.status.estimate": "估算：{0:N0}",

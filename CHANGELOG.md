@@ -9,6 +9,37 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号格式为 `v<上游版本>-cn`。
 
+## [v1.5.26-cn.2] - 2026-12-27
+
+- **上游基线**：`MordWraith/Gamehelper` v1.5.26（上一基线 v1.5.26）；提交 `52e85f877d`，2026-12-26T16:13:50Z；说明：Gordin Sync
+
+### 中文修订版 · 插件更新
+
+- 整包含主程序和 27 个插件。插件包不含主程序，适用于已有 1.5.26 的用户。两包均不含个人配置和备份。
+- Atlas 1.0.16：补译 74 项，共覆盖 396 个英文键。与 Atlas2 二选一，请勿同时启用。
+- LootTracker 1.0.6：更新个人与公会仓库页提示。SekhemaHelper 1.0.1：补齐塞克玛试炼助手说明。
+- 符文制作助手改用独立版 RunecraftHelper 1.0.10。请先备份原插件和配置；新版不支持旧定制校准项。
+- 主程序沿用 1.5.26 的 GH2 3.0.12 内核。技能荣耀值、战争战利品等为预置译文，不代表已升级至 3.0.14。
+
+### 自动本地化与优化
+
+- 已应用中文 overlay 的插件：20/23 个（根目录主程序语言文件 overlay：已应用）
+- 插件翻译覆盖率：1681/1681 键（100.0%）
+- 翻译记忆库自动补全上游新增键：0 个（记忆库条目 1719 条）
+- 根目录主程序语言文件：206/206 键（100.0%），自动补全 0 键
+- 未随本次整包安装的插件（未计入覆盖率）：`CampaignHelper`, `McpBridge`, `QuickStash`, `Wisps`
+- 仍待人工翻译：0 键（全部键均有中文译文）
+
+### 自动构建与发布
+
+- 自动拉取上游整包，重编本次选用的 CN 插件（含全汉化重写版 `Autopot` / `SimpleBars` / `NearestEnemyHighlight` 等）
+- 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库
+- `GhSimplifier convert` 同时为 `GameHelper.dll` 注入 `OverlayLocalization.__CnPluginDisplayName` 补丁，设置界面的插件列表/标题/管理表格自动读取 `plugin.display.*` 中文显示名
+- `RitualHelper` 仅显示价格标签，已移除“诊断定价”多行调试文本（稀有度/底材/art/name/int）
+- 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载
+- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas、LootTracker、RunecraftHelper、SekhemaHelper 和 RitualHelper 独立版简中资源，使用方法见目录内 README.md。
+- 发布产物：`PoE2-GameHelper-CN-Full-1.5.26.zip`、`PoE2-GameHelper-CN-Plugins-1.5.26.zip`
+
 ## [v1.5.26-cn] - 2026-12-26
 
 - **上游基线**：`MordWraith/Gamehelper` v1.5.26（上一基线 v1.5.25）；提交 `52e85f877d`，2026-12-26T16:13:50Z；说明：Gordin Sync

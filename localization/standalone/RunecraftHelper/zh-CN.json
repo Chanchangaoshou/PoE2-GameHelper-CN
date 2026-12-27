@@ -123,7 +123,7 @@
   "exp.targets_to_route": "规划目标门槛",
   "exp.monolith_min": "石碑最低价值（崇高石）",
   "exp.monolith_min_hint": "达到该价值（配方直售 + 符文连锁传递收益）的石碑会作为必经锚点绕路；\n低于门槛的石碑顺路炸到时仍会计入，不会强行忽略。",
-  "exp.weight_profiles_hint": "权重配置（可在 F12 → 符文组合助手 → 探险炸坟 中编辑详细权重表）：",
+  "exp.weight_profiles_hint": "权重配置（可在“符文制作助手 → 探险”中编辑详细权重表）：",
   "exp.reward_profile_combo": "奖励配置",
   "exp.buff_profile_combo": "遗物配置",
   "exp.min_markers": "每颗备用炸药最少覆盖标记数",
@@ -188,5 +188,6 @@
   "exp.props_path_tip": "填写实体路径任意片段（不区分大小写），建议匹配末尾名称如 \"ExplodingFill\"。",
   "exp.props_radius_tip": "额外爆炸半径（网格单位；普通炸药 30 格，航海/大型 37 格）。填过大容易高估覆盖范围。",
   "exp.props_remove": "移除",
-  "exp.props_add": "添加可爆物件规则"
+  "exp.props_add": "添加可爆物件规则",
+  "plugin.description": "显示符文组合奖励估价、石碑信息与探险规划。"
 }

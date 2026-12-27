@@ -60,5 +60,7 @@
   "settings.slot_vertical_offset": "仓库/背包垂直偏移",
   "status.loading_provider": "正在从 {0} 加载...",
   "status.switching_provider": "正在切换到 {0}...",
-  "status.automatic_fallback": "已启用自动回退：{0}"
+  "status.automatic_fallback": "已启用自动回退：{0}",
+  "diagnostics.slots.war_spoils": "战争战利品",
+  "settings.show_war_spoils_overlay": "显示战争战利品奖励的价值"
 }
