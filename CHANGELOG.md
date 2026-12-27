@@ -9,6 +9,37 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号格式为 `v<上游版本>-cn`。
 
+## [v1.5.26-cn.3] - 2026-12-27
+
+- **上游基线**：`MordWraith/Gamehelper` v1.5.26（上一基线 v1.5.26）；提交 `52e85f877d`，2026-12-26T16:13:50Z；说明：Gordin Sync
+
+### 中文修订版 · 内核升级至 GH2 3.0.14、本地优化与 16 款社区插件整合
+
+- **主程序内核升级至 `GH2 3.0.14`**（保留 `1.5.26` 启动器兼容与版本标识）：同步上游技能荣耀值（`PlayerBuffBar` / `AutoHotKeyTrigger`）、`LootValue` 战争战利品估价、`Radar` 手柄与深渊坑去重修复、`Buffs.StatusEffects` 原始名合并。
+- **核心配置优化（上游 Bug 修复）**：修复 `JsonHelper` 反序列化列表追加导致 `core_settings.json` 中 `SpecialMiscObjPaths` / `MonstersPathsToIgnore` 每次重启翻倍膨胀的性能问题。
+- **新增集成 16 款完整简体汉化社区插件**：`ItemHighlight`（物品规则高亮 `0.7.0`）、`AtlasRecruits`、`AtlasWorldMap`、`ExchangeHelper`、`LootValuePlus`、`OutpostHelper`、`RecruitTracker`、`RemnantRunes`、`SquireInfo`、`WellWise`（附 6.78 MB 词缀阶级库）、`XPBar`、`AffinityFlow`、`Inspector`、`MapKillCounter`、`AutoPotion`、`AreaTracker`。
+- **独立插件更新**：`LootTracker` 升级至 `1.0.7`（新增排除背包格子 3 条译文），其余保持 `Atlas 1.0.16`、`RunecraftHelper 1.0.10`、`SekhemaHelper 1.0.1`。
+- 整包含主程序和 **43 个插件**；插件包不含主程序，适用于已升级核心的用户。两包均不含任何个人配置、缓存、日志或备份。
+
+### 自动本地化与优化
+
+- 已应用中文 overlay 的插件：34/37 个（根目录主程序语言文件 overlay：已应用）
+- 插件翻译覆盖率：2101/2101 键（100.0%）
+- 翻译记忆库自动补全上游新增键：0 个（记忆库条目 2038 条）
+- 根目录主程序语言文件：206/206 键（100.0%），自动补全 0 键
+- 未随本次整包安装的插件（未计入覆盖率）：`CampaignHelper`, `McpBridge`, `QuickStash`, `Wisps`
+- 仍待人工翻译：0 键（全部键均有中文译文）
+
+### 自动构建与发布
+
+- 自动拉取上游整包，重编本次选用的 CN 插件（含全汉化重写版 `Autopot` / `SimpleBars` / `NearestEnemyHighlight` 等）
+- 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库
+- `GhSimplifier convert` 同时为 `GameHelper.dll` 注入 `OverlayLocalization.__CnPluginDisplayName` 补丁，设置界面的插件列表/标题/管理表格自动读取 `plugin.display.*` 中文显示名
+- `RitualHelper` 仅显示价格标签，已移除“诊断定价”多行调试文本（稀有度/底材/art/name/int）
+- 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载
+- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas、LootTracker、RunecraftHelper、SekhemaHelper 和 RitualHelper 独立版简中资源，使用方法见目录内 README.md。
+- 发布产物：`PoE2-GameHelper-CN-Full-1.5.26.zip`、`PoE2-GameHelper-CN-Plugins-1.5.26.zip`
+
 ## [v1.5.26-cn.2] - 2026-12-27
 
 - **上游基线**：`MordWraith/Gamehelper` v1.5.26（上一基线 v1.5.26）；提交 `52e85f877d`，2026-12-26T16:13:50Z；说明：Gordin Sync
