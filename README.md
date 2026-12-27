@@ -2,13 +2,13 @@
 
 《流放之路 2》（Path of Exile 2 1.0+）GameHelper 插件简体中文适配与自研合集，配套全量插件汉化 overlay、翻译记忆库、自动简体化工具（`GhSimplifier`）与 GitHub Actions 上游自动同步构建流水线。
 
-## GameHelper 1.5.26 中文修订版 / GH2 3.0.12
+## GameHelper 1.5.26 中文修订版（CN.3） / GH2 3.0.14
 
 **[下载最新中文版](https://github.com/Chanchangaoshou/PoE2-GameHelper-CN/releases/latest)**
 
-- **整包 Full**：含主程序和 27 个插件，适合新安装。**插件包 Plugins**：适用于已有的 1.5.26，含 14 个插件及 AutoHotKeyTrigger、PlayerBuffBar 译文，不含主程序。两包都不附个人配置、缓存、日志或备份。
-- 两包均集成 Atlas 1.0.16、LootTracker 1.0.6、RunecraftHelper 1.0.10 和 SekhemaHelper 1.0.1。Atlas 与 Atlas2 只能启用一个。符文制作助手改用独立版，旧定制校准选项不再生效；覆盖升级前请关闭程序，备份原插件及配置。
-- 主程序语言表覆盖 206/206，插件 1,681/1,681，含 Atlas 新增的 74 条译文。数字只统计英文语言表，不包括硬编码文字或预置兼容键，详见[覆盖报告](localization-report.json)。
+- **主程序核心升级至 `GH2 3.0.14`**：在保留 `MordWraith/Gamehelper 1.5.26` 启动器与生态的基础上，同步合并 `Gordin/GameHelper2 v3.0.14` 内核（技能荣耀值 API、`PlayerBuffBar`/`AutoHotKeyTrigger` 荣耀支持、`LootValue` 战争战利品估价、`Radar` 手柄与深渊去重修复、`Buffs.StatusEffects` 原始名合并），并修复上游 `JsonHelper` 每次重启重复追加 `core_settings.json` 列表导致的性能膨胀问题。
+- **整包 Full**：含 `GH2 3.0.14` 主程序和 **43 个插件**，适合新安装或整包升级。**插件包 Plugins**：含 30 个编译/独立中文插件及 `AutoHotKeyTrigger`、`PlayerBuffBar` 译文，不含主程序。两包都不附个人配置、缓存、日志或备份。
+- 独立插件更新为 `Atlas 1.0.16`、`LootTracker 1.0.7`（新增排除背包格子）、`RunecraftHelper 1.0.10` 和 `SekhemaHelper 1.0.1`；另新增集成 **16 款完整简体汉化社区插件**（含 `ItemHighlight 0.7.0` 物品规则高亮、`ExchangeHelper 1.4.0`、`WellWise`、`AtlasWorldMap`、`SquireInfo`、`XPBar`、`AffinityFlow`、`Inspector`、`MapKillCounter`、`AutoPotion`、`AreaTracker`、`AtlasRecruits`、`OutpostHelper`、`RecruitTracker`、`RemnantRunes`、`LootValuePlus`）。同类重叠插件请在插件管理中按需单选启用。
 - 若单独更新插件，可按[语言恢复说明](localization/standalone/README.md)复制对应文件。不要将 `Optional-zh-CN` 整个目录覆盖到 `Plugins`。
 
 ### 1. 中文适配与重写项目（本版构建其中 10 个）
@@ -21,7 +21,7 @@
 | `StashValueByZx0` | 修复+汉化 | 修复 1.0 槽位偏移 `1272 -> 1248` 动态探测、自动迁移旧赛季、精确汇率与中文映射 |
 | `StashUtility` | 修复+汉化 | 修复繁简中文客户端引路石 `MapKeyTier15`/`階級` 阶数解析为 0 导致的高亮失效，补强珠宝/石板中文与路径兼容，全量简体语言文件 |
 | `Hiveblood` | 重写+汉化 | 正则扩展匹配繁简中文「巢裔之血」与全角冒号/倒置语序，全界面中文化 |
-| `LootValue` | 修复+汉化 | 同步 `1.0.0c` `[80, 13]` 祭祀网格路径、修复 15 倍汇率污染、新增 `BaseItemTypeId` 中文路径映射 |
+| `LootValue` | 修复+汉化 | 同步 `3.0.13` 战争战利品（War Spoils）估价、`1.0.0c` `[80, 13]` 祭祀网格路径、修复 15 倍汇率污染、新增 `BaseItemTypeId` 中文路径映射 |
 | `WSCrafter` | 重写+汉化 | 优先偏移 `1248`，精确匹配普通崇高石并拒绝 `Greater`/`Perfect Exalted Orb`，自动化/调试/表格界面全中文化 |
 | `Autopot` | 重写+汉化 | 原版纯英文，重写为 `PluginText` 本地化架构并新增 `Localization/{en-US,zh-CN}.json`（73 键，逻辑模式/状态/原因全中文） |
 | `SimpleBars` | 重写+汉化 | 原版纯英文，重写为 `PluginText` 本地化架构并新增 `Localization/{en-US,zh-CN}.json`（70 键，设置项/血条标签全中文） |
@@ -29,7 +29,7 @@
 
 ### 2. 中文语言覆盖
 
-- `localization/overlays/_root/zh-CN.json` 提供主界面、插件安装与更新、Git 操作、日志和 40 条插件显示名。原插件名仍用于内部标识。
+- `localization/overlays/_root/zh-CN.json` 提供主界面、插件安装与更新、Git 操作、日志和 56 条插件显示名。原插件名仍用于内部标识。
 - CampaignHelper、McpBridge、QuickStash 和 Wisps 仅在对应插件存在时应用，不随本次发布安装。仓库中 `plugins/Atlas` 和 `plugins/LootTracker` 的 1.0.1 回移资源仅用于旧版 1.5.20。
 - 对于同名但原文变化的键，按 `legacy.json` 中的英文原文精确匹配旧译文，避免混用崇高石和混沌石，或给旧版征服者显示多余的占位符。构建会检查中英文格式参数是否一致。
 - 其余外部插件的硬编码文字不在语言包覆盖范围内。仓库不分发用户的配置、缓存或游戏数据。

@@ -72,13 +72,13 @@ def build_entry(tag, version, check, report, date_str):
 
     if version == '1.5.26':
         lines.extend([
-            '### 中文修订版 · 插件更新',
+            '### 中文修订版 · 内核升级至 GH2 3.0.14、本地优化与 16 款社区插件整合',
             '',
-            '- 整包含主程序和 27 个插件。插件包不含主程序，适用于已有 1.5.26 的用户。两包均不含个人配置和备份。',
-            '- Atlas 1.0.16：补译 74 项，共覆盖 396 个英文键。与 Atlas2 二选一，请勿同时启用。',
-            '- LootTracker 1.0.6：更新个人与公会仓库页提示。SekhemaHelper 1.0.1：补齐塞克玛试炼助手说明。',
-            '- 符文制作助手改用独立版 RunecraftHelper 1.0.10。请先备份原插件和配置；新版不支持旧定制校准项。',
-            '- 主程序沿用 1.5.26 的 GH2 3.0.12 内核。技能荣耀值、战争战利品等为预置译文，不代表已升级至 3.0.14。',
+            '- **主程序内核升级至 `GH2 3.0.14`**（保留 `1.5.26` 启动器兼容与版本标识）：同步上游技能荣耀值（`PlayerBuffBar` / `AutoHotKeyTrigger`）、`LootValue` 战争战利品估价、`Radar` 手柄与深渊坑去重修复、`Buffs.StatusEffects` 原始名合并。',
+            '- **核心配置优化（上游 Bug 修复）**：修复 `JsonHelper` 反序列化列表追加导致 `core_settings.json` 中 `SpecialMiscObjPaths` / `MonstersPathsToIgnore` 每次重启翻倍膨胀的性能问题。',
+            '- **新增集成 16 款完整简体汉化社区插件**：`ItemHighlight`（物品规则高亮 `0.7.0`）、`AtlasRecruits`、`AtlasWorldMap`、`ExchangeHelper`、`LootValuePlus`、`OutpostHelper`、`RecruitTracker`、`RemnantRunes`、`SquireInfo`、`WellWise`（附 6.78 MB 词缀阶级库）、`XPBar`、`AffinityFlow`、`Inspector`、`MapKillCounter`、`AutoPotion`、`AreaTracker`。',
+            '- **独立插件更新**：`LootTracker` 升级至 `1.0.7`（新增排除背包格子 3 条译文），其余保持 `Atlas 1.0.16`、`RunecraftHelper 1.0.10`、`SekhemaHelper 1.0.1`。',
+            '- 整包含主程序和 **43 个插件**；插件包不含主程序，适用于已升级核心的用户。两包均不含任何个人配置、缓存、日志或备份。',
             '',
         ])
 

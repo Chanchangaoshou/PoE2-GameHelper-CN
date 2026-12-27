@@ -19,6 +19,8 @@ public sealed class LootValueSettings : IPSettings
 
 	public bool ShowRitualOverlay = true;
 
+	public bool ShowWarSpoilsOverlay = true;
+
 	public bool ShowShopOverlay = true;
 
 	public bool ShowCurrencyExchangeOverlay = true;

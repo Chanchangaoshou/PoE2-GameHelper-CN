@@ -11,7 +11,11 @@ param(
     [switch]$SkipLocalization,
     [string[]]$RemovePaths = @(),
     [string]$StandaloneArchiveDir = '',
-    [string]$UpstreamZipPath = ''
+    [string]$UpstreamZipPath = '',
+    [switch]$SkipGordinUpgrade,
+    [string]$GordinSourceDir = '',
+    [string[]]$ExtraSrcCache = @(),
+    [switch]$SkipExtraPlugins
 )
 
 $ErrorActionPreference = 'Stop'
@@ -39,6 +43,20 @@ if ([string]::IsNullOrWhiteSpace($LocalizationReport)) {
 
 if (-not (Test-Path (Join-Path $GameHelperDir 'GameHelper.dll'))) {
     throw "GameHelper.dll not found under $GameHelperDir"
+}
+
+if ($RunSimplifier -and -not $SkipGordinUpgrade) {
+    $upgradeScript = Join-Path $PSScriptRoot 'upgrade-gordin-core.ps1'
+    if (Test-Path -LiteralPath $upgradeScript) {
+        $upArgs = @{
+            GameHelperDir  = $GameHelperDir
+            ProductVersion = $PackageVersion
+        }
+        if (-not [string]::IsNullOrWhiteSpace($GordinSourceDir)) { $upArgs['GordinSourceDir'] = $GordinSourceDir }
+        if (-not [string]::IsNullOrWhiteSpace($RestoreConfigFile)) { $upArgs['RestoreConfigFile'] = $RestoreConfigFile }
+        & $upgradeScript @upArgs
+        if ($LASTEXITCODE -ne 0) { throw "Gordin core upgrade failed (exit $LASTEXITCODE)" }
+    }
 }
 
 foreach ($relRm in $RemovePaths) {
@@ -123,6 +141,27 @@ if ($useBundle) {
         $source = if ($name -eq 'RunecraftHelper') { 'standalone' } else { 'overlays' }
         Copy-Item -LiteralPath (Join-Path $repoRoot "localization/$source/$name/zh-CN.json") -Destination $loc -Force
         $plugins += $name
+    }
+
+    if (-not $SkipExtraPlugins) {
+        $extraScript = Join-Path $PSScriptRoot 'build-extra-plugins.py'
+        if (Test-Path -LiteralPath $extraScript) {
+            Write-Host '=== Building 16 curated third-party GH2 community plugins ==='
+            $pyArgs = @($extraScript, '--gamehelper-dir', $GameHelperDir, '--output-dir', $OutputDir, '--repo-root', $repoRoot)
+            foreach ($cacheDir in $ExtraSrcCache) {
+                if (-not [string]::IsNullOrWhiteSpace($cacheDir)) {
+                    $pyArgs += @('--src-cache', $cacheDir)
+                }
+            }
+            $env:PYTHONUTF8 = '1'
+            & python @pyArgs
+            if ($LASTEXITCODE -ne 0) { throw "Extra community plugins build failed (exit $LASTEXITCODE)" }
+            $plugins += @(
+                'AtlasRecruits','AtlasWorldMap','ExchangeHelper','ItemHighlight','LootValuePlus',
+                'OutpostHelper','RecruitTracker','RemnantRunes','SquireInfo','WellWise','XPBar',
+                'AffinityFlow','Inspector','MapKillCounter','AutoPotion','AreaTracker'
+            )
+        }
     }
 }
 

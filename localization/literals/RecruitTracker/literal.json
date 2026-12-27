@@ -1,0 +1,9 @@
+{
+  "outpost data looks wrong; the plugin needs an update": "前哨数据异常，请更新插件。",
+  "{outposts.Count} outposts loaded, {this.seen.Count} known": "已加载 {outposts.Count} 个前哨，已记录 {this.seen.Count} 个",
+  "recruit table not loaded by the game yet": "游戏尚未加载招募数据表。",
+  "recruit table could not be read": "无法读取招募数据表。",
+  "recruit table has an unexpected size ({bytes} bytes); the plugin needs an update": "招募数据表大小异常（{bytes} 字节），请更新插件。",
+  "recruit table row {rows.Count} looks wrong; the plugin needs an update": "招募数据表第 {rows.Count} 行异常，请更新插件。",
+  "Last error: {this.lastError.Replace(\"%\", \"%%\", StringComparison.Ordinal)}": "最近一次错误：{this.lastError.Replace(\"%\", \"%%\", StringComparison.Ordinal)}"
+}

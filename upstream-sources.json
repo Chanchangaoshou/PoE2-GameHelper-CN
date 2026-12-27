@@ -42,12 +42,12 @@
     },
     {
       "name": "Gordin/GameHelper2",
-      "role": "Core offsets, ImportantUiElements, LootValue, Atlas2, PickupHelper, Radar",
+      "role": "Core offsets, ImportantUiElements, LootValue, Atlas2, PickupHelper, Radar, PlayerBuffBar, AutoHotKeyTrigger",
       "branch": "main",
-      "lastSyncedCommit": "179a0a0e19",
-      "lastSyncedUtc": "2026-12-24T01:22:10Z",
-      "notes": "已同步 v3.0.12（PoE 2 1.0.1 游戏数据与核心偏移 Life/AreaInstance/AtlasNode/ImportantUiElements、Atlas2 与 Radar 更新，以及 LootValue 仓库页总价值/商店价格显示与 5 个新键；主程序与插件已随 MordWraith/Gamehelper v1.5.25 整包及 plugins/LootValue 定制版 100% 同步）。",
-      "trackedTag": "v3.0.12"
+      "lastSyncedCommit": "245f747b13",
+      "lastSyncedUtc": "2026-12-26T14:51:53Z",
+      "notes": "已升级并同步至 v3.0.14（PoE 2 1.0.1：新增技能荣耀值 Actor.ReadGloryBySkillId/SkillInfo.Rows、PlayerBuffBar/AutoHotKeyTrigger 荣耀支持、LootValue 战争战利品估价、Radar 手柄与深渊去重修复、Buffs.StatusEffects 原始名合并，以及 JsonHelper 列表重复追加修复）。",
+      "trackedTag": "v3.0.14"
     },
     {
       "name": "yokkenUA/Atlas",
@@ -71,10 +71,10 @@
       "name": "yokkenUA/LootTracker",
       "role": "LootTracker upstream",
       "branch": "main",
-      "lastSyncedCommit": "9e79cdd54d",
-      "lastSyncedUtc": "2026-12-26T21:43:43Z",
-      "trackedTag": "1.0.6",
-      "notes": "个人和公会仓库页提示已更新，覆盖 104/104，旧版计价单位保留原文匹配。"
+      "lastSyncedCommit": "f8d8ff1708",
+      "lastSyncedUtc": "2026-12-27T12:23:05Z",
+      "trackedTag": "1.0.7",
+      "notes": "升级至独立版 1.0.7：新增排除背包格子（3 条新键），覆盖 107/107，旧版计价单位保留原文匹配。"
     },
     {
       "name": "yokkenUA/SekhemaHelper",
@@ -106,7 +106,7 @@
   ],
   "standaloneBundle": {
     "distribution": "1.5.26",
-    "tag": "v1.5.26-cn.2",
+    "tag": "v1.5.26-cn.3",
     "baseSHA256": "ffc94dacb5d9c73bdb9cb7cd486da906025c337d2ea23a8a759e3f41372261be",
     "plugins": {
       "Atlas": {
@@ -118,8 +118,8 @@
         "sha256": "010bbef0e91956fbd170c1bac11cfc11859e525aea570332dbe59a4f14cd1886"
       },
       "LootTracker": {
-        "version": "1.0.6",
-        "sha256": "eefc7c80628ad34d2e19028ae8b4c78cf17939f5e9c62b6079741187ca9443e9"
+        "version": "1.0.7",
+        "sha256": "96b883ad1b8addf5a22b402c9238460f34e49caa299fbdc09d407e51f16e6b02"
       },
       "SekhemaHelper": {
         "version": "1.0.1",

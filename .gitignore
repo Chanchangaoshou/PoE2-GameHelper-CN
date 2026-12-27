@@ -18,3 +18,5 @@ NuGet.Config
 work/
 upstream-check.json
 release-notes.md
+__pycache__/
+*.pyc

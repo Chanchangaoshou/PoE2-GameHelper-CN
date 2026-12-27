@@ -1,0 +1,12 @@
+{
+  "Enabled": "启用自动药剂",
+  "Flask Thresholds": "药剂触发阈值",
+  "Life %": "生命阈值（%）",
+  "Mana %": "魔力阈值（%）",
+  "Cooldowns (ms)": "冷却时间（毫秒）",
+  "Life Flask CD": "生命药剂冷却",
+  "Mana Flask CD": "魔力药剂冷却",
+  "Disable in Hideout": "在藏身处禁用",
+  "Disable in Town": "在城镇禁用",
+  "Save": "保存设置"
+}

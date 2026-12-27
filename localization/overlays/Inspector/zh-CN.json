@@ -1,0 +1,6 @@
+{
+  "plugin.description": "只读数据检查器：通过仅限当前 Windows 用户访问的命名管道回答游戏状态与界面树查询（供 GameHelper MCP 桥接或脚本调试使用）。",
+  "settings.pipe_name": "管道名称",
+  "settings.budget_ms": "每帧处理时间上限（毫秒）",
+  "settings.status": "运行状态"
+}

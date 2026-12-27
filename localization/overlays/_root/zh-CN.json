@@ -245,5 +245,21 @@
   "plugin.display.WSCrafter": "引路石制作",
   "plugin.display.WhereAreYouGoing": "前往提示",
   "plugin.display.Wisps": "灵火",
-  "plugin.display.WorldDrawing": "世界绘制"
+  "plugin.display.WorldDrawing": "世界绘制",
+  "plugin.display.AffinityFlow": "仓库亲和自动入库",
+  "plugin.display.AreaTracker": "区域访问记录",
+  "plugin.display.AtlasRecruits": "星图招募列表",
+  "plugin.display.AtlasWorldMap": "异界星图总览",
+  "plugin.display.AutoPotion": "自动药剂",
+  "plugin.display.ExchangeHelper": "通货汇兑助手",
+  "plugin.display.Inspector": "只读数据检查器",
+  "plugin.display.ItemHighlight": "物品规则高亮",
+  "plugin.display.LootValuePlus": "奖励及仓库估价增强",
+  "plugin.display.MapKillCounter": "地图击杀计数",
+  "plugin.display.OutpostHelper": "招募前哨筛选",
+  "plugin.display.RecruitTracker": "招募前哨记录",
+  "plugin.display.RemnantRunes": "探险符文推荐",
+  "plugin.display.SquireInfo": "侍从状态",
+  "plugin.display.WellWise": "灵魂之井助手",
+  "plugin.display.XPBar": "经验进度条"
 }

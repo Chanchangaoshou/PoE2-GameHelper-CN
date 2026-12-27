@@ -1,0 +1,23 @@
+{
+  "plugin.description": "在独立窗口中显示浏览过的异界星图。",
+  "settings.help": "记录星图上的地图位置，并在独立窗口显示。窗口可以移到游戏画面外。",
+  "settings.names": "地图名称",
+  "settings.contents": "地图内容",
+  "settings.connections": "连接路线",
+  "panel.collected": "已记录地图：{0:N0}",
+  "panel.clear": "清除记录",
+  "settings.highlight": "高亮地图",
+  "settings.highlight_clear": "清空",
+  "settings.highlight_hint": "用英文逗号分隔多个名称。",
+  "panel.highlight_none": "未设置高亮：显示所有地图的名称和地形颜色。",
+  "panel.highlight": "仅为以下地图显示名称和颜色：{0}",
+  "panel.clear_confirm": "再次点击确认删除",
+  "settings.fog": "迷雾中的地图",
+  "settings.window": "显示独立窗口",
+  "panel.window_hint": "滚轮缩放，拖动平移，双击跟随位置点，右键显示全图。",
+  "window.title": "异界星图总览",
+  "window.empty": "暂无地图。请先移动星图，或开启显示迷雾中的地图。",
+  "settings.hide_completed_names": "隐藏已完成地图的名称",
+  "settings.hops": "显示前往高亮地图需要经过的地图数",
+  "settings.hops_hint": "数字显示在名称后方。(0) 表示当前可进入，(3) 表示需先经过 3 张地图，(?) 表示路线未知。"
+}

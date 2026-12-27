@@ -102,5 +102,8 @@
   "lt.col_tab": "仓库页",
   "lt.col_stash_div": "仓库（神圣石）",
   "lt.no_stash": "未追踪任何仓库页。请在仓库中勾选“追踪此仓库页”。",
-  "lt.no_stash_hist": "本会话未追踪任何仓库页。"
+  "lt.no_stash_hist": "本会话未追踪任何仓库页。",
+  "lt.excluded_cells": "排除的背包格子",
+  "lt.excluded_cells_hint": "点击格子将其排除（标红）。任何接触到红色格子的物品都不会计入本图\n盈亏统计——适合放进背包切换使用的装备（如魔血 / 猎首）。",
+  "lt.excluded_cells_clear": "全部清除"
 }

@@ -1,0 +1,19 @@
+{
+  "Find recruitment outposts and draw the shortest route from an accessible map.": "标记可招募所选兵种的前哨，并从可进入的地图绘制最短路线。",
+  "Select all": "全选",
+  "Clear selection": "清空选择",
+  "Recruitment outposts: {this.outposts.Count}": "招募前哨：{this.outposts.Count}",
+  "Neutral ({count}/{RecruitCatalog.Neutral.Length})###Neutral": "中立部队（{count}/{RecruitCatalog.Neutral.Length}）###Neutral",
+  "Type": "类型",
+  "All\\0Melee\\0Ranged\\0": "全部\\0近战\\0远程\\0",
+  "Sort": "排序",
+  "Name\\0Best value\\0": "按名称\\0按性价比\\0",
+  "Compare rank": "对比军阶",
+  "Regular\\0Veteran\\0Elite\\0": "普通\\0老兵\\0精英\\0",
+  "Select shown": "选中当前显示的兵种",
+  "Selections apply to all three ranks.": "选中兵种后，将同时追踪该兵种的三个军阶。",
+  "{power:0.#} Power · {unit.Gold}g · {value:0.#}/1k": "战力 {power:0.#} · {unit.Gold} 金 · 每千金 {value:0.#}",
+  "Army Power, Gold, and Power per 1,000 Gold at the selected rank.": "依次显示所选军阶的战力、招募所需金币，以及每 1,000 金币可获得的战力。",
+  "map": "张地图",
+  "maps": "张地图"
+}
