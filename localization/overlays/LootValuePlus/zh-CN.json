@@ -62,5 +62,6 @@
   "settings.min_stash_total": "仓库页最低总价值（ex）",
   "settings.compact_values": "简写千位数（1k）",
   "diagnostics.slots.shop": "商店物品",
-  "settings.show_shop_overlay": "在商店物品上显示价格"
+  "settings.show_shop_overlay": "在商店物品上显示价格",
+  "settings.show_seer_overlay": "在无名先知赠礼上显示价格"
 }

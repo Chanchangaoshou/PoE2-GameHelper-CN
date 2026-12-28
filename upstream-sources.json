@@ -7,7 +7,7 @@
     "trackedCommit": "52e85f877d",
     "trackedPublishedUtc": "2026-12-26T16:12:19.9062028Z",
     "releaseAssetUrl": "https://github.com/MordWraith/Gamehelper/releases/latest/download/manifest.json",
-    "lastCnReleaseTag": "v1.5.26-cn.3",
+    "lastCnReleaseTag": "v1.5.26-cn.4",
     "lastSyncUtc": "2026-12-27T13:10:04.6443285Z",
     "lastLocalizationCoveragePercent": 100.0
   },
@@ -53,19 +53,19 @@
       "name": "yokkenUA/Atlas",
       "role": "Atlas plugin upstream",
       "branch": "main",
-      "lastSyncedCommit": "a00d3e1676",
-      "lastSyncedUtc": "2026-12-26T23:31:45Z",
-      "notes": "随 1.5.26 中文修订版附独立版，新增 74 条译文，覆盖 396/396，另保留 33 条兼容键。与 Atlas2 二选一。",
-      "trackedTag": "1.0.16"
+      "lastSyncedCommit": "596f745de3",
+      "lastSyncedUtc": "2026-12-27T22:34:51Z",
+      "notes": "升级至独立版 1.0.18（含 1.0.17 藏身处 NEW 标记与高价值奖励提醒、内容/目标及招募阶层筛选，1.0.18 星图记忆数据源、非每帧重算路线与增量读取/异步写盘大幅性能优化），新增 14 条译文，覆盖 410/410，另保留 33 条兼容键。与 Atlas2 二选一。",
+      "trackedTag": "1.0.18"
     },
     {
       "name": "yokkenUA/RunecraftHelper",
       "role": "RunecraftHelper (Expedition & Runecraft) upstream",
       "branch": "main",
-      "lastSyncedCommit": "bde2611c0c",
-      "lastSyncedUtc": "2026-12-26T17:15:53Z",
-      "trackedTag": "1.0.10",
-      "notes": "1.5.26 中文修订版改用独立版，覆盖 190/190；旧中文定制校准选项不适用。"
+      "lastSyncedCommit": "a89725699a",
+      "lastSyncedUtc": "2026-12-27T16:29:31Z",
+      "trackedTag": "1.0.11",
+      "notes": "升级至独立版 1.0.11：新增按插槽数保留石碑（2 条新键），覆盖 192/192；旧中文定制校准选项不适用。"
     },
     {
       "name": "yokkenUA/LootTracker",
@@ -106,16 +106,16 @@
   ],
   "standaloneBundle": {
     "distribution": "1.5.26",
-    "tag": "v1.5.26-cn.3",
+    "tag": "v1.5.26-cn.4",
     "baseSHA256": "ffc94dacb5d9c73bdb9cb7cd486da906025c337d2ea23a8a759e3f41372261be",
     "plugins": {
       "Atlas": {
-        "version": "1.0.16",
-        "sha256": "e7ade05769aedeb6ed06f83e218c60b3de448901c35fb4fca57f07b73aefb7f0"
+        "version": "1.0.18",
+        "sha256": "70700d9cb4d626a2c2b5681fcfdaec954a243391358b97e480d0b142a879c866"
       },
       "RunecraftHelper": {
-        "version": "1.0.10",
-        "sha256": "010bbef0e91956fbd170c1bac11cfc11859e525aea570332dbe59a4f14cd1886"
+        "version": "1.0.11",
+        "sha256": "23907532e4d334308d72379193775f942019c7687bf99dae64f3b8af75e1d3c4"
       },
       "LootTracker": {
         "version": "1.0.7",

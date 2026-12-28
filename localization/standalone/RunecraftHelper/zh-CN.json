@@ -189,5 +189,7 @@
   "exp.props_radius_tip": "额外爆炸半径（网格单位；普通炸药 30 格，航海/大型 37 格）。填过大容易高估覆盖范围。",
   "exp.props_remove": "移除",
   "exp.props_add": "添加可爆物件规则",
+  "mono.keep_sockets": "保留插槽数 >= 的石碑",
+  "mono.keep_sockets_hint": "插槽数不少于此值的石碑即使低于估值门槛或没有价格也会保留在地图上\n（价格显示为 0）。在“符文”策略下它也会作为路线锚点。0 = 关闭。",
   "plugin.description": "显示符文组合奖励估价、石碑信息与探险规划。"
 }

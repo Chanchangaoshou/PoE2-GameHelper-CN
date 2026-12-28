@@ -30,8 +30,8 @@ PLUGINS = {
     },
     'AtlasWorldMap': {
         'repo': 'GodMaehwa/AtlasWorldMap',
-        'commit': 'b05351568c6665a192ea88e99b80e76e9b1ce593',
-        'version': '1.0.0',
+        'commit': '2e0684829e9bef3e3cc8b3c36d57e006a0b6aeae',
+        'version': '1.0.2',
         'title': '异界星图总览',
         'implicit': 'enable',
         'subpath': '',
@@ -54,8 +54,8 @@ PLUGINS = {
     },
     'LootValuePlus': {
         'repo': 'Glouthe/LootValuePlus',
-        'commit': 'efd9668ed6117a893427cda330369a9e45c9650d',
-        'version': '1.0.7',
+        'commit': '28b7169675800879d9d6fee851d2ceb421a9f16d',
+        'version': '1.0.8',
         'title': '奖励及仓库估价增强',
         'implicit': 'disable',
         'subpath': '',
@@ -78,8 +78,8 @@ PLUGINS = {
     },
     'RemnantRunes': {
         'repo': 'Glouthe/RemnantRunes',
-        'commit': 'af2a477191102233d607c5118ba7b40876603826',
-        'version': '1.0.7',
+        'commit': 'c7c083dd2b54027eb80ac8f08f446f9405024da0',
+        'version': '1.2.0',
         'title': '探险符文推荐',
         'implicit': 'enable',
         'subpath': '',
@@ -247,6 +247,23 @@ def apply_custom_patches(name: str, code: dict[str, str]):
         s = code['InspectorCore.cs']
         s = s.replace('| client ', '| 客户端：').replace('| served ', '| 已处理请求：').replace('| last error: ', '| 最近错误：')
         code['InspectorCore.cs'] = s
+    elif name == 'RemnantRunes':
+        s = code['AtlasRumourOverlay.cs']
+        old_sec = 'ImGui.TextUnformatted(section.Key.ToString());'
+        new_sec = 'ImGui.TextUnformatted(section.Key switch { IslandKind.Grand => "大型探险", IslandKind.Unique => "传奇地图", _ => "首领" });'
+        assert old_sec in s, 'RemnantRunes section.Key line not found'
+        s = s.replace(old_sec, new_sec)
+        old_combo = '''if (ImGui.BeginCombo("##grade", tier))
+                {
+                    foreach (string value in IslandRumours.Tiers)
+                        if (ImGui.Selectable(value, value == tier))'''
+        new_combo = '''if (ImGui.BeginCombo("##grade", tier == "Hide" ? "隐藏" : tier))
+                {
+                    foreach (string value in IslandRumours.Tiers)
+                        if (ImGui.Selectable(value == "Hide" ? "隐藏" : value, value == tier))'''
+        s_norm = s.replace('\r\n', '\n')
+        assert old_combo in s_norm, 'RemnantRunes grade combo block not found'
+        code['AtlasRumourOverlay.cs'] = s_norm.replace(old_combo, new_combo)
     elif name == 'AreaTracker':
         s = code['AreaTracker.cs']
         old_save = 'GameHelper.Utils.JsonHelper.SafeToFile(this.Settings, new FileInfo(this.SettingPathname));'

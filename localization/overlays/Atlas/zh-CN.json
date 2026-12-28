@@ -427,5 +427,19 @@
   "atlas.content_why_arbiter": "仲裁者",
   "atlas.content_why_recruit": "招募",
   "atlas.content_col_why": "目标",
-  "atlas.content_tab_hint2": "星图路线指向的目标地图共 {0} 张（当前已加载 {1} 张），包括“地图内容”和其他选项卡中的目标。点击打开列表。"
+  "atlas.content_tab_hint2": "星图路线指向的目标地图共 {0} 张（当前已加载 {1} 张），包括“地图内容”和其他选项卡中的目标。点击打开列表。",
+  "atlas.content_filter_all": "全部 ({0})",
+  "atlas.content_filter_hint": "仅显示包含某一项内容的地图",
+  "atlas.content_target_filter_hint": "仅显示某一类目标的地图",
+  "atlas.hideout_alert_add": "添加",
+  "atlas.hideout_alert_add_hint": "奖励名称或其中一部分",
+  "atlas.hideout_alert_away": "相隔 {0} 张地图",
+  "atlas.hideout_alert_more": "……另有 {0} 处",
+  "atlas.hideout_alert_show": "查看",
+  "atlas.hideout_alert_title": "★ 发现高价值藏身处奖励",
+  "atlas.hideout_alerts": "高价值藏身处奖励提醒",
+  "atlas.hideout_alerts_hint": "当尚未查看的藏身处提供下方任意奖励时，在星图顶部弹出横幅提醒。每条规则会匹配包含该关键词的所有奖励（例如 \"Divine\" 会匹配全部神圣石奖励）。",
+  "atlas.hideout_new": "新",
+  "atlas.hideout_new_count": "{0} 个新发现",
+  "atlas.recruit_tiers": "阶层："
 }

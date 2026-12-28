@@ -72,12 +72,18 @@ def build_entry(tag, version, check, report, date_str):
 
     if version == '1.5.26':
         lines.extend([
-            '### 中文修订版 · 内核升级至 GH2 3.0.14、本地优化与 16 款社区插件整合',
+            '### 中文修订版 · GH2 3.0.14 内核、5 款插件上游同步升级与全量简体汉化',
             '',
-            '- **主程序内核升级至 `GH2 3.0.14`**（保留 `1.5.26` 启动器兼容与版本标识）：同步上游技能荣耀值（`PlayerBuffBar` / `AutoHotKeyTrigger`）、`LootValue` 战争战利品估价、`Radar` 手柄与深渊坑去重修复、`Buffs.StatusEffects` 原始名合并。',
-            '- **核心配置优化（上游 Bug 修复）**：修复 `JsonHelper` 反序列化列表追加导致 `core_settings.json` 中 `SpecialMiscObjPaths` / `MonstersPathsToIgnore` 每次重启翻倍膨胀的性能问题。',
-            '- **新增集成 16 款完整简体汉化社区插件**：`ItemHighlight`（物品规则高亮 `0.7.0`）、`AtlasRecruits`、`AtlasWorldMap`、`ExchangeHelper`、`LootValuePlus`、`OutpostHelper`、`RecruitTracker`、`RemnantRunes`、`SquireInfo`、`WellWise`（附 6.78 MB 词缀阶级库）、`XPBar`、`AffinityFlow`、`Inspector`、`MapKillCounter`、`AutoPotion`、`AreaTracker`。',
-            '- **独立插件更新**：`LootTracker` 升级至 `1.0.7`（新增排除背包格子 3 条译文），其余保持 `Atlas 1.0.16`、`RunecraftHelper 1.0.10`、`SekhemaHelper 1.0.1`。',
+            '- **主程序内核 `GH2 3.0.14`**（保留 `1.5.26` 启动器兼容与版本标识）：同步上游技能荣耀值（`PlayerBuffBar` / `AutoHotKeyTrigger`）、`LootValue` 战争战利品估价、`Radar` 手柄与深渊坑去重修复、`Buffs.StatusEffects` 原始名合并，并保留 `JsonHelper` 反序列化列表去重修复（根治 `core_settings.json` 重启翻倍膨胀）。',
+            '- **独立插件同步升级**：',
+            '  - `Atlas` `1.0.16` → **`1.0.18`**（新增 14 键，410/410 全覆盖）：不再每帧重算路线、拖动星图增量读取+异步存盘大幅降低帧耗时；新增未查看藏身处 NEW 标记与高价值奖励横幅提醒、内容/目标与招募阶层筛选，移除重复旧势力声望窗。',
+            '  - `RunecraftHelper` `1.0.10` → **`1.0.11`**（新增 2 键，192/192 全覆盖）：新增按插槽数保留石碑并在符文策略下作为路线锚点。',
+            '  - `LootTracker 1.0.7`、`SekhemaHelper 1.0.1` 保持最新。',
+            '- **16 款社区插件同步升级与简体汉化**：',
+            '  - `AtlasWorldMap` `1.0.0` → **`1.0.2`**（新增 11 键，32/32）：联动 `Atlas`「我的分组」最短路线规划与实时侧栏开关，修复滚动 `EndChild` 绘制异常。',
+            '  - `LootValuePlus` `1.0.7` → **`1.0.8`**（新增 1 键，65/65）：新增无名先知（Nameless Seer）赠礼传奇估价覆盖层。',
+            '  - `RemnantRunes` `1.0.7` → **`1.2.0`**（源码全量简体化）：新增星图岛屿传闻 20 条评级与筛选、S+ 海船金色光环与悬停预览已知岛屿、已激活/重随石碑静默与精准符文图标高亮。',
+            '  - 其余 13 款（`ItemHighlight 0.7.0`、`ExchangeHelper 1.4.0`、`WellWise`、`SquireInfo`、`XPBar`、`AffinityFlow`、`Inspector`、`MapKillCounter`、`AutoPotion`、`AreaTracker`、`AtlasRecruits`、`OutpostHelper`、`RecruitTracker`）全部保持最新并针对 `GH2 3.0.14` 编译。',
             '- 整包含主程序和 **43 个插件**；插件包不含主程序，适用于已升级核心的用户。两包均不含任何个人配置、缓存、日志或备份。',
             '',
         ])
