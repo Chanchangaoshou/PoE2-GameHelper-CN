@@ -3,12 +3,12 @@
   "lastCheckedUtc": "2026-12-28T00:36:10.3994686Z",
   "baseDistribution": {
     "repo": "MordWraith/Gamehelper",
-    "trackedVersion": "1.5.26",
-    "trackedCommit": "52e85f877d",
-    "trackedPublishedUtc": "2026-12-26T16:12:19.9062028Z",
+    "trackedVersion": "1.6.0",
+    "trackedCommit": "81011bbe65",
+    "trackedPublishedUtc": "2026-12-28T05:44:03.3083952Z",
     "releaseAssetUrl": "https://github.com/MordWraith/Gamehelper/releases/latest/download/manifest.json",
-    "lastCnReleaseTag": "v1.5.26-cn.4",
-    "lastSyncUtc": "2026-12-28T00:36:10.3994686Z",
+    "lastCnReleaseTag": "v1.6.0-cn",
+    "lastSyncUtc": "2026-12-28T06:06:00Z",
     "lastLocalizationCoveragePercent": 100.0
   },
   "watchedUpstreams": [
@@ -16,8 +16,8 @@
       "name": "MordWraith/Gamehelper",
       "role": "Primary full package & bundled plugins distribution",
       "branch": "main",
-      "lastSyncedCommit": "52e85f877d",
-      "lastSyncedUtc": "2026-12-26T16:13:50Z",
+      "lastSyncedCommit": "81011bbe65",
+      "lastSyncedUtc": "2026-12-28T05:45:21Z",
       "plugins": [
         "AmanamuVoidAlert",
         "Atlas2",
@@ -44,10 +44,10 @@
       "name": "Gordin/GameHelper2",
       "role": "Core offsets, ImportantUiElements, LootValue, Atlas2, PickupHelper, Radar, PlayerBuffBar, AutoHotKeyTrigger",
       "branch": "main",
-      "lastSyncedCommit": "245f747b13",
-      "lastSyncedUtc": "2026-12-26T14:51:53Z",
-      "notes": "已升级并同步至 v3.0.14（PoE 2 1.0.1：新增技能荣耀值 Actor.ReadGloryBySkillId/SkillInfo.Rows、PlayerBuffBar/AutoHotKeyTrigger 荣耀支持、LootValue 战争战利品估价、Radar 手柄与深渊去重修复、Buffs.StatusEffects 原始名合并，以及 JsonHelper 列表重复追加修复）。",
-      "trackedTag": "v3.0.14"
+      "lastSyncedCommit": "b49bf9b694",
+      "lastSyncedUtc": "2026-12-28T00:42:23Z",
+      "notes": "已随 MordWraith 1.6.0 同步至 v3.1.0（PoE 2 1.0.1：Radar 新增 Steppe/Mire Boss 竞技场与橙色 Boss 路径、抵达后隐藏预估深渊坑、修复尾随下划线阿兹莫里鬼火识别及手柄地图层诊断；PoBCompare 新增悬停天赋树预览、基底伤害/行内物品名/时间迷失珠宝半径读取；MordWraith 隐藏 Gordin 独立更新页避免与启动器冲突；GhSimplifier 通过 IL 补丁持久保留 JsonHelper.ObjectCreationHandling.Replace 列表去重修复）。",
+      "trackedTag": "v3.1.0"
     },
     {
       "name": "yokkenUA/Atlas",
@@ -105,9 +105,9 @@
     }
   ],
   "standaloneBundle": {
-    "distribution": "1.5.26",
-    "tag": "v1.5.26-cn.4",
-    "baseSHA256": "ffc94dacb5d9c73bdb9cb7cd486da906025c337d2ea23a8a759e3f41372261be",
+    "distribution": "1.6.0",
+    "tag": "v1.6.0-cn",
+    "baseSHA256": "26a3aa940fdf2867bf6cf2bec7fc57e00abd4d3dbe7a29f78aeb3e6637d8855c",
     "plugins": {
       "Atlas": {
         "version": "1.0.18",

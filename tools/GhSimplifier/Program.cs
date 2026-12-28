@@ -807,6 +807,11 @@ internal static class Program
             }
         }
 
+        if (PatchJsonHelperObjectCreationHandling(mod, resolver))
+        {
+            changed = true;
+        }
+
         if (!changed) return 0;
 
         string tmpPath = ghDll + ".names.tmp";
@@ -827,11 +832,94 @@ internal static class Program
                     }
                 }
             }
-            Console.WriteLine($"  [VERIFY] patched call sites readable back: {wrapped}");
+            var jhType = verifyMod.GetType("GameHelper.Utils.JsonHelper");
+            bool jhFixed = jhType?.Methods.FirstOrDefault(m => m.Name == "CreateOrLoadJsonFile" && m.HasBody)?
+                .Body.Instructions.Any(i => i.Operand is MethodReference r && r.Name == "set_ObjectCreationHandling") == true;
+            Console.WriteLine($"  [VERIFY] patched call sites readable back: {wrapped}, JsonHelper.ObjectCreationHandling.Replace={jhFixed}");
         }
 
         MoveFileSafe(tmpPath, ghDll);
         return patched;
+    }
+
+    // Fix upstream JsonHelper.CreateOrLoadJsonFile<T> list-duplication bug across all GH2 versions:
+    // Newtonsoft.Json's default ObjectCreationHandling.Auto appends saved list elements onto default-initialized
+    // fields (SpecialMiscObjPaths / MonstersPathsToIgnore) on every launch. Rewriting the call to pass
+    // new JsonSerializerSettings { ObjectCreationHandling = ObjectCreationHandling.Replace } prevents unbounded bloat.
+    private static bool PatchJsonHelperObjectCreationHandling(ModuleDefinition mod, DefaultAssemblyResolver resolver)
+    {
+        var jhType = mod.GetType("GameHelper.Utils.JsonHelper");
+        var method = jhType?.Methods.FirstOrDefault(m => m.Name == "CreateOrLoadJsonFile" && m.HasBody && m.GenericParameters.Count == 1);
+        if (method == null) return false;
+
+        var instructions = method.Body.Instructions;
+        if (instructions.Any(i => i.Operand is MethodReference r && r.Name == "set_ObjectCreationHandling"))
+        {
+            return false;
+        }
+
+        Instruction? target = null;
+        GenericInstanceMethod? targetGim = null;
+        foreach (var ins in instructions)
+        {
+            if (ins.OpCode == OpCodes.Call &&
+                ins.Operand is GenericInstanceMethod gim &&
+                gim.Name == "DeserializeObject" &&
+                gim.DeclaringType?.FullName == "Newtonsoft.Json.JsonConvert" &&
+                gim.Parameters.Count == 1 &&
+                gim.Parameters[0].ParameterType.FullName == "System.String")
+            {
+                target = ins;
+                targetGim = gim;
+                break;
+            }
+        }
+        if (target == null || targetGim == null) return false;
+
+        var nsScope = targetGim.DeclaringType.Scope as AssemblyNameReference;
+        var nsAsm = nsScope != null ? resolver.Resolve(nsScope) : null;
+        if (nsAsm == null)
+        {
+            Console.WriteLine("  [WARN] Newtonsoft.Json could not be resolved; skipping JsonHelper ObjectCreationHandling patch");
+            return false;
+        }
+
+        var settingsDef = nsAsm.MainModule.GetType("Newtonsoft.Json.JsonSerializerSettings");
+        var ochDef = nsAsm.MainModule.GetType("Newtonsoft.Json.ObjectCreationHandling");
+        var convertDef = nsAsm.MainModule.GetType("Newtonsoft.Json.JsonConvert");
+        if (settingsDef == null || ochDef == null || convertDef == null) return false;
+
+        var settingsCtor = mod.ImportReference(settingsDef.Methods.First(m => m.IsConstructor && !m.IsStatic && m.Parameters.Count == 0));
+        var setHandling = mod.ImportReference(settingsDef.Methods.First(m => m.Name == "set_ObjectCreationHandling" && m.Parameters.Count == 1));
+        int replaceVal = Convert.ToInt32(ochDef.Fields.First(f => f.Name == "Replace").Constant);
+        var deser2Open = mod.ImportReference(convertDef.Methods.First(m =>
+            m.Name == "DeserializeObject" &&
+            m.GenericParameters.Count == 1 &&
+            m.Parameters.Count == 2 &&
+            m.Parameters[0].ParameterType.FullName == "System.String" &&
+            m.Parameters[1].ParameterType.FullName == "Newtonsoft.Json.JsonSerializerSettings"));
+        var deser2Inst = new GenericInstanceMethod(deser2Open);
+        deser2Inst.GenericArguments.Add(targetGim.GenericArguments[0]);
+
+        var il = method.Body.GetILProcessor();
+        // Replace target in-place with newobj so any branch/handler targeting it stays valid.
+        target.OpCode = OpCodes.Newobj;
+        target.Operand = settingsCtor;
+        var iDup = Instruction.Create(OpCodes.Dup);
+        var iVal = Instruction.Create(OpCodes.Ldc_I4, replaceVal);
+        var iSet = Instruction.Create(OpCodes.Callvirt, setHandling);
+        var iCall = Instruction.Create(OpCodes.Call, deser2Inst);
+        il.InsertAfter(target, iDup);
+        il.InsertAfter(iDup, iVal);
+        il.InsertAfter(iVal, iSet);
+        il.InsertAfter(iSet, iCall);
+        if (method.Body.MaxStackSize < 6)
+        {
+            method.Body.MaxStackSize = 6;
+        }
+
+        Console.WriteLine($"  [PATCH] JsonHelper.CreateOrLoadJsonFile<T> -> ObjectCreationHandling.Replace ({replaceVal})");
+        return true;
     }
 
     private static void ConvertLocalizationJsonFiles(string rootDir)

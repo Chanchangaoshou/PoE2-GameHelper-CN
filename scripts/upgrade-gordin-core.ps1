@@ -1,10 +1,10 @@
 param(
     [Parameter(Mandatory = $true)]
     [string]$GameHelperDir,
-    [string]$TargetTag = 'v3.0.14',
-    [string]$ExpectedCommit = '245f747b13bcdae81408d6308bb6602005e54609',
-    [string]$MinAssemblyVersion = '3.0.14.0',
-    [string]$ProductVersion = '1.5.26',
+    [string]$TargetTag = 'v3.1.0',
+    [string]$ExpectedCommit = 'b49bf9b6944e3ca60b91e95ed4497a30899728f4',
+    [string]$MinAssemblyVersion = '3.1.0.0',
+    [string]$ProductVersion = '1.6.0',
     [string]$GordinSourceDir = '',
     [string]$WorkDir = '',
     [string]$RestoreConfigFile = ''

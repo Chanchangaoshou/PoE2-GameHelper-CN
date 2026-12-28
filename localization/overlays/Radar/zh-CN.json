@@ -127,5 +127,6 @@
   "paths.show": "点击显示此路径",
   "paths.hide": "点击隐藏此路径",
   "paths.unavailable": "无可用路径",
-  "content.breach_stronghold": "裂隙要塞"
+  "content.breach_stronghold": "裂隙要塞",
+  "settings.copy_map_diagnostics": "复制地图诊断信息"
 }

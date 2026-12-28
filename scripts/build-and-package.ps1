@@ -249,7 +249,7 @@ if ($RunSimplifier) {
         if ($LASTEXITCODE -ne 0) { throw "Localization step failed (exit $LASTEXITCODE)" }
         if ($useBundle) {
             # Both archives must carry the final overlays, not the plugin project's older copies.
-            foreach ($p in ($plugins + @('PlayerBuffBar','AutoHotKeyTrigger'))) {
+            foreach ($p in ($plugins + @('PlayerBuffBar','AutoHotKeyTrigger','Radar','PoBCompare'))) {
                 $zh = Join-Path $GameHelperDir "Plugins/$p/Localization/zh-CN.json"
                 if (Test-Path -LiteralPath $zh) {
                     $dest = Join-Path $pluginsOut "$p/Localization"

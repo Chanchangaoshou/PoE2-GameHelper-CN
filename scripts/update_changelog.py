@@ -70,7 +70,20 @@ def build_entry(tag, version, check, report, date_str):
     lines.append('- **上游基线**：' + '；'.join(upstream_bits))
     lines.append('')
 
-    if version == '1.5.26':
+    if version == '1.6.0':
+        lines.extend([
+            '### GameHelper 1.6.0（GH2 3.1.0）中文适配版 · 全量简体化与 43 款插件集成',
+            '',
+            '- **上游同步至 `MordWraith/Gamehelper v1.6.0` + `Gordin/GameHelper2 v3.1.0`**（PoE 2 `1.0.1`）：',
+            '  - **`Radar` 多项增强与修复**：新增识别 `Steppe` 与 `Mire` Boss 竞技场（新 Boss 竞技场默认橙色路径），抵达预估深渊坑后自动隐藏图标与路径，修复尾随下划线阿兹莫里鬼火路径识别，防止重载覆盖自定义 Boss 列表，修复手柄模式地图层移位并新增地图诊断复制按钮。',
+            '  - **`PoBCompare` 增强**：支持悬停天赋树节点实时预览改动，改进武器基底伤害、行内物品名与时间迷失珠宝（Time-Lost Jewel）半径读取。',
+            '  - **核心反膨胀修复持久化**：`GhSimplifier` 直接对 `GameHelper.dll` 注入 `JsonHelper.CreateOrLoadJsonFile<T>` 的 `ObjectCreationHandling.Replace` IL 补丁，跨版本根治 `core_settings.json` 列表重启翻倍膨胀，同时完整保留 `MordWraith 1.6.0` 隐藏 Gordin 独立更新页与启动器防覆盖机制。',
+            '- **独立插件**：`Atlas 1.0.18`、`RunecraftHelper 1.0.11`、`LootTracker 1.0.7`、`SekhemaHelper 1.0.1` 全量简体汉化。',
+            '- **16 款社区插件全量针对 GH2 3.1.0 编译与汉化**：`AtlasWorldMap 1.0.2`、`LootValuePlus 1.0.8`、`RemnantRunes 1.2.0`、`ItemHighlight 0.7.0`、`ExchangeHelper 1.4.0`、`WellWise`、`SquireInfo`、`XPBar`、`AffinityFlow`、`Inspector`、`MapKillCounter`、`AutoPotion`、`AreaTracker`、`AtlasRecruits`、`OutpostHelper`、`RecruitTracker`。',
+            '- 整包含主程序和 **43 个插件**；插件包不含主程序，适用于已升级核心的用户。两包均不含任何个人配置、缓存、日志或备份。',
+            '',
+        ])
+    elif version == '1.5.26':
         lines.extend([
             '### 中文修订版 · GH2 3.0.14 内核、5 款插件上游同步升级与全量简体汉化',
             '',

@@ -2,13 +2,13 @@
 
 《流放之路 2》（Path of Exile 2 1.0+）GameHelper 插件简体中文适配与自研合集，配套全量插件汉化 overlay、翻译记忆库、自动简体化工具（`GhSimplifier`）与 GitHub Actions 上游自动同步构建流水线。
 
-## GameHelper 1.5.26 中文修订版（CN.4） / GH2 3.0.14
+## GameHelper 1.6.0 中文版 / GH2 3.1.0
 
 **[下载最新中文版](https://github.com/Chanchangaoshou/PoE2-GameHelper-CN/releases/latest)**
 
-- **主程序核心升级至 `GH2 3.0.14`**：在保留 `MordWraith/Gamehelper 1.5.26` 启动器与生态的基础上，同步合并 `Gordin/GameHelper2 v3.0.14` 内核（技能荣耀值 API、`PlayerBuffBar`/`AutoHotKeyTrigger` 荣耀支持、`LootValue` 战争战利品估价、`Radar` 手柄与深渊去重修复、`Buffs.StatusEffects` 原始名合并），并修复上游 `JsonHelper` 每次重启重复追加 `core_settings.json` 列表导致的性能膨胀问题。
-- **整包 Full**：含 `GH2 3.0.14` 主程序和 **43 个插件**，适合新安装或整包升级。**插件包 Plugins**：含 30 个编译/独立中文插件及 `AutoHotKeyTrigger`、`PlayerBuffBar` 译文，不含主程序。两包都不附个人配置、缓存、日志或备份。
-- 独立插件更新为 `Atlas 1.0.18`（非每帧重算路线与增量读取/异步存盘性能优化、藏身处 NEW/高价值提醒、筛选增强）、`RunecraftHelper 1.0.11`（按插槽数保留石碑）、`LootTracker 1.0.7`（排除背包格子）和 `SekhemaHelper 1.0.1`；另集成 **16 款完整简体汉化社区插件**（已同步更新 `AtlasWorldMap 1.0.2`、`LootValuePlus 1.0.8`、`RemnantRunes 1.2.0`，连同 `ItemHighlight 0.7.0`、`ExchangeHelper 1.4.0`、`WellWise`、`SquireInfo`、`XPBar`、`AffinityFlow`、`Inspector`、`MapKillCounter`、`AutoPotion`、`AreaTracker`、`AtlasRecruits`、`OutpostHelper`、`RecruitTracker`）。同类重叠插件请在插件管理中按需单选启用。
+- **主程序同步至 `MordWraith/Gamehelper 1.6.0` + `Gordin/GameHelper2 v3.1.0`**：内置 `Radar`（Steppe/Mire Boss 竞技场、抵达后隐藏预估深渊坑、阿兹莫里鬼火修复、手柄地图诊断）、`PoBCompare`（悬停天赋树预览、基底伤害与时间迷失珠宝半径）与 `PlayerBuffBar`/`AutoHotKeyTrigger` 荣耀支持；保留 MordWraith 启动器并隐藏 Gordin 独立更新页防止误覆盖；`GhSimplifier` 自动对 `GameHelper.dll` 注入 `JsonHelper.ObjectCreationHandling.Replace` 补丁，跨版本根治 `core_settings.json` 列表重启膨胀。
+- **整包 Full**：含 `GH2 3.1.0` 主程序和 **43 个插件**，适合新安装或整包升级。**插件包 Plugins**：含 30 个编译/独立中文插件及 `AutoHotKeyTrigger`、`PlayerBuffBar`、`Radar`、`PoBCompare` 译文，不含主程序。两包都不附个人配置、缓存、日志或备份。
+- 独立插件集成 `Atlas 1.0.18`（非每帧重算路线与增量读取/异步存盘性能优化、藏身处 NEW/高价值提醒、筛选增强）、`RunecraftHelper 1.0.11`（按插槽数保留石碑）、`LootTracker 1.0.7`（排除背包格子）和 `SekhemaHelper 1.0.1`；另集成 **16 款完整简体汉化社区插件**（均针对 `GH2 3.1.0` 编译，含 `AtlasWorldMap 1.0.2`、`LootValuePlus 1.0.8`、`RemnantRunes 1.2.0`、`ItemHighlight 0.7.0`、`ExchangeHelper 1.4.0`、`WellWise`、`SquireInfo`、`XPBar`、`AffinityFlow`、`Inspector`、`MapKillCounter`、`AutoPotion`、`AreaTracker`、`AtlasRecruits`、`OutpostHelper`、`RecruitTracker`）。同类重叠插件请在插件管理中按需单选启用。
 - 若单独更新插件，可按[语言恢复说明](localization/standalone/README.md)复制对应文件。不要将 `Optional-zh-CN` 整个目录覆盖到 `Plugins`。
 
 ### 1. 中文适配与重写项目（本版构建其中 10 个）
@@ -47,7 +47,7 @@
     5. 校验 ZIP 内的文件路径、隐私排除项及两包共享文件，并通过 .NET 10 CLR `verify-load` 检查插件加载；
     6. 运行 `scripts/update_changelog.py` 自动在 [CHANGELOG.md](CHANGELOG.md) 追加本次版本记录并生成 Release Notes；
     7. 将 `upstream-sources.json`、`CHANGELOG.md`、`localization-report.json` 提交并推送到 `main`（提交信息含版本、翻译覆盖率、记忆库补全数与待译键数）；
-    8. 发布中文版 Release（本次修订为 `v1.5.26-cn.4`），附带 `PoE2-GameHelper-CN-Full-<版本>.zip` 与 `PoE2-GameHelper-CN-Plugins-<版本>.zip`。
+    8. 发布中文版 Release（本次为 `v1.6.0-cn`），附带 `PoE2-GameHelper-CN-Full-<版本>.zip` 与 `PoE2-GameHelper-CN-Plugins-<版本>.zip`。
   - 当追踪仓库出现新提交时自动创建/评论追踪 Issue。
 - **更新记录**：[CHANGELOG.md](CHANGELOG.md) 保留每个 CN 版本的完整记录；`localization-report.json` 记录最近一次自动本地化的逐插件覆盖率与待翻译键。
 

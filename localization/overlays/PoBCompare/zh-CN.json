@@ -23,7 +23,7 @@
   "validation.coldresisttotal": "冰霜抗性",
   "validation.lightningresisttotal": "闪电抗性",
   "validation.chaosresisttotal": "混沌抗性",
-  "plugin.description": "将鼠标悬停的装备与已保存的 Path of Building 2 构筑进行对比。",
+  "plugin.description": "将鼠标悬停的装备和天赋树节点与已保存的 Path of Building 2 构筑进行对比。",
   "settings.pob_path": "Path of Building 2 文件夹",
   "settings.pob_hint": "输入 PoB2 文件夹路径",
   "settings.build_path": "已保存的构筑 (.xml)",
@@ -71,5 +71,6 @@
   "settings.setup.dps": "3. 在 Skills 中选中所有需要计入总伤害的技能组，并勾选 Include in Full DPS。",
   "settings.setup.config": "4. 在 Configuration 中设置与你的构筑相关的敌人和战斗条件，例如充能球或潜行状态。",
   "settings.setup.save": "5. 在 PoB 中保存构筑。之后即可关闭 PoB。每次修改上述设置后请重新保存。",
-  "settings.setup.verify": "切回 PoE2 的同一角色即可实时同步。核对下方的构筑与主技能，然后悬停在已鉴定物品上即可查看对比。"
+  "settings.setup.verify": "切回 PoE2 的同一角色即可实时同步。核对下方的构筑与主技能，然后悬停在已鉴定物品上即可查看对比。",
+  "settings.passives": "对比悬停的天赋树节点"
 }
