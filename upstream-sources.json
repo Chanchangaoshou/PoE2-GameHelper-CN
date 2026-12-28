@@ -89,10 +89,10 @@
       "name": "MordWraith/RitualHelper",
       "role": "Standalone plugin UI tracking (CN fork retained)",
       "branch": "master",
-      "lastSyncedCommit": "fc306fd387",
-      "lastSyncedUtc": "2026-12-20T08:48:59Z",
-      "trackedTag": "v1.0.0",
-      "notes": "独立版语言资源，含延后兑换标记。整包仍使用仓库的中文定制版。"
+      "lastSyncedCommit": "5dade20446",
+      "lastSyncedUtc": "2026-12-28T06:24:55Z",
+      "trackedTag": "v1.0.1",
+      "notes": "已将上游 v1.0.0 延后兑换标记/物品目录/诊断定价与 v1.0.1 符文大师及符文锻造传奇独立定价合并进中文定制版，并重构为 winmm 内存 PCM 异步提示音（支持音量滑块、自定义 WAV、命中延后规则提示音，修复最低显示门槛拦截提示音与 System.Windows.Extensions 缺失问题）。"
     },
     {
       "name": "MordWraith/StashValue",
@@ -106,7 +106,7 @@
   ],
   "standaloneBundle": {
     "distribution": "1.6.0",
-    "tag": "v1.6.0-cn",
+    "tag": "v1.6.0-cn.2",
     "baseSHA256": "26a3aa940fdf2867bf6cf2bec7fc57e00abd4d3dbe7a29f78aeb3e6637d8855c",
     "plugins": {
       "Atlas": {

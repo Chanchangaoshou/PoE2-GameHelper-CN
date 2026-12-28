@@ -142,7 +142,7 @@ def build_entry(tag, version, check, report, date_str):
     lines.append('- 自动拉取上游整包，重编本次选用的 CN 插件（含全汉化重写版 `Autopot` / `SimpleBars` / `NearestEnemyHighlight` 等）')
     lines.append('- 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库')
     lines.append('- `GhSimplifier convert` 同时为 `GameHelper.dll` 注入 `OverlayLocalization.__CnPluginDisplayName` 补丁，设置界面的插件列表/标题/管理表格自动读取 `plugin.display.*` 中文显示名')
-    lines.append('- `RitualHelper` 仅显示价格标签，已移除“诊断定价”多行调试文本（稀有度/底材/art/name/int）')
+    lines.append('- `RitualHelper` 合并上游 `v1.0.1` 全量功能（延后兑换标记/分类搜索目录/符文大师与符文锻造传奇独立定价/可选诊断定价）并重构为无外部依赖的内存 PCM 提示音（支持音量调节、自定义 WAV 与延后命中提醒）')
     lines.append('- 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载')
     lines.append('- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas、LootTracker、RunecraftHelper、SekhemaHelper 和 RitualHelper 独立版简中资源，使用方法见目录内 README.md。')
     lines.append(f'- 发布产物：`PoE2-GameHelper-CN-Full-{version}.zip`、`PoE2-GameHelper-CN-Plugins-{version}.zip`')

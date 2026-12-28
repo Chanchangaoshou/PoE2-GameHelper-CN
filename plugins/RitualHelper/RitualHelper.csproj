@@ -8,11 +8,8 @@
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
     <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
     <NoWarn>8632;1591</NoWarn>
-    <GameHelperDir Condition="'$(GameHelperDir)' == ''">D:\GameHelper-1.5.18</GameHelperDir>
+    <GameHelperDir Condition="'$(GameHelperDir)' == ''">D:\GameHelper-3.1.0</GameHelperDir>
   </PropertyGroup>
-  <ItemGroup>
-    <FrameworkReference Include="Microsoft.WindowsDesktop.App" />
-  </ItemGroup>
   <ItemGroup>
     <Reference Include="GameHelper">
       <HintPath>$(GameHelperDir)\GameHelper.dll</HintPath>

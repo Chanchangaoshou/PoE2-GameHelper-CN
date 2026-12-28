@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Numerics;
 using GameHelper.Plugin;
 
@@ -19,10 +20,17 @@ public sealed class RitualHelperSettings : IPSettings
 
 	public float AlertMinDivine = 1f;
 
-	public int AlertSound;
+	public int AlertSound = 1;
+
+	public float AlertVolume = 0.85f;
+
+	public bool PlayDeferAlert = true;
+
+	public string CustomSoundPath = string.Empty;
 
 	public bool DebugMode;
 
+	public bool DiagnosePricing;
 
 	public bool ForceBfsFallback;
 
@@ -35,4 +43,16 @@ public sealed class RitualHelperSettings : IPSettings
 	public Vector4 PriceTextColor = new Vector4(1f, 235f / 255f, 140f / 255f, 1f);
 
 	public float MinDisplayExalted = 0f;
+
+	public bool HighlightDefer = true;
+
+	public List<string> DeferNames = new List<string>();
+
+	public float DeferMinValue = 0f;
+
+	public int DeferMinUnit = 0;
+
+	public Vector4 DeferFrameColor = new Vector4(1f, 0.25f, 0.25f, 1f);
+
+	public bool ShowDeferCount = true;
 }

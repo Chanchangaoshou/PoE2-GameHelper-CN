@@ -349,6 +349,132 @@ public static class PoeNinjaPriceFetcher
 		return price.PriceChaos / divRate;
 	}
 
+	public static List<(string Name, double PriceChaos, bool Unique)> GetKnownItems()
+	{
+		lock (Gate)
+		{
+			Dictionary<string, double> uniqueByName = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+			Dictionary<string, string> uniqueNormToDisplay = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+			foreach (KeyValuePair<string, List<UniquePriceListing>> kv in uniqueListingsByName)
+			{
+				if (kv.Value == null || kv.Value.Count == 0)
+				{
+					continue;
+				}
+				string displayName = kv.Value[0].Name?.Trim() ?? string.Empty;
+				if (string.IsNullOrWhiteSpace(displayName) || IsGenericLookupName(displayName))
+				{
+					continue;
+				}
+				double median = GetMedianListingPrice(kv.Value);
+				if (median <= 0.0)
+				{
+					continue;
+				}
+				if (!uniqueByName.TryGetValue(displayName, out double old) || old < median)
+				{
+					uniqueByName[displayName] = median;
+				}
+				string normDisplay = NormalizeKey(displayName);
+				if (normDisplay.Length > 0 && !uniqueNormToDisplay.ContainsKey(normDisplay))
+				{
+					uniqueNormToDisplay[normDisplay] = displayName;
+				}
+			}
+
+			// Promote Runemastered / Runeforged unique entries from flatPricesChaos into the unique catalog too.
+			Dictionary<string, double> nonUniqueByName = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+			foreach (KeyValuePair<string, double> kv in flatPricesChaos)
+			{
+				if (kv.Value <= 0.0 || !double.IsFinite(kv.Value))
+				{
+					continue;
+				}
+				string rawKey = kv.Key;
+				if (rawKey.Contains('/', StringComparison.Ordinal))
+				{
+					if (metadataPathToItemName.TryGetValue(rawKey, out string metaShown) && !string.IsNullOrWhiteSpace(metaShown))
+					{
+						if (!uniqueByName.ContainsKey(metaShown) && (!nonUniqueByName.TryGetValue(metaShown, out double prev) || prev < kv.Value))
+						{
+							nonUniqueByName[metaShown] = kv.Value;
+						}
+					}
+					continue;
+				}
+
+				string resolved = string.Empty;
+				bool isRunicUnique = false;
+				if (pathBasenameToItemName.TryGetValue(rawKey, out string artShown) && !string.IsNullOrWhiteSpace(artShown))
+				{
+					resolved = artShown.Trim();
+					if (resolved.EndsWith(" Runemastered", StringComparison.OrdinalIgnoreCase) || resolved.EndsWith(" Runeforged", StringComparison.OrdinalIgnoreCase))
+					{
+						isRunicUnique = true;
+					}
+				}
+				else if (metadataPathToItemName.TryGetValue(rawKey, out string metaShown2) && !string.IsNullOrWhiteSpace(metaShown2))
+				{
+					resolved = metaShown2.Trim();
+				}
+				else if (rawKey.EndsWith("runemastered", StringComparison.OrdinalIgnoreCase) && rawKey.Length > "runemastered".Length)
+				{
+					string baseNorm = rawKey.Substring(0, rawKey.Length - "runemastered".Length);
+					if (uniqueNormToDisplay.TryGetValue(baseNorm, out string baseDisplay))
+					{
+						resolved = baseDisplay + " Runemastered";
+						isRunicUnique = true;
+					}
+				}
+				else if (rawKey.EndsWith("runeforged", StringComparison.OrdinalIgnoreCase) && rawKey.Length > "runeforged".Length)
+				{
+					string baseNorm = rawKey.Substring(0, rawKey.Length - "runeforged".Length);
+					if (uniqueNormToDisplay.TryGetValue(baseNorm, out string baseDisplay))
+					{
+						resolved = baseDisplay + " Runeforged";
+						isRunicUnique = true;
+					}
+				}
+
+				if (string.IsNullOrWhiteSpace(resolved) || IsGenericLookupName(resolved))
+				{
+					continue;
+				}
+				if (isRunicUnique)
+				{
+					if (!uniqueByName.TryGetValue(resolved, out double prevU) || prevU < kv.Value)
+					{
+						uniqueByName[resolved] = kv.Value;
+					}
+					continue;
+				}
+				if (uniqueByName.ContainsKey(resolved))
+				{
+					if (uniqueByName[resolved] < kv.Value)
+					{
+						uniqueByName[resolved] = kv.Value;
+					}
+					continue;
+				}
+				if (!nonUniqueByName.TryGetValue(resolved, out double oldVal) || oldVal < kv.Value)
+				{
+					nonUniqueByName[resolved] = kv.Value;
+				}
+			}
+
+			List<(string Name, double PriceChaos, bool Unique)> list = new List<(string, double, bool)>(uniqueByName.Count + nonUniqueByName.Count);
+			foreach (KeyValuePair<string, double> kv in uniqueByName)
+			{
+				list.Add((kv.Key, kv.Value, true));
+			}
+			foreach (KeyValuePair<string, double> kv in nonUniqueByName)
+			{
+				list.Add((kv.Key, kv.Value, false));
+			}
+			return list;
+		}
+	}
+
 	public static double GetChaosPerDivine()
 	{
 		lock (Gate)
@@ -991,6 +1117,7 @@ public static class PoeNinjaPriceFetcher
 						string metaBaseType = meta?["base_type"]?.ToString();
 
 						IndexMetadataName(acc.MetadataNames, baseItemTypeId, text);
+						IndexArtName(acc.ArtNames, text, text, overwrite: false);
 						IndexArtName(acc.ArtNames, apiId, text, overwrite: false);
 						IndexArtName(acc.ArtNames, ExtractIconBasename(iconUrl), text, overwrite: false);
 
@@ -1159,12 +1286,15 @@ public static class PoeNinjaPriceFetcher
 					if (divChaos > 0.0)
 					{
 						AddFlatPrice(acc.Flat, "Divine Orb", divChaos);
+						IndexArtName(acc.ArtNames, "Divine Orb", "Divine Orb", overwrite: false);
 					}
 					if (exChaos > 0.0)
 					{
 						AddFlatPrice(acc.Flat, "Exalted Orb", exChaos);
+						IndexArtName(acc.ArtNames, "Exalted Orb", "Exalted Orb", overwrite: false);
 					}
 					AddFlatPrice(acc.Flat, "Chaos Orb", 1.0);
+					IndexArtName(acc.ArtNames, "Chaos Orb", "Chaos Orb", overwrite: false);
 
 					foreach (JToken line in lines)
 					{
@@ -1180,6 +1310,7 @@ public static class PoeNinjaPriceFetcher
 						}
 						double chaosPrice = PrimaryValueToChaos(primaryValue, primaryCurrency, divChaos, exChaos);
 						AddFlatPrice(acc.Flat, name, chaosPrice);
+						IndexArtName(acc.ArtNames, name, name, overwrite: false);
 						if (idToImage.TryGetValue(id, out string imageUrl))
 						{
 							IndexArtName(acc.ArtNames, ExtractIconBasename(imageUrl), name, overwrite: false);
@@ -1230,6 +1361,7 @@ public static class PoeNinjaPriceFetcher
 						double price = PrimaryValueToChaos(primaryValue, primaryCurrency, divChaos, exChaos);
 						string key = BuildStashCacheKey(name, baseType);
 						AddFlatPrice(acc.Flat, key, price);
+						IndexArtName(acc.ArtNames, key, key, overwrite: false);
 						string iconUrl = line[(object)"icon"]?.ToString() ?? line[(object)"image"]?.ToString();
 						IndexArtName(acc.ArtNames, ExtractIconBasename(iconUrl), name, overwrite: true);
 					}
