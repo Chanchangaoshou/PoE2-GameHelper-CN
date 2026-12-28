@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedUtc": "2026-12-28T06:17:50Z",
+  "generatedUtc": "2026-12-28T08:28:41Z",
   "upstreamVersion": "1.6.0",
   "dryRun": false,
-  "translationMemoryEntries": 2096,
+  "translationMemoryEntries": 2129,
   "summary": {
     "pluginsScanned": 38,
     "pluginsWithLocalization": 38,
-    "overlayPlugins": 34,
+    "overlayPlugins": 35,
     "overlayPluginsConfigured": 37,
     "rootOverlayApplied": true,
-    "enKeys": 2131,
-    "translatedKeys": 2131,
+    "enKeys": 2170,
+    "translatedKeys": 2170,
     "coveragePercent": 100.0,
     "tmFilledKeys": 0,
     "untranslatedKeys": 0,
@@ -27,9 +27,9 @@
       "QuickStash",
       "Wisps"
     ],
-    "translationMemoryEntries": 2096,
+    "translationMemoryEntries": 2129,
     "translationMemoryManualEntries": 58,
-    "translationMemoryAmbiguousSkipped": 83
+    "translationMemoryAmbiguousSkipped": 85
   },
   "root": {
     "name": "_root",
@@ -498,12 +498,12 @@
     },
     {
       "name": "RitualHelper",
-      "enKeys": 46,
-      "zhKeys": 46,
-      "translatedEnKeys": 46,
+      "enKeys": 85,
+      "zhKeys": 85,
+      "translatedEnKeys": 85,
       "coveragePercent": 100.0,
-      "overlayKeys": 0,
-      "overlayApplied": 0,
+      "overlayKeys": 85,
+      "overlayApplied": 85,
       "overlayOnlyKeys": 0,
       "staleKeysDropped": 0,
       "tmFilled": 0,

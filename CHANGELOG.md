@@ -9,6 +9,39 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号格式为 `v<上游版本>-cn`。
 
+## [v1.6.0-cn.2] - 2026-12-28
+
+- **上游基线**：`MordWraith/Gamehelper` v1.6.0（上一基线 v1.6.0）；提交 `81011bbe65`，2026-12-28T05:45:21Z；说明：Gordin Sync
+
+### GameHelper 1.6.0（GH2 3.1.0）中文适配版 · 全量简体化与 43 款插件集成
+
+- **上游同步至 `MordWraith/Gamehelper v1.6.0` + `Gordin/GameHelper2 v3.1.0`**（PoE 2 `1.0.1`）：
+  - **`Radar` 多项增强与修复**：新增识别 `Steppe` 与 `Mire` Boss 竞技场（新 Boss 竞技场默认橙色路径），抵达预估深渊坑后自动隐藏图标与路径，修复尾随下划线阿兹莫里鬼火路径识别，防止重载覆盖自定义 Boss 列表，修复手柄模式地图层移位并新增地图诊断复制按钮。
+  - **`PoBCompare` 增强**：支持悬停天赋树节点实时预览改动，改进武器基底伤害、行内物品名与时间迷失珠宝（Time-Lost Jewel）半径读取。
+  - **核心反膨胀修复持久化**：`GhSimplifier` 直接对 `GameHelper.dll` 注入 `JsonHelper.CreateOrLoadJsonFile<T>` 的 `ObjectCreationHandling.Replace` IL 补丁，跨版本根治 `core_settings.json` 列表重启翻倍膨胀，同时完整保留 `MordWraith 1.6.0` 隐藏 Gordin 独立更新页与启动器防覆盖机制。
+- **独立插件**：`Atlas 1.0.18`、`RunecraftHelper 1.0.11`、`LootTracker 1.0.7`、`SekhemaHelper 1.0.1` 全量简体汉化。
+- **16 款社区插件全量针对 GH2 3.1.0 编译与汉化**：`AtlasWorldMap 1.0.2`、`LootValuePlus 1.0.8`、`RemnantRunes 1.2.0`、`ItemHighlight 0.7.0`、`ExchangeHelper 1.4.0`、`WellWise`、`SquireInfo`、`XPBar`、`AffinityFlow`、`Inspector`、`MapKillCounter`、`AutoPotion`、`AreaTracker`、`AtlasRecruits`、`OutpostHelper`、`RecruitTracker`。
+- 整包含主程序和 **43 个插件**；插件包不含主程序，适用于已升级核心的用户。两包均不含任何个人配置、缓存、日志或备份。
+
+### 自动本地化与优化
+
+- 已应用中文 overlay 的插件：35/37 个（根目录主程序语言文件 overlay：已应用）
+- 插件翻译覆盖率：2170/2170 键（100.0%）
+- 翻译记忆库自动补全上游新增键：0 个（记忆库条目 2129 条）
+- 根目录主程序语言文件：241/241 键（100.0%），自动补全 0 键
+- 未随本次整包安装的插件（未计入覆盖率）：`CampaignHelper`, `McpBridge`, `QuickStash`, `Wisps`
+- 仍待人工翻译：0 键（全部键均有中文译文）
+
+### 自动构建与发布
+
+- 自动拉取上游整包，重编本次选用的 CN 插件（含全汉化重写版 `Autopot` / `SimpleBars` / `NearestEnemyHighlight` 等）
+- 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库
+- `GhSimplifier convert` 同时为 `GameHelper.dll` 注入 `OverlayLocalization.__CnPluginDisplayName` 补丁，设置界面的插件列表/标题/管理表格自动读取 `plugin.display.*` 中文显示名
+- `RitualHelper` 合并上游 `v1.0.1` 全量功能（延后兑换标记/分类搜索目录/符文大师与符文锻造传奇独立定价/可选诊断定价）并重构为无外部依赖的内存 PCM 提示音（支持音量调节、自定义 WAV 与延后命中提醒）
+- 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载
+- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas、LootTracker、RunecraftHelper、SekhemaHelper 和 RitualHelper 独立版简中资源，使用方法见目录内 README.md。
+- 发布产物：`PoE2-GameHelper-CN-Full-1.6.0.zip`、`PoE2-GameHelper-CN-Plugins-1.6.0.zip`
+
 ## [v1.6.0-cn] - 2026-12-28
 
 - **上游基线**：`MordWraith/Gamehelper` v1.6.0（上一基线 v1.6.0）；提交 `81011bbe65`，2026-12-28T05:45:21Z；说明：Gordin Sync
