@@ -9,6 +9,43 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号格式为 `v<上游版本>-cn`。
 
+## [v1.5.26-cn.4] - 2026-12-28
+
+- **上游基线**：`MordWraith/Gamehelper` v1.5.26（上一基线 v1.5.26）；提交 `52e85f877d`，2026-12-26T16:13:50Z；说明：Gordin Sync
+
+### 中文修订版 · GH2 3.0.14 内核、5 款插件上游同步升级与全量简体汉化
+
+- **主程序内核 `GH2 3.0.14`**（保留 `1.5.26` 启动器兼容与版本标识）：同步上游技能荣耀值（`PlayerBuffBar` / `AutoHotKeyTrigger`）、`LootValue` 战争战利品估价、`Radar` 手柄与深渊坑去重修复、`Buffs.StatusEffects` 原始名合并，并保留 `JsonHelper` 反序列化列表去重修复（根治 `core_settings.json` 重启翻倍膨胀）。
+- **独立插件同步升级**：
+  - `Atlas` `1.0.16` → **`1.0.18`**（新增 14 键，410/410 全覆盖）：不再每帧重算路线、拖动星图增量读取+异步存盘大幅降低帧耗时；新增未查看藏身处 NEW 标记与高价值奖励横幅提醒、内容/目标与招募阶层筛选，移除重复旧势力声望窗。
+  - `RunecraftHelper` `1.0.10` → **`1.0.11`**（新增 2 键，192/192 全覆盖）：新增按插槽数保留石碑并在符文策略下作为路线锚点。
+  - `LootTracker 1.0.7`、`SekhemaHelper 1.0.1` 保持最新。
+- **16 款社区插件同步升级与简体汉化**：
+  - `AtlasWorldMap` `1.0.0` → **`1.0.2`**（新增 11 键，32/32）：联动 `Atlas`「我的分组」最短路线规划与实时侧栏开关，修复滚动 `EndChild` 绘制异常。
+  - `LootValuePlus` `1.0.7` → **`1.0.8`**（新增 1 键，65/65）：新增无名先知（Nameless Seer）赠礼传奇估价覆盖层。
+  - `RemnantRunes` `1.0.7` → **`1.2.0`**（源码全量简体化）：新增星图岛屿传闻 20 条评级与筛选、S+ 海船金色光环与悬停预览已知岛屿、已激活/重随石碑静默与精准符文图标高亮。
+  - 其余 13 款（`ItemHighlight 0.7.0`、`ExchangeHelper 1.4.0`、`WellWise`、`SquireInfo`、`XPBar`、`AffinityFlow`、`Inspector`、`MapKillCounter`、`AutoPotion`、`AreaTracker`、`AtlasRecruits`、`OutpostHelper`、`RecruitTracker`）全部保持最新并针对 `GH2 3.0.14` 编译。
+- 整包含主程序和 **43 个插件**；插件包不含主程序，适用于已升级核心的用户。两包均不含任何个人配置、缓存、日志或备份。
+
+### 自动本地化与优化
+
+- 已应用中文 overlay 的插件：34/37 个（根目录主程序语言文件 overlay：已应用）
+- 插件翻译覆盖率：2129/2129 键（100.0%）
+- 翻译记忆库自动补全上游新增键：0 个（记忆库条目 2062 条）
+- 根目录主程序语言文件：206/206 键（100.0%），自动补全 0 键
+- 未随本次整包安装的插件（未计入覆盖率）：`CampaignHelper`, `McpBridge`, `QuickStash`, `Wisps`
+- 仍待人工翻译：0 键（全部键均有中文译文）
+
+### 自动构建与发布
+
+- 自动拉取上游整包，重编本次选用的 CN 插件（含全汉化重写版 `Autopot` / `SimpleBars` / `NearestEnemyHighlight` 等）
+- 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库
+- `GhSimplifier convert` 同时为 `GameHelper.dll` 注入 `OverlayLocalization.__CnPluginDisplayName` 补丁，设置界面的插件列表/标题/管理表格自动读取 `plugin.display.*` 中文显示名
+- `RitualHelper` 仅显示价格标签，已移除“诊断定价”多行调试文本（稀有度/底材/art/name/int）
+- 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载
+- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas、LootTracker、RunecraftHelper、SekhemaHelper 和 RitualHelper 独立版简中资源，使用方法见目录内 README.md。
+- 发布产物：`PoE2-GameHelper-CN-Full-1.5.26.zip`、`PoE2-GameHelper-CN-Plugins-1.5.26.zip`
+
 ## [v1.5.26-cn.3] - 2026-12-27
 
 - **上游基线**：`MordWraith/Gamehelper` v1.5.26（上一基线 v1.5.26）；提交 `52e85f877d`，2026-12-26T16:13:50Z；说明：Gordin Sync

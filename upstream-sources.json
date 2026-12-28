@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastCheckedUtc": "2026-12-27T13:10:04.6443285Z",
+  "lastCheckedUtc": "2026-12-28T00:36:10.3994686Z",
   "baseDistribution": {
     "repo": "MordWraith/Gamehelper",
     "trackedVersion": "1.5.26",
@@ -8,7 +8,7 @@
     "trackedPublishedUtc": "2026-12-26T16:12:19.9062028Z",
     "releaseAssetUrl": "https://github.com/MordWraith/Gamehelper/releases/latest/download/manifest.json",
     "lastCnReleaseTag": "v1.5.26-cn.4",
-    "lastSyncUtc": "2026-12-27T13:10:04.6443285Z",
+    "lastSyncUtc": "2026-12-28T00:36:10.3994686Z",
     "lastLocalizationCoveragePercent": 100.0
   },
   "watchedUpstreams": [
