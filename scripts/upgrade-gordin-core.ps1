@@ -21,6 +21,7 @@ $curAsmVer = [System.Reflection.AssemblyName]::GetAssemblyName($ghDll).Version
 $wantAsmVer = [Version]$MinAssemblyVersion
 if ($curAsmVer -ge $wantAsmVer) {
     Write-Host "=== Gordin core already >= $wantAsmVer (found $curAsmVer); skipping upgrade ==="
+    $global:LASTEXITCODE = 0
     return
 }
 

@@ -54,8 +54,9 @@ if ($RunSimplifier -and -not $SkipGordinUpgrade) {
         }
         if (-not [string]::IsNullOrWhiteSpace($GordinSourceDir)) { $upArgs['GordinSourceDir'] = $GordinSourceDir }
         if (-not [string]::IsNullOrWhiteSpace($RestoreConfigFile)) { $upArgs['RestoreConfigFile'] = $RestoreConfigFile }
+        $global:LASTEXITCODE = 0
         & $upgradeScript @upArgs
-        if ($LASTEXITCODE -ne 0) { throw "Gordin core upgrade failed (exit $LASTEXITCODE)" }
+        if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { throw "Gordin core upgrade failed (exit $LASTEXITCODE)" }
     }
 }
 
