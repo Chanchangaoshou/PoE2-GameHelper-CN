@@ -9,6 +9,30 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号格式为 `v<上游版本>-cn`。
 
+## [v1.6.1-cn] - 2026-12-30
+
+- **上游基线**：`MordWraith/Gamehelper` v1.6.1（上一基线 v1.6.0）；提交 `7c3eb84874`，2026-12-30T00:57:56Z；说明：Gordin sync
+
+### 自动本地化与优化
+
+- 已应用中文 overlay 的插件：18/37 个（根目录主程序语言文件 overlay：已应用）
+- 插件翻译覆盖率：1172/1176 键（99.66%）
+- 翻译记忆库自动补全上游新增键：0 个（记忆库条目 1531 条）
+- 根目录主程序语言文件：241/241 键（100.0%），自动补全 0 键
+- 未随本次整包安装的插件（未计入覆盖率）：`AffinityFlow`, `AreaTracker`, `Atlas`, `AtlasRecruits`, `AtlasWorldMap`, `AutoPotion`, `CampaignHelper`, `ExchangeHelper`, `Inspector`, `ItemHighlight`, `LootTracker`, `LootValuePlus`, `MapKillCounter`, `McpBridge`, `QuickStash`, `RecruitTracker`, `SquireInfo`, `WellWise`, `Wisps`, `XPBar`
+- 仍待人工翻译：4 键（运行时自动回退英文，可在下次提交中补充 `localization/overlays/` 或 `localization/tm/zh-CN.json`）
+  - `HealthBars`：4 键（`settings.show_rage_darkness`、`settings.anchor_self_to_screen`、`settings.screen_offset`、`settings.screen_offset.tooltip`）
+
+### 自动构建与发布
+
+- 自动拉取上游整包，重编本次选用的 CN 插件（含全汉化重写版 `Autopot` / `SimpleBars` / `NearestEnemyHighlight` 等）
+- 运行 `GhSimplifier convert/cleanup` 全面简体化并清理繁体残留，再应用 `localization/overlays/` 与翻译记忆库
+- `GhSimplifier convert` 同时为 `GameHelper.dll` 注入 `OverlayLocalization.__CnPluginDisplayName` 补丁，设置界面的插件列表/标题/管理表格自动读取 `plugin.display.*` 中文显示名
+- `RitualHelper` 合并上游 `v1.0.1` 全量功能（延后兑换标记/分类搜索目录/符文大师与符文锻造传奇独立定价/可选诊断定价）并重构为无外部依赖的内存 PCM 提示音（支持音量调节、自定义 WAV 与延后命中提醒）
+- 通过 .NET 10 CLR `verify-load` 验证全部插件可正常加载
+- 两个压缩包的 `Optional-zh-CN` 目录另附 Atlas、LootTracker、RunecraftHelper、SekhemaHelper 和 RitualHelper 独立版简中资源，使用方法见目录内 README.md。
+- 发布产物：`PoE2-GameHelper-CN-Full-1.6.1.zip`、`PoE2-GameHelper-CN-Plugins-1.6.1.zip`
+
 ## [v1.6.0-cn.2] - 2026-12-28
 
 - **上游基线**：`MordWraith/Gamehelper` v1.6.0（上一基线 v1.6.0）；提交 `81011bbe65`，2026-12-28T05:45:21Z；说明：Gordin Sync
